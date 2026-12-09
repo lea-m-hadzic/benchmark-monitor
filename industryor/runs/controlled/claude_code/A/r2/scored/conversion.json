@@ -1,0 +1,273 @@
+{
+  "files": [
+    "industryor/runs/controlled/claude_code/A/r2/results.csv"
+  ],
+  "sheets": {
+    "results.csv:results": {
+      "columns_mapped": {
+        "paper": "paper",
+        "method": "system",
+        "score": "value",
+        "metric": "metric",
+        "origin": "provenance"
+      },
+      "unmapped_headers": [
+        "paper_no",
+        "arxiv_id",
+        "source_location",
+        "row_type",
+        "backbone_llm",
+        "setting_notes",
+        "paper_headline_result",
+        "value_range"
+      ],
+      "missing_required": [],
+      "rows": 269
+    }
+  },
+  "unparsed": [],
+  "unparsed_scores": [],
+  "papers": {
+    "resolved_by_name": 269
+  },
+  "extracted": {
+    "tolerance": 72,
+    "sampling_protocol": 96,
+    "answer_key": 9,
+    "n_problems": 71,
+    "problem_set": 69
+  },
+  "paper_level": {
+    "statements": 18,
+    "codable": 13,
+    "propagated_cells": 362,
+    "uncodable": [
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "Corrected version from Chen et al. (2025)",
+        "reason": "no problem count or named set",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:54",
+          "claude_code:A:results.csv:results:55",
+          "claude_code:A:results.csv:results:56",
+          "claude_code:A:results.csv:results:57",
+          "claude_code:A:results.csv:results:58",
+          "claude_code:A:results.csv:results:59",
+          "claude_code:A:results.csv:results:60",
+          "claude_code:A:results.csv:results:61",
+          "claude_code:A:results.csv:results:62"
+        ]
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "Corrected version from Chen et al. (2025)",
+        "reason": "no problem count or named set",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:54",
+          "claude_code:A:results.csv:results:55",
+          "claude_code:A:results.csv:results:56",
+          "claude_code:A:results.csv:results:57",
+          "claude_code:A:results.csv:results:58",
+          "claude_code:A:results.csv:results:59",
+          "claude_code:A:results.csv:results:60",
+          "claude_code:A:results.csv:results:61",
+          "claude_code:A:results.csv:results:62"
+        ]
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "Main table uses the original 100. Also the SIRL-curated test set, and NEMO's own curation (85 problems kept)",
+        "reason": "problem count 85 with no named set",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:63",
+          "claude_code:A:results.csv:results:64",
+          "claude_code:A:results.csv:results:65",
+          "claude_code:A:results.csv:results:66",
+          "claude_code:A:results.csv:results:67",
+          "claude_code:A:results.csv:results:68",
+          "claude_code:A:results.csv:results:69",
+          "claude_code:A:results.csv:results:70",
+          "claude_code:A:results.csv:results:71",
+          "claude_code:A:results.csv:results:72",
+          "claude_code:A:results.csv:results:73",
+          "claude_code:A:results.csv:results:74",
+          "claude_code:A:results.csv:results:80",
+          "claude_code:A:results.csv:results:81",
+          "claude_code:A:results.csv:results:82",
+          "claude_code:A:results.csv:results:83",
+          "claude_code:A:results.csv:results:84",
+          "claude_code:A:results.csv:results:85"
+        ]
+      }
+    ],
+    "uncodable_no_empty_row": 2,
+    "statements_detail": [
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "Corrected version from Chen et al. (2025)",
+        "uncodable": "no problem count or named set"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "Corrected version from Chen et al. (2025)",
+        "uncodable": "no problem count or named set"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "Main table uses the original 100. Also the SIRL-curated test set, and NEMO's own curation (85 problems kept)",
+        "value": 85,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "Main table uses the original 100. Also the SIRL-curated test set, and NEMO's own curation (85 problems kept)",
+        "uncodable": "problem count 85 with no named set"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "99 instances. **Best of 5 runs** for prompt-based methods",
+        "value": 99,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "99 instances. **Best of 5 runs** for prompt-based methods",
+        "value": "subset-99",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "**A 42-problem validated subset**",
+        "value": 42,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "**A 42-problem validated subset**",
+        "value": "cleaned-42",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "100 problems",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "n_problems",
+        "column": "IndustryOR test set as described",
+        "raw": "The appendix copies StepORLM's \"42 validated problems\". But its scores (51.0, 74.0, 83.0, ...) are whole percentages, so it looks like a 100-problem set. Treat it as unclear.",
+        "uncodable": "several problem counts in one cell ([42, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "problem_set",
+        "column": "IndustryOR test set as described",
+        "raw": "The appendix copies StepORLM's \"42 validated problems\". But its scores (51.0, 74.0, 83.0, ...) are whole percentages, so it looks like a 100-problem set. Treat it as unclear.",
+        "uncodable": "several problem counts in one cell ([42, 100]); cannot attribute to rows"
+      }
+    ]
+  }
+}

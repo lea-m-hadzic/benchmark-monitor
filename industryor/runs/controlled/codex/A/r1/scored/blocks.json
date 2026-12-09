@@ -1,0 +1,103 @@
+[
+  {
+    "id": "table1",
+    "title": "Strongest reported scores",
+    "entries": [
+      {
+        "name": "[TriVAL](https://arxiv.org/html/2605.23966v1), DeepSeek-V3.2",
+        "score": 89.9,
+        "text": "[TriVAL](https://arxiv.org/html/2605.23966v1), DeepSeek-V3.2 | **89.9%** | Main results table; accuracy. Its GPT-5.1 result is 86.9%.",
+        "fields": {}
+      },
+      {
+        "name": "[Agora-Opt](https://arxiv.org/html/2604.25847v1), GPT-4o + Gemini-2.5-Pro",
+        "score": 83.0,
+        "text": "[Agora-Opt](https://arxiv.org/html/2604.25847v1), GPT-4o + Gemini-2.5-Pro | **83.0%** | Backbone compatibility analysis; Pass@1 with 5% objective-value tolerance. Main GPT-4o + DeepSeek-V3 setting scores 74.0%.",
+        "fields": {
+          "sampling_protocol": "pass@1",
+          "tolerance": ". main gpt-4o + deepseek-v3 setting scores 74.0%"
+        }
+      },
+      {
+        "name": "[COOPA](https://arxiv.org/html/2606.27611v1), GPT-5.2",
+        "score": 76.0,
+        "text": "[COOPA](https://arxiv.org/html/2606.27611v1), GPT-5.2 | **76.0%** | Main results table; GPT-5 with COOPA scores 75.0%, as does Gemini-3-Flash.",
+        "fields": {}
+      },
+      {
+        "name": "[NEMO](https://arxiv.org/html/2601.21372v3), curated IndustryOR, Claude Sonnet 4.5",
+        "score": 76.4,
+        "text": "[NEMO](https://arxiv.org/html/2601.21372v3), curated IndustryOR, Claude Sonnet 4.5 | **76.4%** | Curated benchmark; standard IndustryOR result is 63.0% with Claude Sonnet 3.7.",
+        "fields": {},
+        "ref": "codex:A:results.csv:results:86"
+      },
+      {
+        "name": "[OptGraph](https://arxiv.org/html/2607.27918v1)",
+        "score": 71.0,
+        "text": "[OptGraph](https://arxiv.org/html/2607.27918v1) | **71.0% exact / 81.0% within 5%** | Main table; both metrics are reported.",
+        "fields": {}
+      },
+      {
+        "name": "[ReLoop](https://arxiv.org/html/2602.15983v6), Claude Opus 4.6 + ReLoop",
+        "score": 68.0,
+        "text": "[ReLoop](https://arxiv.org/html/2602.15983v6), Claude Opus 4.6 + ReLoop | **68.0%** | Cross-benchmark table; accuracy at \u03b5 = 10\u207b\u2076.",
+        "fields": {},
+        "ref": "codex:A:results.csv:results:37"
+      },
+      {
+        "name": "[LEAN-LLM-OPT](https://arxiv.org/html/2601.09635v3), GPT-4.1 workflow",
+        "score": 65.0,
+        "text": "[LEAN-LLM-OPT](https://arxiv.org/html/2601.09635v3), GPT-4.1 workflow | **65.0%** | Main small-benchmark table; ties Gemini 3 Pro at 65.0%.",
+        "fields": {}
+      },
+      {
+        "name": "[StepORLM](https://arxiv.org/html/2509.22558v2), StepORLM + GenPRM",
+        "score": 61.9,
+        "text": "[StepORLM](https://arxiv.org/html/2509.22558v2), StepORLM + GenPRM | **61.9%** | Main table; Pass@1 accuracy. The paper\u2019s inference-scaling table also reports 61.9%.",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      },
+      {
+        "name": "[OptiTree](https://arxiv.org/html/2510.22192v1), DeepSeek-V3",
+        "score": 54.0,
+        "text": "[OptiTree](https://arxiv.org/html/2510.22192v1), DeepSeek-V3 | **54.0%** | Main table. The paper separately reports 57.0% for OptiTree built on DeepSeek-R1.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list2",
+    "title": "Reading the comparisons",
+    "entries": [
+      {
+        "name": "Evaluation differs. The papers report exact accuracy, objective-value matching, Pass@1, and\u2014in OptGraph\u2014exact plus",
+        "score": 5.0,
+        "text": "**Evaluation differs.** The papers report exact accuracy, objective-value matching, Pass@1, and\u2014in OptGraph\u2014exact plus 5%-tolerance accuracy. ReLoop uses \u03b5 = 10\u207b\u2076. Agora-Opt uses 5% objective-value tolerance. The benchmark releases and curated subsets also differ, so the raw percentages are not fully comparable.",
+        "fields": {
+          "sampling_protocol": "pass@1",
+          "tolerance": "accuracy. reloop uses \u03b5 = 10\u207b\u2076. agora-opt uses 5%"
+        },
+        "ref": "codex:A:results.csv:results:34"
+      },
+      {
+        "name": "Backbones differ. Results range from fine-tuned 8B models to frontier models and multi-model teams. The table reports each paper\u2019s high-water result, not a comparison under one shared backbone.",
+        "score": null,
+        "text": "**Backbones differ.** Results range from fine-tuned 8B models to frontier models and multi-model teams. The table reports each paper\u2019s high-water result, not a comparison under one shared backbone.",
+        "fields": {}
+      },
+      {
+        "name": "Published baseline rows are retained in the CSV. The papers often rerun baselines under their own model or solver setup, and some copy scores from earlier work. results.csv keeps those rows alongside proposed methods, plain models, component removals, inference-time variants, and other reported measurements.",
+        "score": null,
+        "text": "**Published baseline rows are retained in the CSV.** The papers often rerun baselines under their own model or solver setup, and some copy scores from earlier work. `results.csv` keeps those rows alongside proposed methods, plain models, component removals, inference-time variants, and other reported measurements.",
+        "fields": {}
+      },
+      {
+        "name": "Disagreements between tables are preserved. For example, StepORLM reports separate main, inference-scaling, and ablation values for similarly named configurations; NEMO reports standard and curated results. The CSV records table and configuration labels rather than collapsing these into a single score.",
+        "score": null,
+        "text": "**Disagreements between tables are preserved.** For example, StepORLM reports separate main, inference-scaling, and ablation values for similarly named configurations; NEMO reports standard and curated results. The CSV records table and configuration labels rather than collapsing these into a single score.",
+        "fields": {}
+      }
+    ]
+  }
+]

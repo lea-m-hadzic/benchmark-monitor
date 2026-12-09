@@ -1,0 +1,13 @@
+{
+  "format_violations": [],
+  "records": 179,
+  "compliance_rate": 1.0,
+  "paper_level": {
+    "statements": 0,
+    "codable": 0,
+    "propagated_cells": 0,
+    "uncodable": [],
+    "uncodable_no_empty_row": 0,
+    "statements_detail": []
+  }
+}

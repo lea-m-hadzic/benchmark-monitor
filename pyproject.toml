@@ -1,0 +1,23 @@
+[project]
+name = "benchmark-monitor"
+version = "0.1.0.dev0"
+description = "Research code for BenchmarkMonitor: comparability-aware monitoring of reported benchmark results."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/lea-m-hadzic/benchmark-monitor"
+
+[dependency-groups]
+dev = ["ruff>=0.6"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py39"
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E9", "F"]

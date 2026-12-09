@@ -1,0 +1,4 @@
+[
+  {"id": "top5", "title": "Top 5 ignoring comparability", "entries": ["a-trival", "a-agora", "a-coopa", "a-orpilot", "a-optgraph", "a-reloop"]},
+  {"id": "strict-original", "title": "Original 100, strict tolerance, single attempt", "entries": ["a-optgraph", "a-optitree"]}
+]

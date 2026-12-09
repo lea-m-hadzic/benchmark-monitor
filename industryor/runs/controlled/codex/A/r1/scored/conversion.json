@@ -1,0 +1,55 @@
+{
+  "files": [
+    "industryor/runs/controlled/codex/A/r1/results.csv"
+  ],
+  "sheets": {
+    "results.csv:results": {
+      "columns_mapped": {
+        "paper": "paper",
+        "paper_version": "arxiv_version",
+        "method": "system",
+        "score": "value",
+        "metric": "metric",
+        "table": "location",
+        "notes": "notes"
+      },
+      "unmapped_headers": [
+        "configuration",
+        "unit",
+        "source"
+      ],
+      "missing_required": [],
+      "rows": 335
+    }
+  },
+  "unparsed": [],
+  "unparsed_scores": [
+    "codex:A:results.csv:results:28",
+    "codex:A:results.csv:results:29",
+    "codex:A:results.csv:results:30",
+    "codex:A:results.csv:results:151",
+    "codex:A:results.csv:results:152",
+    "codex:A:results.csv:results:153",
+    "codex:A:results.csv:results:154",
+    "codex:A:results.csv:results:165",
+    "codex:A:results.csv:results:167",
+    "codex:A:results.csv:results:200",
+    "codex:A:results.csv:results:292",
+    "codex:A:results.csv:results:329"
+  ],
+  "papers": {
+    "arxiv_id(arxiv_version)": 335
+  },
+  "extracted": {
+    "tolerance": 33,
+    "sampling_protocol": 78
+  },
+  "paper_level": {
+    "statements": 0,
+    "codable": 0,
+    "propagated_cells": 0,
+    "uncodable": [],
+    "uncodable_no_empty_row": 0,
+    "statements_detail": []
+  }
+}

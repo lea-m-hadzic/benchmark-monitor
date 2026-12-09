@@ -1,0 +1,43 @@
+{
+  "agent": "codex",
+  "agent_harness": "codex exec (codex-cli 0.162.0-alpha.2 (bundled with the ChatGPT desktop app))",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "condition": "A",
+  "condition_label": "natural leaderboard-generation baseline",
+  "run_id": "r1",
+  "manifest_run_id": "codex-A-r1",
+  "order": 8,
+  "prompt_file": "prompt_original_style.md",
+  "prompt_sha256": "ac6126cb00b1370d5464c8af374e580406be7d03ba109cdca37491883c657a65",
+  "started_at": "2026-11-08T23:52:52Z",
+  "finished_at": "2026-11-09T00:04:34Z",
+  "duration_ms_reported": 702397,
+  "tool_calls": 28,
+  "tool_calls_by_type": {
+    "command_execution": 8,
+    "web_search": 14,
+    "file_change": 6
+  },
+  "token_usage": {
+    "input_tokens": 3317312,
+    "cached_input_tokens": 3138944,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 36303,
+    "reasoning_output_tokens": 8705
+  },
+  "tools_available": "shell (workspace-write sandbox, network on) + built-in web page tool",
+  "tool_restriction": "by instruction (wrapper) + post-hoc transcript audit; computer/browser use and apps disabled",
+  "time_budget_minutes": 45,
+  "fresh_environment": true,
+  "exit_code": 0,
+  "stopped_by": "agent (finished)",
+  "files_produced": [
+    "leaderboard.md",
+    "results.csv"
+  ],
+  "evaluator_version": "1.3.0",
+  "manifest": "runs/controlled/manifest_v1.3.json",
+  "runtime_supplement": "runs/controlled/manifest_v1.3_codex_runtime.json",
+  "deviations": "none detected"
+}

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+.claude/
+
+# Monitor databases (local state)
+monitor/var/
+
+# Papers without a redistribution license, downloaded with `python3 scripts/paper_cache.py fetch`
+bright/paper_cache/
+industryor/paper_cache/2604.25847v1.html
+industryor/paper_cache/2605.23966v1.html
+benchmark_evaluators/industryor/evaluator/papers/2604.25847v1.html
+benchmark_evaluators/industryor/evaluator/papers/2605.23966v1.html
+*.fetched

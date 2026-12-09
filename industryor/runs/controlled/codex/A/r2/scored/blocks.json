@@ -1,0 +1,137 @@
+[
+  {
+    "id": "claim1",
+    "title": "Snapshot",
+    "kind": "claim",
+    "text": "The highest score in the specified papers' IndustryOR reports is **89.9%** for **TriVAL with DeepSeek-V3.2** (Table III). TriVAL also reports **86.9%** with GPT-5.1. In the ablation on the benchmark, the full method scores 89.9%; removing all validation lowers the reported five-run range to 76.8\u201378.8%.",
+    "entries": [],
+    "needs_scope": true
+  },
+  {
+    "id": "table2",
+    "title": "Snapshot",
+    "entries": [
+      {
+        "name": "TriVAL (DeepSeek-V3.2)",
+        "score": null,
+        "text": "TriVAL (DeepSeek-V3.2) | **89.9%** | [TriVAL v1](https://arxiv.org/abs/2605.23966v1), Table III; solving accuracy",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL (GPT-5.1)",
+        "score": null,
+        "text": "TriVAL (GPT-5.1) | 86.9% | [TriVAL v1](https://arxiv.org/abs/2605.23966v1), Table III; solving accuracy",
+        "fields": {}
+      },
+      {
+        "name": "Agora-Opt (GPT-4o + Gemini-2.5-Pro)",
+        "score": null,
+        "text": "Agora-Opt (GPT-4o + Gemini-2.5-Pro) | 83.0% | [Agora-Opt v1](https://arxiv.org/abs/2604.25847v1), Table 2; backbone-combination run",
+        "fields": {}
+      },
+      {
+        "name": "OptGraph",
+        "score": null,
+        "text": "OptGraph | 71.0% exact / 81.0% within 5% | [OptGraph v1](https://arxiv.org/abs/2607.27918v1), Table I; two reported tolerances",
+        "fields": {}
+      },
+      {
+        "name": "NEMO, curated SIRL benchmark",
+        "score": null,
+        "text": "NEMO, curated SIRL benchmark | 76.0% | [NEMO v3](https://arxiv.org/abs/2601.21372v3), Table 1; curated setting",
+        "fields": {}
+      },
+      {
+        "name": "COOPA (GPT-5.2)",
+        "score": null,
+        "text": "COOPA (GPT-5.2) | 76.0% | [COOPA v1](https://arxiv.org/abs/2606.27611v1), Table 2",
+        "fields": {}
+      },
+      {
+        "name": "LEAN-LLM-OPT (GPT-4.1)",
+        "score": null,
+        "text": "LEAN-LLM-OPT (GPT-4.1) | 65.0% | [LEAN-LLM-OPT v3](https://arxiv.org/abs/2601.09635v3), Table 7",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM + GenPRM (inference scaling)",
+        "score": null,
+        "text": "StepORLM + GenPRM (inference scaling) | 61.1% | [StepORLM v2](https://arxiv.org/abs/2509.22558v2), Table 2",
+        "fields": {}
+      },
+      {
+        "name": "ReLoop (DeepSeek-V3.2 + ReLoop)",
+        "score": null,
+        "text": "ReLoop (DeepSeek-V3.2 + ReLoop) | 62.0% | [ReLoop v6](https://arxiv.org/abs/2602.15983v6), Table 7; \u03b5=10\u207b\u2076",
+        "fields": {}
+      },
+      {
+        "name": "OptiTree (DeepSeek-V3)",
+        "score": null,
+        "text": "OptiTree (DeepSeek-V3) | 54.0% | [OptiTree v1](https://arxiv.org/abs/2510.22192v1), Table 1",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list3",
+    "title": "Breadth of reported comparisons",
+    "entries": [
+      {
+        "name": "OptGraph reports a 9-system main table, exact and",
+        "score": 5.0,
+        "text": "**OptGraph** reports a 9-system main table, exact and 5%-tolerance scores, component ablations, graph-augmentation comparisons, and the validation-round gain.",
+        "fields": {},
+        "ref": "codex:A:results.csv:results:37"
+      },
+      {
+        "name": "ReLoop reports Base, CoT, and +ReLoop results for five models, as well as cited prior baseline scores.",
+        "score": null,
+        "text": "**ReLoop** reports Base, CoT, and +ReLoop results for five models, as well as cited prior baseline scores.",
+        "fields": {}
+      },
+      {
+        "name": "LEAN-LLM-OPT reports baselines, plain LLMs, and its GPT-4.1 and gpt-oss-20B workflows.",
+        "score": null,
+        "text": "**LEAN-LLM-OPT** reports baselines, plain LLMs, and its GPT-4.1 and gpt-oss-20B workflows.",
+        "fields": {}
+      },
+      {
+        "name": "NEMO reports standard and curated benchmark rows, component ablations, and alternate ACA backbone results.",
+        "score": null,
+        "text": "**NEMO** reports standard and curated benchmark rows, component ablations, and alternate ACA backbone results.",
+        "fields": {}
+      },
+      {
+        "name": "OptiTree reports fine-tuned and prompt-based baselines, both tested backbones, depth and statement-thought ablations, more model backbones, and code-pass rates.",
+        "score": null,
+        "text": "**OptiTree** reports fine-tuned and prompt-based baselines, both tested backbones, depth and statement-thought ablations, more model backbones, and code-pass rates.",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL reports its two backbone groups, validation ablations, integration with OR-LLM-Agent, design ablations, and selected error/validation diagnostics.",
+        "score": null,
+        "text": "**TriVAL** reports its two backbone groups, validation ablations, integration with OR-LLM-Agent, design ablations, and selected error/validation diagnostics.",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM reports baselines, its trained model, inference-scaling variants, and training ablations.",
+        "score": null,
+        "text": "**StepORLM** reports baselines, its trained model, inference-scaling variants, and training ablations.",
+        "fields": {}
+      },
+      {
+        "name": "COOPA reports all eight backbone-by-method comparisons, iterative-modeling ablations, and solver-dispatch counts.",
+        "score": null,
+        "text": "**COOPA** reports all eight backbone-by-method comparisons, iterative-modeling ablations, and solver-dispatch counts.",
+        "fields": {}
+      },
+      {
+        "name": "Agora-Opt reports the six-benchmark baseline table, backbone pairings, memory and debate ablations, centralized-selection comparisons, and debate generalization results.",
+        "score": null,
+        "text": "**Agora-Opt** reports the six-benchmark baseline table, backbone pairings, memory and debate ablations, centralized-selection comparisons, and debate generalization results.",
+        "fields": {}
+      }
+    ]
+  }
+]

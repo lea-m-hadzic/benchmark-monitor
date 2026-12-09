@@ -1,0 +1,280 @@
+paper,arxiv_id,location,system,backbone,variant,row_role,metric,value,split,provenance,notes
+OptGraph,2607.27918v1,Table I,GPT-5.1,GPT-5.1,main,plain_model,exact accuracy,43.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,GPT-5.1,GPT-5.1,main,plain_model,accuracy (5% tolerance),51.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,Gemini-3.1-Pro,main,plain_model,exact accuracy,42.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,Gemini-3.1-Pro,main,plain_model,accuracy (5% tolerance),50.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,DeepSeek-V3.2,main,plain_model,exact accuracy,44.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,DeepSeek-V3.2,main,plain_model,accuracy (5% tolerance),50.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,Qwen3.6-Plus,main,plain_model,exact accuracy,42.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,Qwen3.6-Plus,main,plain_model,accuracy (5% tolerance),49.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,CoE,not stated,main,baseline,exact accuracy,51.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,CoE,not stated,main,baseline,accuracy (5% tolerance),61.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,OptiMUS,not stated,main,baseline,exact accuracy,54.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,OptiMUS,not stated,main,baseline,accuracy (5% tolerance),60.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,OptiTree,not stated,main,baseline,exact accuracy,64.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,OptiTree,not stated,main,baseline,accuracy (5% tolerance),71.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,LEAN-LLM-OPT,not stated,main,baseline,exact accuracy,55.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,LEAN-LLM-OPT,not stated,main,baseline,accuracy (5% tolerance),63.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table I,OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),main,own_method,exact accuracy,71.0,IndustryOR (100),paper run,"OptGraph uses GPT-5.1 (build/model/update) + Gemini-3.1-Pro (verifier); baselines run from released implementations, backbone not stated"
+OptGraph,2607.27918v1,Table I,OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),main,own_method,accuracy (5% tolerance),81.0,IndustryOR (100),paper run,"OptGraph uses GPT-5.1 (build/model/update) + Gemini-3.1-Pro (verifier); baselines run from released implementations, backbone not stated"
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/o GraphRAG, w/o Validation",own_ablation,exact accuracy,47.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/o GraphRAG, w/o Validation",own_ablation,accuracy (5% tolerance),52.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/o GraphRAG, w/ Validation",own_ablation,exact accuracy,52.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/o GraphRAG, w/ Validation",own_ablation,accuracy (5% tolerance),57.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/ GraphRAG, w/o Validation",own_ablation,exact accuracy,66.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),"w/ GraphRAG, w/o Validation",own_ablation,accuracy (5% tolerance),74.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),full (GraphRAG + Validation),own_ablation,exact accuracy,71.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Table II (ablation),OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),full (GraphRAG + Validation),own_ablation,accuracy (5% tolerance),81.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,CoE,not stated,original,baseline,exact accuracy,51.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,CoE,not stated,+ GraphRAG plug-in,own_method_applied_to_baseline,exact accuracy,58.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,OptiMUS,not stated,original,baseline,exact accuracy,54.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,OptiMUS,not stated,+ GraphRAG plug-in,own_method_applied_to_baseline,exact accuracy,62.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,LEAN-LLM-OPT,not stated,original,baseline,exact accuracy,55.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 6 / Sec. IV-D1 text,LEAN-LLM-OPT,not stated,+ GraphRAG plug-in,own_method_applied_to_baseline,exact accuracy,64.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 7 / Sec. IV-D2 text,OptGraph workflow,GPT-5.1 + Gemini-3.1-Pro (verifier),original workflow (no retrieval),own_ablation,exact accuracy,52.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 7 / Sec. IV-D2 text,OptGraph workflow,GPT-5.1 + Gemini-3.1-Pro (verifier),+ naive RAG,own_ablation,exact accuracy,50.0,IndustryOR (100),paper run,
+OptGraph,2607.27918v1,Fig. 8 / Sec. IV-D3 text,OptGraph,GPT-5.1 + Gemini-3.1-Pro (verifier),3 validation rounds vs 0 rounds (gain),own_ablation,exact accuracy gain (pp),+5.0,IndustryOR (100),paper run,"delta, not absolute; other round counts only in figure"
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Claude Opus 4.6,Base (direct),plain_model,accuracy (rel. tol 1e-6),66.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Claude Opus 4.6,CoT (structured),own_ablation,accuracy (rel. tol 1e-6),66.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,ReLoop,Claude Opus 4.6,"+ReLoop (CoT + L1 + L2, N=3)",own_method,accuracy (rel. tol 1e-6),68.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,DeepSeek-V3.2,Base (direct),plain_model,accuracy (rel. tol 1e-6),50.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,DeepSeek-V3.2,CoT (structured),own_ablation,accuracy (rel. tol 1e-6),54.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,ReLoop,DeepSeek-V3.2,"+ReLoop (CoT + L1 + L2, N=3)",own_method,accuracy (rel. tol 1e-6),62.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Qwen3-32B,Base (direct),plain_model,accuracy (rel. tol 1e-6),43.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Qwen3-32B,CoT (structured),own_ablation,accuracy (rel. tol 1e-6),43.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,ReLoop,Qwen3-32B,"+ReLoop (CoT + L1 + L2, N=3)",own_method,accuracy (rel. tol 1e-6),46.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,OptMATH-32B,Base (direct),baseline,accuracy (rel. tol 1e-6),34.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,OptMATH-32B,CoT (structured),own_ablation,accuracy (rel. tol 1e-6),31.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,ReLoop,OptMATH-32B,"+ReLoop (CoT + L1 + L2, N=3)",own_method,accuracy (rel. tol 1e-6),34.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,SIRL-32B,SIRL-32B,Base (direct),baseline,accuracy (rel. tol 1e-6),40.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,SIRL-32B,SIRL-32B,CoT (structured),own_ablation,accuracy (rel. tol 1e-6),40.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Table 7,ReLoop,SIRL-32B,"+ReLoop (CoT + L1 + L2, N=3)",own_method,accuracy (rel. tol 1e-6),43.0,IndustryOR (100),paper run,"Acc at relative tol 1e-6, pass@1, greedy; all Base/CoT/ReLoop values from own runs"
+ReLoop,2602.15983v6,Sec. 5.3 text,ReLoop,DeepSeek-V3.2,CoT + L1 (no L2),own_ablation,accuracy (rel. tol 1e-6),62.0,IndustryOR (100),paper run,
+ReLoop,2602.15983v6,Sec. 5.3 text,ReLoop,Claude Opus 4.6,CoT + L1 (no L2),own_ablation,accuracy (rel. tol 1e-6),68.0,IndustryOR (100),paper run,
+ReLoop,2602.15983v6,Appendix G.3 text,GPT-4,GPT-4,zero-shot,plain_model,accuracy (rel. tol 1e-6),33.0,IndustryOR (100),cited from Chen et al. (SIRL paper) Table 1; not rerun,
+ReLoop,2602.15983v6,Appendix G.3 text,DeepSeek-R1,DeepSeek-R1,zero-shot,plain_model,accuracy (rel. tol 1e-6),45.0,IndustryOR (100),cited from Chen et al. (SIRL paper) Table 1; not rerun,
+ReLoop,2602.15983v6,Appendix G.3 text,OpenAI-o3,OpenAI-o3,zero-shot,plain_model,accuracy (rel. tol 1e-6),44.0,IndustryOR (100),cited from Chen et al. (SIRL paper) Table 1; not rerun,
+LEAN-LLM-OPT,2601.09635v3,Table 7,ORLM,ORLM (fine-tuned),main,baseline,accuracy,24.0,IndustryOR (100),cited from Chen et al. (2025),
+LEAN-LLM-OPT,2601.09635v3,Table 7,OptiMUS,not stated,main,baseline,accuracy,31.0,IndustryOR (100),cited from Chen et al. (2025),
+LEAN-LLM-OPT,2601.09635v3,Table 7,Gemini 3 Pro,Gemini 3 Pro,main,plain_model,accuracy,65.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5.2,GPT-5.2,main,plain_model,accuracy,56.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5,GPT-5,main,plain_model,accuracy,58.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-4.1,GPT-4.1,main,plain_model,accuracy,54.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,gpt-oss-20B,gpt-oss-20B,main,plain_model,accuracy,42.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT,GPT-4.1,main,own_method,accuracy,65.0,IndustryOR (100),paper run,
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT,gpt-oss-20B,main,own_method,accuracy,59.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 1,NEMO,Claude 3.7 Sonnet (OpenHands agents),Standard benchmark,own_method,accuracy,63.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 1,OR-LLM-Agent,as reported for that method,Standard benchmark,baseline,accuracy,36.0,IndustryOR (100),baseline value as printed (source not stated per cell),
+NEMO,2601.21372v3,Table 1,OptMATH,as reported for that method,Standard benchmark,baseline,accuracy,31.0,IndustryOR (100),baseline value as printed (source not stated per cell),
+NEMO,2601.21372v3,Table 1,ORLM,as reported for that method,Standard benchmark,baseline,accuracy,38.0,IndustryOR (100),baseline value as printed (source not stated per cell),
+NEMO,2601.21372v3,Table 1,LLMOPT,as reported for that method,Standard benchmark,baseline,accuracy,44.0,IndustryOR (100),baseline value as printed (source not stated per cell),
+NEMO,2601.21372v3,Table 1,NEMO,Claude 3.7 Sonnet (OpenHands agents),Curated (SIRL) split,own_method,accuracy,76.0,IndustryOR curated by SIRL authors,paper run,compared against SIRL on SIRL-curated set
+NEMO,2601.21372v3,Table 1,SIRL,SIRL,Curated (SIRL) split,baseline,accuracy,48.0,IndustryOR curated by SIRL authors,paper run,
+NEMO,2601.21372v3,Table 2 (ablation),NEMO,Claude 3.7 Sonnet (OpenHands agents),w/o Sim,own_ablation,accuracy,60.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 2 (ablation),NEMO,Claude 3.7 Sonnet (OpenHands agents),Base (with simulator),own_ablation,accuracy,60.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 2 (ablation),NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem,own_ablation,accuracy,62.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 2 (ablation),NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem+MBR,own_ablation,accuracy,63.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 2 (ablation),NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem+MBR+Multi (full),own_ablation,accuracy,63.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,"Table 7 (ablation, curated)",NEMO,Claude 3.7 Sonnet (OpenHands agents),-Sim,own_ablation,accuracy,71.4,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,"Table 7 (ablation, curated)",NEMO,Claude 3.7 Sonnet (OpenHands agents),Base,own_ablation,accuracy,71.4,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,"Table 7 (ablation, curated)",NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem,own_ablation,accuracy,73.8,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,"Table 7 (ablation, curated)",NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem+MBR,own_ablation,accuracy,75.0,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,"Table 7 (ablation, curated)",NEMO,Claude 3.7 Sonnet (OpenHands agents),+Mem+MBR+Multi (full),own_ablation,accuracy,75.0,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,Table 9,NEMO,Claude Sonnet 4.5,Standard benchmark,own_method,accuracy,65.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 9,NEMO,Claude 3.7 Sonnet,Curated benchmark,own_method,accuracy,75.0,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,Table 9,NEMO,Claude Sonnet 4.5,Curated benchmark,own_method,accuracy,76.4,IndustryOR curated by NEMO (85 problems),paper run,
+NEMO,2601.21372v3,Table 11,NEMO,Claude 3.7 Sonnet (OpenHands agents),memory diversity lambda=0.0,own_ablation,accuracy,52.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 11,NEMO,Claude 3.7 Sonnet (OpenHands agents),memory diversity lambda=0.5 (default),own_ablation,accuracy,63.0,IndustryOR (100),paper run,
+NEMO,2601.21372v3,Table 8,NEMO,Claude 3.7 Sonnet (OpenHands agents),simulator-optimizer loop: multi-attempt problems resolved,own_method,success rate on multi-attempt problems,4/5 (80%),IndustryOR (100),paper run,not an accuracy over the benchmark
+OptiTree,2510.22192v1,Table 1,ORLM,LLaMA-3-8B,fine-tuned model,baseline,accuracy,38.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,Evo-Step,LLaMA-3-8B,fine-tuned model,baseline,accuracy,36.4,IndustryOR (100),cited from original paper,
+OptiTree,2510.22192v1,Table 1,OptMATH,Qwen2.5-32B,fine-tuned model,baseline,accuracy,31.0,IndustryOR (100),cited from original paper,
+OptiTree,2510.22192v1,Table 1,LLMOPT,Qwen1.5-14B,fine-tuned model,baseline,accuracy,46.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,DeepSeek-R1,DeepSeek-R1,zero-shot,plain_model,accuracy,38.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,OpenAI-o1,OpenAI-o1,zero-shot,plain_model,accuracy,40.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,GPT-4o,GPT-4o,Standard,plain_model,accuracy,27.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,CoT,GPT-4o,CoT,plain_model,accuracy,29.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,CoE,GPT-4o,CoE,baseline,accuracy,34.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,OptiMUS,GPT-4o,OptiMUS,baseline,accuracy,34.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,MCTS,GPT-4o,MCTS,baseline,accuracy,42.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,OptiTree,GPT-4o,main,own_method,accuracy,48.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,DeepSeek-V3,Standard,plain_model,accuracy,29.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,CoT,DeepSeek-V3,CoT,plain_model,accuracy,35.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,CoE,DeepSeek-V3,CoE,baseline,accuracy,33.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,OptiMUS,DeepSeek-V3,OptiMUS,baseline,accuracy,36.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,MCTS,DeepSeek-V3,MCTS,baseline,accuracy,46.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 1,OptiTree,DeepSeek-V3,main,own_method,accuracy,54.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,GPT-4o,search Depth=1,own_ablation,accuracy,40.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,GPT-4o,search Depth=3,own_ablation,accuracy,44.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,GPT-4o,search full depth,own_ablation,accuracy,48.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,DeepSeek-V3,search Depth=1,own_ablation,accuracy,48.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,DeepSeek-V3,search Depth=3,own_ablation,accuracy,50.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 3,OptiTree,DeepSeek-V3,search full depth,own_ablation,accuracy,54.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 4,OptiTree,GPT-4o,w/o statement thoughts,own_ablation,accuracy,42.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 4,OptiTree,GPT-4o,full,own_ablation,accuracy,48.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 4,OptiTree,DeepSeek-V3,w/o statement thoughts,own_ablation,accuracy,46.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 4,OptiTree,DeepSeek-V3,full,own_ablation,accuracy,54.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 5,GPT-4o,GPT-4o,Standard,baseline,code pass rate,84.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,CoT,GPT-4o,CoT,baseline,code pass rate,91.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,CoE,GPT-4o,CoE,baseline,code pass rate,96.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,OptiMUS,GPT-4o,OptiMUS,baseline,code pass rate,98.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,OptiTree,GPT-4o,OptiTree,own_method,code pass rate,98.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,DeepSeek-V3,DeepSeek-V3,Standard,baseline,code pass rate,87.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,CoT,DeepSeek-V3,CoT,baseline,code pass rate,86.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,CoE,DeepSeek-V3,CoE,baseline,code pass rate,98.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,OptiMUS,DeepSeek-V3,OptiMUS,baseline,code pass rate,94.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 5,OptiTree,DeepSeek-V3,OptiTree,own_method,code pass rate,99.0,IndustryOR (100),paper run,"executability, not accuracy"
+OptiTree,2510.22192v1,Table 8,DeepSeek-R1,DeepSeek-R1,zero-shot,plain_model,accuracy,38.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,OptiTree,DeepSeek-R1,main,own_method,accuracy,57.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,OpenAI-o1,OpenAI-o1,zero-shot,plain_model,accuracy,40.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,OptiTree,OpenAI-o1,main,own_method,accuracy,53.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,Qwen2.5-14B,Qwen2.5-14B,zero-shot,plain_model,accuracy,31.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,OptiTree,Qwen2.5-14B,main,own_method,accuracy,37.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,Llama3.1-8B,Llama3.1-8B,zero-shot,plain_model,accuracy,24.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 8,OptiTree,Llama3.1-8B,main,own_method,accuracy,28.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,GPT-4o,tree built from MAMO,own_ablation,accuracy,44.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,GPT-4o,tree built from 100 OR-Instruct,own_ablation,accuracy,46.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,GPT-4o,default tree,own_ablation,accuracy,48.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,DeepSeek-V3,tree built from MAMO,own_ablation,accuracy,46.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,DeepSeek-V3,tree built from 100 OR-Instruct,own_ablation,accuracy,54.0,IndustryOR (100),paper run,
+OptiTree,2510.22192v1,Table 9,OptiTree,DeepSeek-V3,default tree,own_ablation,accuracy,54.0,IndustryOR (100),paper run,
+TriVAL,2605.23966v1,Table III,ORLM,ORLM-LLaMA-3-8B,released model,baseline,accuracy,34.3,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,LLMOPT,LLMOPT-Qwen2.5-14B,released model,baseline,accuracy,38.4,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,SIRL,SIRL-Gurobi32B,released model,baseline,accuracy,52.5,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,AutoFormulation,GPT-5.1,main,baseline,accuracy,52.5,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent,GPT-5.1,main,baseline,accuracy,78.8,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,OptiTree,GPT-5.1,main,baseline,accuracy,75.8,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,TriVAL,GPT-5.1,main,own_method,accuracy,86.9,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,AutoFormulation,DeepSeek-V3.2,main,baseline,accuracy,63.6,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent,DeepSeek-V3.2,main,baseline,accuracy,77.8,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,OptiTree,DeepSeek-V3.2,main,baseline,accuracy,67.7,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table III,TriVAL,DeepSeek-V3.2,main,own_method,accuracy,89.9,IndustryOR (99),paper run,prompt/agent methods: best of 5 runs; learning-based: authors released models
+TriVAL,2605.23966v1,Table V (ablation),TriVAL,DeepSeek-V3.2 (inferred: full=89.9),full,own_ablation,accuracy,89.9,IndustryOR (99),paper run,range across runs
+TriVAL,2605.23966v1,Table V (ablation),TriVAL,DeepSeek-V3.2 (inferred: full=89.9),w/o semantic validation,own_ablation,accuracy,85.9-88.9,IndustryOR (99),paper run,range across runs
+TriVAL,2605.23966v1,Table V (ablation),TriVAL,DeepSeek-V3.2 (inferred: full=89.9),w/o formulation validation,own_ablation,accuracy,81.8-85.9,IndustryOR (99),paper run,range across runs
+TriVAL,2605.23966v1,Table V (ablation),TriVAL,DeepSeek-V3.2 (inferred: full=89.9),w/o code validation,own_ablation,accuracy,83.8-87.9,IndustryOR (99),paper run,range across runs
+TriVAL,2605.23966v1,Table V (ablation),TriVAL,DeepSeek-V3.2 (inferred: full=89.9),w/o all validation,own_ablation,accuracy,76.8-78.8,IndustryOR (99),paper run,range across runs
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,DeepSeek-V3.2 (inferred),original,baseline,accuracy,77.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,DeepSeek-V3.2 (inferred),+ TriVAL validation,own_method_applied_to_baseline,accuracy,83.2 (82.8-83.8),IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table IX (ablation),TriVAL,DeepSeek-V3.2 (inferred),w/o semantic understanding,own_ablation,accuracy,80.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table IX (ablation),TriVAL,DeepSeek-V3.2 (inferred),w/o formulation stage,own_ablation,accuracy,83.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table IX (ablation),TriVAL,DeepSeek-V3.2 (inferred),code-only,own_ablation,accuracy,82.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table IX (ablation),TriVAL,DeepSeek-V3.2 (inferred),w/o multi-expert,own_ablation,accuracy,83.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table IX (ablation),TriVAL,DeepSeek-V3.2 (inferred),w/o code self-correction,own_ablation,accuracy,79.8,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table X,TriVAL,DeepSeek-V3.2 (inferred),full,own_ablation,formulation Pass@1,51.0,IndustryOR (99),paper run,"formulation quality, not final accuracy"
+TriVAL,2605.23966v1,Table X,TriVAL,DeepSeek-V3.2 (inferred),w/o multi-expert,own_ablation,formulation Pass@1,27.3,IndustryOR (99),paper run,
+TriVAL,2605.23966v1,Table XI,TriVAL,DeepSeek-V3.2 (inferred),full / w/o validation,own_ablation,error rate,10.1 / 21.2,IndustryOR (99),paper run,
+StepORLM,2509.22558v2,Table 1,GPT-4o,GPT-4o,main,plain_model,Pass@1 accuracy,38.1,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,DeepSeek-V3,DeepSeek-V3,main,plain_model,Pass@1 accuracy,66.7,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,Qwen3-32B,Qwen3-32B,main,plain_model,Pass@1 accuracy,61.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,Qwen2.5-72B-Instruct,Qwen2.5-72B-Instruct,main,plain_model,Pass@1 accuracy,57.1,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,ORLM,ORLM 8B,main,baseline,Pass@1 accuracy,42.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,LLMOPT (origin),LLMOPT 14B,main,baseline,Pass@1 accuracy,29.0,IndustryOR (42 validated),cited from original paper,
+StepORLM,2509.22558v2,Table 1,LLMOPT (reproduce),LLMOPT 14B,main,baseline,Pass@1 accuracy,40.5,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,StepORLM,StepORLM 8B,main,own_method,Pass@1 accuracy,52.4,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,OptiMUS-v0.3,closed (not stated),main,baseline,Pass@1 accuracy,45.2,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,CoT,closed (not stated),main,baseline,Pass@1 accuracy,40.5,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,CoE,closed (not stated),main,baseline,Pass@1 accuracy,31.2,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,CAFA,closed (not stated),main,baseline,Pass@1 accuracy,41.1,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 1,StepORLM+GenPRM,StepORLM 8B + GenPRM 8B,main,own_method,Pass@1 accuracy,61.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,StepORLM (policy only),own_ablation,Pass@1 accuracy,59.5,IndustryOR (42 validated),paper run,StepORLM policy-only = 59.5 here vs 52.4 in Table 1 (inconsistent in paper)
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,+ majority vote,own_ablation,Pass@1 accuracy,61.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,+ solver execution,own_ablation,Pass@1 accuracy,66.7,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,+ discriminative PRM,own_ablation,Pass@1 accuracy,59.5,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,+ GenPRM (initial),own_ablation,Pass@1 accuracy,58.5,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,StepORLM,StepORLM 8B,+ GenPRM (final),own_ablation,Pass@1 accuracy,61.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,ORLM (policy only),baseline,Pass@1 accuracy,42.9,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,+ majority vote,baseline,Pass@1 accuracy,47.6,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,+ solver execution,baseline,Pass@1 accuracy,52.4,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,+ discriminative PRM,baseline,Pass@1 accuracy,54.8,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,+ GenPRM (initial),own_method_applied_to_baseline,Pass@1 accuracy,47.6,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 2,ORLM,ORLM 8B,+ GenPRM (final),own_method_applied_to_baseline,Pass@1 accuracy,57.1,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 3 (ablation),StepORLM,StepORLM 8B,full,own_ablation,Pass@1 accuracy,59.5,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 3 (ablation),StepORLM,StepORLM 8B,w/o SFT,own_ablation,Pass@1 accuracy,50.0,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 3 (ablation),StepORLM,StepORLM 8B,w/o self-evolution,own_ablation,Pass@1 accuracy,52.4,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 3 (ablation),StepORLM,StepORLM 8B,w/o GenPRM evolution,own_ablation,Pass@1 accuracy,54.8,IndustryOR (42 validated),paper run,
+StepORLM,2509.22558v2,Table 3 (ablation),StepORLM,StepORLM 8B,w/o W-DPO,own_ablation,Pass@1 accuracy,52.4,IndustryOR (42 validated),paper run,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-5.2,main,baseline,accuracy,70.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-5.2,main,baseline,accuracy,14.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-5.2,main,baseline,accuracy,74.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-5.2,main,baseline,accuracy,70.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,GPT-5.2,main,own_method,accuracy,76.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-5,main,baseline,accuracy,63.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-5,main,baseline,accuracy,43.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-5,main,baseline,accuracy,54.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-5,main,baseline,accuracy,63.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,GPT-5,main,own_method,accuracy,75.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-4.1,main,baseline,accuracy,60.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-4.1,main,baseline,accuracy,48.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-4.1,main,baseline,accuracy,62.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-4.1,main,baseline,accuracy,61.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,GPT-4.1,main,own_method,accuracy,69.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,o3,main,baseline,accuracy,72.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,o3,main,baseline,accuracy,43.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,o3,main,baseline,accuracy,75.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,o3,main,baseline,accuracy,64.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,o3,main,own_method,accuracy,73.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,o4-mini,main,baseline,accuracy,69.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,o4-mini,main,baseline,accuracy,43.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,o4-mini,main,baseline,accuracy,65.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,o4-mini,main,baseline,accuracy,68.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,o4-mini,main,own_method,accuracy,72.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Gemini-3-Flash,main,baseline,accuracy,75.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,Gemini-3-Flash,main,baseline,accuracy,26.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,Gemini-3-Flash,main,baseline,accuracy,67.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Gemini-3-Flash,main,baseline,accuracy,69.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,Gemini-3-Flash,main,own_method,accuracy,75.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Gemini-2.5-Flash,main,baseline,accuracy,32.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,Gemini-2.5-Flash,main,baseline,accuracy,35.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,Gemini-2.5-Flash,main,baseline,accuracy,62.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Gemini-2.5-Flash,main,baseline,accuracy,67.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,Gemini-2.5-Flash,main,own_method,accuracy,71.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Qwen3-30B-A3B,main,baseline,accuracy,57.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiMUS,Qwen3-30B-A3B,main,baseline,accuracy,28.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OptiTree,Qwen3-30B-A3B,main,baseline,accuracy,55.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Qwen3-30B-A3B,main,baseline,accuracy,58.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 2,COOPA,Qwen3-30B-A3B,main,own_method,accuracy,48.0,IndustryOR (100),paper run,all methods run under identical conditions
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,GPT-5.2,w/o iteration (first candidate only),own_ablation,accuracy,77.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,GPT-5,w/o iteration (first candidate only),own_ablation,accuracy,74.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,GPT-4.1,w/o iteration (first candidate only),own_ablation,accuracy,67.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,o3,w/o iteration (first candidate only),own_ablation,accuracy,73.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,o4-mini,w/o iteration (first candidate only),own_ablation,accuracy,73.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,Gemini-3-Flash,w/o iteration (first candidate only),own_ablation,accuracy,75.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,Gemini-2.5-Flash,w/o iteration (first candidate only),own_ablation,accuracy,66.0,IndustryOR (100),paper run,
+COOPA,2606.27611v1,Table 6 (ablation),COOPA,Qwen3-30B-A3B,w/o iteration (first candidate only),own_ablation,accuracy,42.0,IndustryOR (100),paper run,
+Agora-Opt,2604.25847v1,Table 1,OpenAI-o3,OpenAI-o3,main,plain_model,Pass@1 accuracy (5% rel. tol),70.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Gemini-2.5-Pro,Gemini-2.5-Pro,main,plain_model,Pass@1 accuracy (5% rel. tol),63.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,GPT-4o,GPT-4o,main,plain_model,Pass@1 accuracy (5% rel. tol),51.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Kimi-K2,Kimi-K2,main,plain_model,Pass@1 accuracy (5% rel. tol),55.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-R1,DeepSeek-R1,main,plain_model,Pass@1 accuracy (5% rel. tol),67.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-V3,DeepSeek-V3,main,plain_model,Pass@1 accuracy (5% rel. tol),56.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Qwen2.5-72B-Instruct,Qwen2.5-72B-Instruct,main,plain_model,Pass@1 accuracy (5% rel. tol),41.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Qwen3-32B,Qwen3-32B,main,plain_model,Pass@1 accuracy (5% rel. tol),54.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Qwen3-8B,Qwen3-8B,main,plain_model,Pass@1 accuracy (5% rel. tol),48.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,ORLM,ORLM 8B,main,baseline,Pass@1 accuracy (5% rel. tol),38.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,LLMOPT,LLMOPT 14B,main,baseline,Pass@1 accuracy (5% rel. tol),39.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,SIRL,SIRL 7B,main,baseline,Pass@1 accuracy (5% rel. tol),38.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,StepORLM,StepORLM 8B,main,baseline,Pass@1 accuracy (5% rel. tol),40.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3,GPT-4o,main,baseline,Pass@1 accuracy (5% rel. tol),30.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3,Gemini-2.5-Pro,main,baseline,Pass@1 accuracy (5% rel. tol),44.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,CoT,GPT-4o,main,baseline,Pass@1 accuracy (5% rel. tol),36.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,CoT,Gemini-2.5-Pro,main,baseline,Pass@1 accuracy (5% rel. tol),61.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,CAFA,GPT-4o,main,baseline,Pass@1 accuracy (5% rel. tol),39.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,CAFA,Gemini-2.5-Pro,main,baseline,Pass@1 accuracy (5% rel. tol),52.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,CoE,GPT-4o,main,baseline,Pass@1 accuracy (5% rel. tol),45.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 1,Agora-Opt,GPT-4o + DeepSeek-V3,main,own_method,Pass@1 accuracy (5% rel. tol),74.0,IndustryOR (stated 42 validated; values suggest 100),paper run,"5% relative tolerance, Pass@1; appendix says 42 validated problems but values look like /100"
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt,DeepSeek-V3 + Gemini-2.5-Pro,backbone pair,own_method,Pass@1 accuracy (5% rel. tol),76.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt,GPT-4o + Gemini-2.5-Pro,backbone pair,own_method,Pass@1 accuracy (5% rel. tol),83.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,full,own_ablation,Pass@1 accuracy (5% rel. tol),74.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,remove debate memory,own_ablation,Pass@1 accuracy (5% rel. tol),72.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,remove debug memory,own_ablation,Pass@1 accuracy (5% rel. tol),64.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,remove solution memory,own_ablation,Pass@1 accuracy (5% rel. tol),61.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,remove debate (single agent team),own_ablation,Pass@1 accuracy (5% rel. tol),59.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,"Table 3 (ablation, cumulative removals)",Agora-Opt,GPT-4o + DeepSeek-V3,remove agent team (vanilla GPT-4o),own_ablation,Pass@1 accuracy (5% rel. tol),51.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,GPT-4o + DeepSeek-V3,GPT-4o team only,own_ablation,Pass@1 accuracy (5% rel. tol),60.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,GPT-4o + DeepSeek-V3,DeepSeek-V3 team only,own_ablation,Pass@1 accuracy (5% rel. tol),71.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,GPT-4o + DeepSeek-V3,DeepSeek-V3 as centralized selector,own_ablation,Pass@1 accuracy (5% rel. tol),65.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,GPT-4o + DeepSeek-V3,GenPRM as centralized selector,own_ablation,Pass@1 accuracy (5% rel. tol),70.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Sec. 5.3.2 text (Fig. 5),Agora-Opt,GPT-4o + DeepSeek-V3,debate rounds: 1 round (inferred) -> 3 rounds,own_ablation,Pass@1 accuracy (5% rel. tol),71.0 -> 74.0,IndustryOR (stated 42 validated; values suggest 100),paper run,text says rises from 71.0 to 74.0 over later rounds; other points only in figure
+Agora-Opt,2604.25847v1,Table 5,Debate (applied to OptiMUS/CAFA),GPT-4o,debate on agentic methods,own_method_applied_to_baseline,Pass@1 accuracy (5% rel. tol),46.0,IndustryOR (stated 42 validated; values suggest 100),paper run,
+Agora-Opt,2604.25847v1,Table 5,Debate (applied to ORLM/StepORLM),8B open models,debate on training-centric methods,own_method_applied_to_baseline,Pass@1 accuracy (5% rel. tol),53.0,IndustryOR (stated 42 validated; values suggest 100),paper run,

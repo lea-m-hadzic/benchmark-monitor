@@ -1,0 +1,291 @@
+{
+ "IndustryOR (system)": {
+  "strict": {
+   "records": 53,
+   "papers": 9,
+   "groupable_records": 0,
+   "records_in_rankable_groups": 0,
+   "papers_in_rankable_groups": 0,
+   "group_sizes": [],
+   "pairs": 1378,
+   "pair_verdicts": {
+    "no": 603,
+    "uncertain": 775
+   },
+   "rankable_pair_share": 0.0,
+   "blockers_any": {
+    "answer_key": 40,
+    "test_contact": 38,
+    "sampling_protocol": 23,
+    "tolerance": 18,
+    "n_problems": 6,
+    "problem_set": 6,
+    "origin": 3,
+    "score": 3,
+    "metric": 2
+   },
+   "blockers_sole": {
+    "answer_key": 9,
+    "sampling_protocol": 2
+   }
+  },
+  "inclusive": {
+   "records": 53,
+   "papers": 9,
+   "groupable_records": 21,
+   "records_in_rankable_groups": 21,
+   "papers_in_rankable_groups": 4,
+   "group_sizes": [
+    17,
+    4
+   ],
+   "pairs": 1378,
+   "pair_verdicts": {
+    "no": 944,
+    "yes_with_inferred": 142,
+    "uncertain": 292
+   },
+   "rankable_pair_share": 0.103,
+   "blockers_any": {
+    "test_contact": 17,
+    "answer_key": 13,
+    "tolerance": 12,
+    "sampling_protocol": 7,
+    "n_problems": 6,
+    "problem_set": 6,
+    "origin": 3,
+    "score": 3,
+    "metric": 2
+   },
+   "blockers_sole": {
+    "test_contact": 6,
+    "tolerance": 5,
+    "answer_key": 4,
+    "sampling_protocol": 2
+   }
+  }
+ },
+ "BRIGHT (system; claim-eligible rows)": {
+  "strict": {
+   "records": 79,
+   "papers": 7,
+   "groupable_records": 0,
+   "records_in_rankable_groups": 0,
+   "papers_in_rankable_groups": 0,
+   "group_sizes": [],
+   "pairs": 3081,
+   "pair_verdicts": {
+    "uncertain": 1641,
+    "no": 1440
+   },
+   "rankable_pair_share": 0.0,
+   "blockers_any": {
+    "selection_protocol": 78,
+    "excluded_ids_applied": 58,
+    "test_contact": 38,
+    "origin": 17,
+    "external_resources": 4,
+    "document_setting": 3,
+    "score": 1
+   },
+   "blockers_sole": {
+    "selection_protocol": 13
+   }
+  },
+  "inclusive": {
+   "records": 79,
+   "papers": 7,
+   "groupable_records": 13,
+   "records_in_rankable_groups": 10,
+   "papers_in_rankable_groups": 1,
+   "group_sizes": [
+    10,
+    1,
+    1,
+    1
+   ],
+   "pairs": 3081,
+   "pair_verdicts": {
+    "yes_with_inferred": 45,
+    "no": 1512,
+    "uncertain": 1524
+   },
+   "rankable_pair_share": 0.0146,
+   "blockers_any": {
+    "excluded_ids_applied": 58,
+    "test_contact": 32,
+    "origin": 17,
+    "external_resources": 4,
+    "document_setting": 3,
+    "score": 1
+   },
+   "blockers_sole": {
+    "excluded_ids_applied": 19,
+    "origin": 7,
+    "score": 1
+   }
+  }
+ },
+ "BRIGHT (retriever; claim-eligible rows)": {
+  "strict": {
+   "records": 38,
+   "papers": 7,
+   "groupable_records": 0,
+   "records_in_rankable_groups": 0,
+   "papers_in_rankable_groups": 0,
+   "group_sizes": [],
+   "pairs": 703,
+   "pair_verdicts": {
+    "uncertain": 203,
+    "no": 500
+   },
+   "rankable_pair_share": 0.0,
+   "blockers_any": {
+    "selection_protocol": 38,
+    "excluded_ids_applied": 19,
+    "origin": 12,
+    "test_contact": 9,
+    "query_formulation": 4,
+    "score": 1,
+    "document_setting": 1
+   },
+   "blockers_sole": {
+    "selection_protocol": 11
+   }
+  },
+  "inclusive": {
+   "records": 38,
+   "papers": 7,
+   "groupable_records": 11,
+   "records_in_rankable_groups": 8,
+   "papers_in_rankable_groups": 1,
+   "group_sizes": [
+    6,
+    2,
+    1,
+    1,
+    1
+   ],
+   "pairs": 703,
+   "pair_verdicts": {
+    "yes_with_inferred": 16,
+    "no": 506,
+    "uncertain": 181
+   },
+   "rankable_pair_share": 0.0228,
+   "blockers_any": {
+    "excluded_ids_applied": 19,
+    "origin": 12,
+    "test_contact": 7,
+    "query_formulation": 4,
+    "score": 1,
+    "document_setting": 1
+   },
+   "blockers_sole": {
+    "origin": 7,
+    "excluded_ids_applied": 3,
+    "score": 1
+   }
+  }
+ },
+ "BRIGHT (reranker; claim-eligible rows)": {
+  "strict": {
+   "records": 31,
+   "papers": 7,
+   "groupable_records": 0,
+   "records_in_rankable_groups": 0,
+   "papers_in_rankable_groups": 0,
+   "group_sizes": [],
+   "pairs": 465,
+   "pair_verdicts": {
+    "no": 362,
+    "uncertain": 103
+   },
+   "rankable_pair_share": 0.0,
+   "blockers_any": {
+    "selection_protocol": 31,
+    "excluded_ids_applied": 29,
+    "test_contact": 21,
+    "reranker_query": 8,
+    "origin": 4,
+    "query_formulation": 4,
+    "external_resources": 4,
+    "first_stage": 4,
+    "rerank_depth": 4,
+    "document_setting": 1
+   },
+   "blockers_sole": {
+    "selection_protocol": 2
+   }
+  },
+  "inclusive": {
+   "records": 31,
+   "papers": 7,
+   "groupable_records": 2,
+   "records_in_rankable_groups": 0,
+   "papers_in_rankable_groups": 0,
+   "group_sizes": [
+    1,
+    1
+   ],
+   "pairs": 465,
+   "pair_verdicts": {
+    "no": 362,
+    "uncertain": 103
+   },
+   "rankable_pair_share": 0.0,
+   "blockers_any": {
+    "excluded_ids_applied": 29,
+    "test_contact": 17,
+    "reranker_query": 8,
+    "origin": 4,
+    "query_formulation": 4,
+    "external_resources": 4,
+    "first_stage": 4,
+    "rerank_depth": 4,
+    "document_setting": 1
+   },
+   "blockers_sole": {
+    "excluded_ids_applied": 9
+   }
+  }
+ },
+ "BRIGHT (system), PB1 presumed everywhere": {
+  "inclusive": {
+   "records": 79,
+   "papers": 7,
+   "groupable_records": 32,
+   "records_in_rankable_groups": 28,
+   "papers_in_rankable_groups": 6,
+   "group_sizes": [
+    16,
+    10,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs": 3081,
+   "pair_verdicts": {
+    "yes_with_inferred": 166,
+    "no": 1512,
+    "uncertain": 1403
+   },
+   "rankable_pair_share": 0.0539,
+   "blockers_any": {
+    "test_contact": 32,
+    "origin": 17,
+    "external_resources": 4,
+    "document_setting": 3,
+    "score": 1
+   },
+   "blockers_sole": {
+    "test_contact": 23,
+    "origin": 13,
+    "score": 1,
+    "document_setting": 1
+   }
+  }
+ }
+}

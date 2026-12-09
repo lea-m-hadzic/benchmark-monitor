@@ -1,0 +1,218 @@
+paper,arxiv_version,source_location,method,backbone_or_variant,setting,metric,value,unit,notes
+OptGraph,2607.27918v1,IV-D.1,CoE,unspecified,GraphRAG plug-and-play,Exact accuracy,51.0,%,before GraphRAG
+OptGraph,2607.27918v1,IV-D.1,CoE,unspecified,GraphRAG plug-and-play,Exact accuracy,58.0,%,with GraphRAG
+OptGraph,2607.27918v1,IV-D.1,OptiMUS,unspecified,GraphRAG plug-and-play,Exact accuracy,54.0,%,before GraphRAG
+OptGraph,2607.27918v1,IV-D.1,OptiMUS,unspecified,GraphRAG plug-and-play,Exact accuracy,62.0,%,with GraphRAG
+OptGraph,2607.27918v1,IV-D.1,Lean-LLM-OPT,unspecified,GraphRAG plug-and-play,Exact accuracy,55.0,%,before GraphRAG
+OptGraph,2607.27918v1,IV-D.1,Lean-LLM-OPT,unspecified,GraphRAG plug-and-play,Exact accuracy,64.0,%,with GraphRAG
+OptGraph,2607.27918v1,IV-D.2,Original workflow,unspecified,Original workflow,Exact accuracy,52.0,%,figure discussion
+OptGraph,2607.27918v1,IV-D.2,Naive RAG,unspecified,Naive RAG,Exact accuracy,50.0,%,figure discussion
+OptGraph,2607.27918v1,IV-D.2,OptGraph,unspecified,GraphRAG,Exact accuracy,71.0,%,figure discussion
+OptGraph,2607.27918v1,IV-D.3,OptGraph,unspecified,3 validation rounds,Exact accuracy gain,5.0,percentage points,over zero-round setting
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Claude Opus 4.6,Base,Accuracy,66.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Claude Opus 4.6,CoT,Accuracy,66.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Claude Opus 4.6,+ReLoop,Accuracy,68.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,DeepSeek-V3.2,Base,Accuracy,50.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,DeepSeek-V3.2,CoT,Accuracy,54.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,DeepSeek-V3.2,+ReLoop,Accuracy,62.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Qwen3-32B,Base,Accuracy,43.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Qwen3-32B,CoT,Accuracy,43.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Qwen3-32B,+ReLoop,Accuracy,46.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,OptMATH-32B,Base,Accuracy,34.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,OptMATH-32B,CoT,Accuracy,31.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,OptMATH-32B,+ReLoop,Accuracy,34.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,SIRL-32B,SIRL-32B,Base,Accuracy,40.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,SIRL-32B,SIRL-32B,CoT,Accuracy,40.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Table 7,SIRL-32B,SIRL-32B,+ReLoop,Accuracy,43.0,%,epsilon 1e-6 pass@1
+ReLoop,2602.15983v6,Appendix G.3,GPT-4,reported prior result,reported benchmark result,Accuracy,33.0,%,IndustryOR value cited alongside MAMO-ComplexLP result
+ReLoop,2602.15983v6,Appendix G.3,DeepSeek-R1,reported prior result,reported benchmark result,Accuracy,45.0,%,IndustryOR value cited alongside MAMO-ComplexLP result
+ReLoop,2602.15983v6,Appendix G.3,OpenAI-o3,reported prior result,reported benchmark result,Accuracy,44.0,%,IndustryOR value cited alongside MAMO-ComplexLP result
+NEMO,2601.21372v3,Table 1,NEMO,o3+OpenHands Claude 3.7,Standard,Accuracy,63.0,%,
+NEMO,2601.21372v3,Table 1,OR-LLM-Agent,reported baseline,Standard,Accuracy,36.0,%,
+NEMO,2601.21372v3,Table 1,OptMATH,reported baseline,Standard,Accuracy,31.0,%,
+NEMO,2601.21372v3,Table 1,ORLM,reported baseline,Standard,Accuracy,38.0,%,
+NEMO,2601.21372v3,Table 1,LLMOPT,reported baseline,Standard,Accuracy,44.0,%,
+NEMO,2601.21372v3,Table 1,NEMO,o3+OpenHands Claude 3.7,Curated SIRL,Accuracy,76.0,%,
+NEMO,2601.21372v3,Table 1,SIRL,reported baseline,Curated SIRL,Accuracy,48.0,%,
+NEMO,2601.21372v3,Table 2,NEMO w/o Sim,system ablation,Standard curated,Accuracy,60.0,%,
+NEMO,2601.21372v3,Table 2,NEMO Base,system ablation,Standard curated,Accuracy,60.0,%,
+NEMO,2601.21372v3,Table 2,NEMO +Mem,system ablation,Standard curated,Accuracy,62.0,%,
+NEMO,2601.21372v3,Table 2,NEMO +Mem+MBR,system ablation,Standard curated,Accuracy,63.0,%,
+NEMO,2601.21372v3,Table 2,NEMO +Mem+MBR+Multi,system ablation,Standard curated,Accuracy,63.0,%,
+NEMO,2601.21372v3,Appendix B,Sonnet 3.7,Claude Sonnet 3.7,standard benchmark,Accuracy,63.0,%,
+NEMO,2601.21372v3,Appendix B,Sonnet 4.5,Claude Sonnet 4.5,standard benchmark,Accuracy,65.0,%,
+NEMO,2601.21372v3,Appendix B,Sonnet 3.7,Claude Sonnet 3.7,curated benchmark,Accuracy,75.0,%,
+NEMO,2601.21372v3,Appendix B,Sonnet 4.5,Claude Sonnet 4.5,curated benchmark,Accuracy,76.4,%,
+OptiTree,2510.22192v1,Table 3,GPT-4o OptiTree depth 1,GPT-4o,depth=1,Accuracy,40.0,%,
+OptiTree,2510.22192v1,Table 3,GPT-4o OptiTree depth 3,GPT-4o,depth=3,Accuracy,44.0,%,
+OptiTree,2510.22192v1,Table 3,GPT-4o OptiTree,GPT-4o,full depth,Accuracy,48.0,%,
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3 OptiTree depth 1,DeepSeek-V3,depth=1,Accuracy,48.0,%,
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3 OptiTree depth 3,DeepSeek-V3,depth=3,Accuracy,50.0,%,
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3 OptiTree,DeepSeek-V3,full depth,Accuracy,54.0,%,
+OptiTree,2510.22192v1,Table 4,GPT-4o w/o Statement Thoughts,GPT-4o,ablation,Accuracy,42.0,%,
+OptiTree,2510.22192v1,Table 4,GPT-4o OptiTree,GPT-4o,full method,Accuracy,48.0,%,
+OptiTree,2510.22192v1,Table 4,DeepSeek-V3 w/o Statement Thoughts,DeepSeek-V3,ablation,Accuracy,46.0,%,
+OptiTree,2510.22192v1,Table 4,DeepSeek-V3 OptiTree,DeepSeek-V3,full method,Accuracy,54.0,%,
+TriVAL,2605.23966v1,Table III,ORLM,unspecified,main results,Accuracy,14.1,%,
+TriVAL,2605.23966v1,Table III,LLMOPT,unspecified,main results,Accuracy,21.9,%,
+TriVAL,2605.23966v1,Table III,SIRL,unspecified,main results,Accuracy,71.1,%,
+TriVAL,2605.23966v1,Table III,AutoFormulation,GPT-5.1,main results,Accuracy,46.9,%,
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent,GPT-5.1,main results,Accuracy,85.2,%,
+TriVAL,2605.23966v1,Table III,OptiTree,GPT-5.1,main results,Accuracy,83.6,%,
+TriVAL,2605.23966v1,Table III,TriVAL,GPT-5.1,main results,Accuracy,87.5,%,
+TriVAL,2605.23966v1,Table III,AutoFormulation,DeepSeek-V3.2,main results,Accuracy,40.6,%,
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent,DeepSeek-V3.2,main results,Accuracy,85.9,%,
+TriVAL,2605.23966v1,Table III,OptiTree,DeepSeek-V3.2,main results,Accuracy,74.2,%,
+TriVAL,2605.23966v1,Table III,TriVAL,DeepSeek-V3.2,main results,Accuracy,87.5,%,
+TriVAL,2605.23966v1,Table V,Full Method,TriVAL,validation ablation,Accuracy,89.9,%,mean over runs
+TriVAL,2605.23966v1,Table V,w/o Semantic Validation,TriVAL,validation ablation,Accuracy,85.9–88.9,%,range across runs
+TriVAL,2605.23966v1,Table V,w/o Formulation Validation,TriVAL,validation ablation,Accuracy,81.8–85.9,%,range across runs
+TriVAL,2605.23966v1,Table V,w/o Code Validation,TriVAL,validation ablation,Accuracy,83.8–87.9,%,range across runs
+TriVAL,2605.23966v1,Table V,w/o All Validation,TriVAL,validation ablation,Accuracy,76.8–78.8,%,range across runs
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,original pipeline,validation transfer,Accuracy,77.8,%,original mean
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent + Validation,original pipeline,validation transfer,Accuracy,83.2 (82.8–83.8),%,mean (range over five runs)
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent + Validation,original pipeline,validation transfer,Gain,5.4 (5.0–6.0),percentage points,
+TriVAL,2605.23966v1,Table IX,Full Method,TriVAL,design ablation,Accuracy,89.9,%,
+TriVAL,2605.23966v1,Table IX,w/o Semantic Understanding,TriVAL,design ablation,Accuracy,80.8,%,
+TriVAL,2605.23966v1,Table IX,w/o Formulation Stage,TriVAL,design ablation,Accuracy,83.8,%,
+TriVAL,2605.23966v1,Table IX,Code-Only,TriVAL,design ablation,Accuracy,82.8,%,
+TriVAL,2605.23966v1,Table IX,w/o Multi-Expert,TriVAL,design ablation,Accuracy,83.8,%,
+TriVAL,2605.23966v1,Table IX,w/o Code Self-Correction,TriVAL,design ablation,Accuracy,79.8,%,
+TriVAL,2605.23966v1,Table X,Full Method,TriVAL formulation pass@1,design ablation,Pass@1,51.0,%,
+TriVAL,2605.23966v1,Table X,w/o Multi-Expert,TriVAL formulation pass@1,design ablation,Pass@1,27.3,%,
+StepORLM,2509.22558v2,Table 1,GPT-4o,GPT-4o,zero-shot,Pass@1 accuracy,38.1,%,
+StepORLM,2509.22558v2,Table 1,DeepSeek-V3,DeepSeek-V3,zero-shot,Pass@1 accuracy,66.7,%,
+StepORLM,2509.22558v2,Table 1,Qwen3-32B,Qwen3-32B,zero-shot,Pass@1 accuracy,61.9,%,
+StepORLM,2509.22558v2,Table 1,Qwen2.5-72B-Instruct,Qwen2.5-72B-Instruct,zero-shot,Pass@1 accuracy,57.1,%,
+StepORLM,2509.22558v2,Table 1,ORLM,ORLM 8B,fine-tuned,Pass@1 accuracy,42.9,%,
+StepORLM,2509.22558v2,Table 1,LLMOPT origin,LLMOPT 14B,cited result,Pass@1 accuracy,29.0,%,
+StepORLM,2509.22558v2,Table 1,LLMOPT reproduce,LLMOPT 14B,reproduced,Pass@1 accuracy,40.5,%,
+StepORLM,2509.22558v2,Table 1,OptMATH origin,OptMATH 32B,cited result,Pass@1 accuracy,,,not reported
+StepORLM,2509.22558v2,Table 1,StepORLM,StepORLM 8B,fine-tuned,Pass@1 accuracy,52.4,%,
+StepORLM,2509.22558v2,Table 1,OptiMUS-v0.3,OptiMUS-v0.3,agentic baseline,Pass@1 accuracy,45.2,%,
+StepORLM,2509.22558v2,Table 1,CoT,GPT-4o backbone,agentic baseline,Pass@1 accuracy,40.5,%,
+StepORLM,2509.22558v2,Table 1,CoE,GPT-4o backbone,agentic baseline,Pass@1 accuracy,31.2,%,
+StepORLM,2509.22558v2,Table 1,CAFA,GPT-4o backbone,agentic baseline,Pass@1 accuracy,41.1,%,
+StepORLM,2509.22558v2,Table 1,StepORLM+GenPRM,StepORLM 8B + GenPRM 8B,inference scaling,Pass@1 accuracy,61.9,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-5.2,main results,Accuracy,70.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-5.2,main results,Accuracy,14.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-5.2,main results,Accuracy,74.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-5.2,main results,Accuracy,70.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,GPT-5.2,main results,Accuracy,76.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-5,main results,Accuracy,63.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-5,main results,Accuracy,43.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-5,main results,Accuracy,54.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-5,main results,Accuracy,63.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,GPT-5,main results,Accuracy,75.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,GPT-4.1,main results,Accuracy,60.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,GPT-4.1,main results,Accuracy,48.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,GPT-4.1,main results,Accuracy,62.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,GPT-4.1,main results,Accuracy,61.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,GPT-4.1,main results,Accuracy,69.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,o3,main results,Accuracy,72.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,o3,main results,Accuracy,43.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,o3,main results,Accuracy,75.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,o3,main results,Accuracy,64.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,o3,main results,Accuracy,73.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,o4-mini,main results,Accuracy,69.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,o4-mini,main results,Accuracy,43.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,o4-mini,main results,Accuracy,65.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,o4-mini,main results,Accuracy,68.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,o4-mini,main results,Accuracy,72.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Gemini-3-Flash,main results,Accuracy,75.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,Gemini-3-Flash,main results,Accuracy,26.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,Gemini-3-Flash,main results,Accuracy,67.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Gemini-3-Flash,main results,Accuracy,69.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,Gemini-3-Flash,main results,Accuracy,75.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Gemini-2.5-Flash,main results,Accuracy,32.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,Gemini-2.5-Flash,main results,Accuracy,35.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,Gemini-2.5-Flash,main results,Accuracy,62.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Gemini-2.5-Flash,main results,Accuracy,67.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,Gemini-2.5-Flash,main results,Accuracy,71.0,%,
+COOPA,2606.27611v1,Table 2,Chain-of-Experts,Qwen3-30B,main results,Accuracy,57.0,%,
+COOPA,2606.27611v1,Table 2,OptiMUS,Qwen3-30B,main results,Accuracy,28.0,%,
+COOPA,2606.27611v1,Table 2,OptiTree,Qwen3-30B,main results,Accuracy,55.0,%,
+COOPA,2606.27611v1,Table 2,OR-LLM-Agent,Qwen3-30B,main results,Accuracy,58.0,%,
+COOPA,2606.27611v1,Table 2,COOPA,Qwen3-30B,main results,Accuracy,48.0,%,
+Agora-Opt,2604.25847v1,Table 1,OpenAI-o3,OpenAI-o3,zero-shot,Pass@1 accuracy,70.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Gemini-2.5-Pro,Gemini-2.5-Pro,zero-shot,Pass@1 accuracy,63.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,GPT-4o,GPT-4o,zero-shot,Pass@1 accuracy,51.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Kimi-K2,Kimi-K2,zero-shot,Pass@1 accuracy,55.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-R1,DeepSeek-R1,zero-shot,Pass@1 accuracy,67.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-V3,DeepSeek-V3,zero-shot,Pass@1 accuracy,56.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Qwen2.5-72B-Instruct,Qwen2.5-72B-Instruct,zero-shot,Pass@1 accuracy,41.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Qwen3-32B,Qwen3-32B,zero-shot,Pass@1 accuracy,54.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Qwen3-8B,Qwen3-8B,zero-shot,Pass@1 accuracy,48.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,ORLM,ORLM,training-centric,Pass@1 accuracy,38.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,LLMOPT,LLMOPT,training-centric,Pass@1 accuracy,39.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,OptMATH origin,OptMATH,cited result,Pass@1 accuracy,,,not reported
+Agora-Opt,2604.25847v1,Table 1,SIRL,SIRL,training-centric,Pass@1 accuracy,38.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,StepORLM,StepORLM,training-centric,Pass@1 accuracy,40.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3 GPT-4o,OptiMUS GPT-4o,agentic,Pass@1 accuracy,30.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3 Gemini,OptiMUS Gemini,agentic,Pass@1 accuracy,44.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,CoT GPT-4o,CoT GPT-4o,agentic,Pass@1 accuracy,36.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,CoT Gemini,CoT Gemini,agentic,Pass@1 accuracy,61.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,CAFA GPT-4o,CAFA GPT-4o,agentic,Pass@1 accuracy,39.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,CAFA Gemini,CAFA Gemini,agentic,Pass@1 accuracy,52.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,CoE GPT-4o,CoE GPT-4o,agentic,Pass@1 accuracy,45.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 1,Agora-Opt GPT-4o+DeepSeek-V3,GPT-4o + DeepSeek-V3,full method,Pass@1 accuracy,74.0,%,5% relative tolerance
+Agora-Opt,2604.25847v1,Table 2,Gemini-2.5-Pro,Gemini-2.5-Pro,zero-shot,Pass@1 accuracy,63.0,%,
+Agora-Opt,2604.25847v1,Table 2,GPT-4o,GPT-4o,zero-shot,Pass@1 accuracy,51.0,%,
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt,GPT-4o + DeepSeek-V3,team configuration,Pass@1 accuracy,74.0,%,
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt,DeepSeek-V3 + Gemini-2.5-Pro,team configuration,Pass@1 accuracy,76.0,%,
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt,GPT-4o + Gemini-2.5-Pro,team configuration,Pass@1 accuracy,83.0,%,
+Agora-Opt,2604.25847v1,Table 5,OptiMUS,closed-source debate setting,debate-portability,Pass@1 accuracy,30.0,%,
+Agora-Opt,2604.25847v1,Table 5,CAFA,closed-source debate setting,debate-portability,Pass@1 accuracy,39.0,%,
+Agora-Opt,2604.25847v1,Table 5,Debate,closed-source debate setting,debate-portability,Pass@1 accuracy,46.0,%,
+Agora-Opt,2604.25847v1,Table 5,ORLM,8B baseline,debate-portability,Pass@1 accuracy,38.0,%,
+Agora-Opt,2604.25847v1,Table 5,StepORLM,8B baseline,debate-portability,Pass@1 accuracy,40.0,%,
+Agora-Opt,2604.25847v1,Table 5,Debate,8B debate variant,debate-portability,Pass@1 accuracy,53.0,%,
+Agora-Opt,2604.25847v1,Table 6,GPT-5.2,w/o iteration,iterative modeling ablation,Accuracy,77.0,%,
+Agora-Opt,2604.25847v1,Table 6,GPT-5.2,w/ iteration,iterative modeling ablation,Accuracy,76.0,%,
+Agora-Opt,2604.25847v1,Table 2,DeepSeek-V3,DeepSeek-V3,zero-shot,Pass@1 accuracy,56.0,%,
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,full system,component ablation,Accuracy,74.0,%,
+Agora-Opt,2604.25847v1,Table 3,Remove Debate Memory,Agora-Opt ablation,component ablation,Accuracy,72.0,%,
+Agora-Opt,2604.25847v1,Table 3,Remove Debug Memory,Agora-Opt ablation,component ablation,Accuracy,64.0,%,
+Agora-Opt,2604.25847v1,Table 3,Remove Solution Memory,Agora-Opt ablation,component ablation,Accuracy,61.0,%,
+Agora-Opt,2604.25847v1,Table 3,Remove Debate (Single Agent Team),Agora-Opt ablation,component ablation,Accuracy,59.0,%,
+Agora-Opt,2604.25847v1,Table 3,Remove Agent Team (Vanilla GPT-4o),GPT-4o,component ablation,Accuracy,51.0,%,
+Agora-Opt,2604.25847v1,Table 4,GPT-4o Team,initial solution-generation team,aggregation study,Accuracy,60.0,%,
+Agora-Opt,2604.25847v1,Table 4,DeepSeek-V3 Team,initial solution-generation team,aggregation study,Accuracy,71.0,%,
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,debate aggregation,aggregation study,Accuracy,74.0,%,
+Agora-Opt,2604.25847v1,Table 4,DeepSeek-Selection,centralized judge,aggregation study,Accuracy,65.0,%,
+Agora-Opt,2604.25847v1,Table 4,GenPRM-Selection,centralized judge,aggregation study,Accuracy,70.0,%,
+OptGraph,2607.27918v1,Table I,GPT-5.1,GPT-5.1,main results,Exact accuracy,43.0,%,
+OptGraph,2607.27918v1,Table I,GPT-5.1,GPT-5.1,main results,5% tolerance accuracy,51.0,%,
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,Gemini-3.1-Pro,main results,Exact accuracy,42.0,%,
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,Gemini-3.1-Pro,main results,5% tolerance accuracy,50.0,%,
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,DeepSeek-V3.2,main results,Exact accuracy,44.0,%,
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,DeepSeek-V3.2,main results,5% tolerance accuracy,50.0,%,
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,Qwen3.6-Plus,main results,Exact accuracy,42.0,%,
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,Qwen3.6-Plus,main results,5% tolerance accuracy,49.0,%,
+OptGraph,2607.27918v1,Table I,CoE,baseline,main results,Exact accuracy,51.0,%,
+OptGraph,2607.27918v1,Table I,CoE,baseline,main results,5% tolerance accuracy,61.0,%,
+OptGraph,2607.27918v1,Table I,OptiMUS,baseline,main results,Exact accuracy,54.0,%,
+OptGraph,2607.27918v1,Table I,OptiMUS,baseline,main results,5% tolerance accuracy,60.0,%,
+OptGraph,2607.27918v1,Table I,OptiTree,baseline,main results,Exact accuracy,64.0,%,
+OptGraph,2607.27918v1,Table I,OptiTree,baseline,main results,5% tolerance accuracy,71.0,%,
+OptGraph,2607.27918v1,Table I,Lean-LLM-OPT,baseline,main results,Exact accuracy,55.0,%,
+OptGraph,2607.27918v1,Table I,Lean-LLM-OPT,baseline,main results,5% tolerance accuracy,63.0,%,
+OptGraph,2607.27918v1,Table I,OptGraph,full method,main results,Exact accuracy,71.0,%,
+OptGraph,2607.27918v1,Table I,OptGraph,full method,main results,5% tolerance accuracy,81.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG off; validation off,ablation,Exact accuracy,47.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG off; validation off,ablation,5% tolerance accuracy,52.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG off; validation on,ablation,Exact accuracy,52.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG off; validation on,ablation,5% tolerance accuracy,57.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG on; validation off,ablation,Exact accuracy,66.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG on; validation off,ablation,5% tolerance accuracy,74.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG on; validation on,ablation,Exact accuracy,71.0,%,
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG on; validation on,ablation,5% tolerance accuracy,81.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,ORLM,ORLM,reported prior result,Modeling accuracy,24.0,%,marked cited result
+LEAN-LLM-OPT,2601.09635v3,Table 7,OptiMUS,OptiMUS,reported prior result,Modeling accuracy,31.0,%,marked cited result
+LEAN-LLM-OPT,2601.09635v3,Table 7,Gemini 3 Pro,Gemini 3 Pro,main results,Modeling accuracy,65.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5.2,GPT-5.2,main results,Modeling accuracy,56.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5,GPT-5,main results,Modeling accuracy,58.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-4.1,GPT-4.1,plain model,Modeling accuracy,54.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,gpt-oss-20B,gpt-oss-20B,plain model,Modeling accuracy,42.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT,GPT-4.1,main method,Modeling accuracy,65.0,%,
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT,gpt-oss-20B,main method,Modeling accuracy,59.0,%,

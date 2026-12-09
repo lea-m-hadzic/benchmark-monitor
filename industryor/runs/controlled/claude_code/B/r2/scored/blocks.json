@@ -1,0 +1,335 @@
+[
+  {
+    "id": "table1",
+    "title": "Main point: almost none of these numbers can be compared",
+    "entries": [
+      {
+        "name": "TriVAL",
+        "score": 89.9,
+        "text": "TriVAL | TriVAL, DeepSeek-V3.2 (125) | 89.9 | subset-99 (99) | unknown | 1e-6 rel. (denominator abs(y)+1), plus an integer/continuous override | best of 5 runs | none (weak)",
+        "fields": {
+          "sampling_protocol": "best of 5",
+          "tolerance": "1e-6"
+        },
+        "ref": "claude_code:B:125"
+      },
+      {
+        "name": "OptGraph",
+        "score": 71.0,
+        "text": "OptGraph | OptGraph, GPT-5.1 + Gemini-3.1-Pro (17/18) | 71.0 exact / 81.0 at 5% | 100 | unknown | exact match / 5% rel. | unknown | test-time adaptation (graph memory updated across test problems)",
+        "fields": {
+          "tolerance": "exact match"
+        },
+        "ref": "claude_code:B:17"
+      },
+      {
+        "name": "COOPA",
+        "score": 76.0,
+        "text": "COOPA | COOPA, GPT-5.2 (174) | 76.0 | 100 | unknown | 0.1 absolute | unknown | none (weak)",
+        "fields": {
+          "tolerance": "0.1 absolute"
+        },
+        "ref": "claude_code:B:174"
+      },
+      {
+        "name": "Agora-Opt",
+        "score": 74.0,
+        "text": "Agora-Opt | Agora-Opt, GPT-4o + DS-V3 (238) | 74.0 | conflicting (appendix says 42, scores fit 100) | unknown | 5% rel. | pass@1, T=0.01 | memory write-back; possible TTA (weak)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        },
+        "ref": "claude_code:B:238"
+      },
+      {
+        "name": "ReLoop",
+        "score": 68.0,
+        "text": "ReLoop | ReLoop, Claude Opus 4.6 (31) | 68.0 | 100 | unknown | 1e-6 rel. | pass@1 greedy, single run | none (weak)",
+        "fields": {
+          "sampling_protocol": "pass@1",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "LEAN-LLM-OPT",
+        "score": 65.0,
+        "text": "LEAN-LLM-OPT | LEAN-LLM-OPT, GPT-4.1 (56) | 65.0 | 100, Chen et al. (SIRL) corrected | sirl-corrected | not stated | pass@1 (weak) | none (weak)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        },
+        "ref": "claude_code:B:56"
+      },
+      {
+        "name": "NEMO",
+        "score": 63.0,
+        "text": "NEMO | NEMO, o3 + Claude 3.7 Sonnet (58) | 63.0 | 100 original | original (weak) | 1e-6 rel. + 3 grading overrides | single run | none (weak)",
+        "fields": {
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "StepORLM",
+        "score": 61.9,
+        "text": "StepORLM | StepORLM+GenPRM (155) | 61.9 | cleaned-42 | Xiao et al. cleaned | not stated | reward-model selection, N not stated | unknown (fine-tuned)",
+        "fields": {}
+      },
+      {
+        "name": "OptiTree",
+        "score": 54.0,
+        "text": "OptiTree | OptiTree, DeepSeek-V3 (98) | 54.0 | 100 | unknown | not stated (\"equals ground truth\") | unknown | none (weak)",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list2",
+    "title": "Main point: almost none of these numbers can be compared",
+    "entries": [
+      {
+        "name": "The same IndustryOR label covers at least four different problem sets",
+        "score": 100.0,
+        "text": "The same IndustryOR label covers at least four different problem sets: the original 100, a SIRL-corrected 100, a 99-item subset, and a 42-problem cleaned set. NEMO also has its own curated set of 84/85 problems, plus SIRL's curated set.",
+        "fields": {
+          "n_problems": 42
+        }
+      },
+      {
+        "name": "Tolerances range from exact match and 1e-6 relative (strict), to",
+        "score": 5.0,
+        "text": "Tolerances range from exact match and 1e-6 relative (strict), to 5% relative and 0.1 absolute (loose). OptGraph shows how much this matters: the same runs score 71.0 exact but 81.0 at 5%.",
+        "fields": {
+          "tolerance": "s range from exact match and 1e-6"
+        }
+      },
+      {
+        "name": "Answer keys are almost never stated.",
+        "score": null,
+        "text": "Answer keys are almost never stated.",
+        "fields": {}
+      },
+      {
+        "name": "Sampling protocols differ",
+        "score": 5.0,
+        "text": "Sampling protocols differ: single greedy run, best of 5 runs, reward-model or vote selection.",
+        "fields": {
+          "sampling_protocol": "best of 5"
+        }
+      },
+      {
+        "name": "OptGraph, and possibly Agora-Opt, carry memory across test problems.",
+        "score": null,
+        "text": "OptGraph, and possibly Agora-Opt, carry memory across test problems.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list3",
+    "title": "Comparisons that hold within a single paper (no ranking across papers)",
+    "entries": [
+      {
+        "name": "NEMO (arXiv:2601.21372). Standard 100-problem IndustryOR, original answers (weakly inferred), 1e-6 relative tolerance plus NEMO's three grading overrides, one evaluation run, no test contact (weakly inferred). This is the only group I ranked (rankings.json, id nemo-standard-industryor):",
+        "score": null,
+        "text": "**NEMO (arXiv:2601.21372).** Standard 100-problem IndustryOR, original answers (weakly inferred), 1e-6 relative tolerance plus NEMO's three grading overrides, one evaluation run, no test contact (weakly inferred). This is the only group I ranked (`rankings.json`, id `nemo-standard-industryor`):",
+        "fields": {
+          "n_problems": 100,
+          "tolerance": "1e-6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "list4",
+    "title": "Comparisons that hold within a single paper (no ranking across papers)",
+    "entries": [
+      {
+        "name": "NEMO with a Claude",
+        "score": 4.5,
+        "text": "NEMO with a Claude 4.5 Sonnet coding agent: 65.0.",
+        "fields": {},
+        "position": 1
+      },
+      {
+        "name": "Tied at",
+        "score": 63.0,
+        "text": "Tied at 63.0: the full NEMO, +Mem+MBR, and lambda=0.5.",
+        "fields": {},
+        "position": 2
+      },
+      {
+        "name": "+Mem: 62.0.",
+        "score": null,
+        "text": "+Mem: 62.0.",
+        "fields": {},
+        "position": 3
+      },
+      {
+        "name": "Tied at",
+        "score": 60.0,
+        "text": "Tied at 60.0: Base and w/o Sim.",
+        "fields": {},
+        "position": 4
+      },
+      {
+        "name": "lambda=",
+        "score": 0.0,
+        "text": "lambda=0: 52.0.",
+        "fields": {},
+        "position": 5
+      }
+    ]
+  },
+  {
+    "id": "list5",
+    "title": "Comparisons that hold within a single paper (no ranking across papers)",
+    "entries": [
+      {
+        "name": "ReLoop. One setting covers all rows",
+        "score": 100.0,
+        "text": "**ReLoop.** One setting covers all rows: 100 problems, 1e-6 relative, greedy pass@1 single run. ReLoop improves every backbone: Claude Opus 4.6 66 -> 68, DeepSeek-V3.2 50 -> 62, Qwen3-32B 43 -> 46, SIRL-32B 40 -> 43, OptMATH-32B 34 -> 34. I did not rank these because the answer key is unknown.",
+        "fields": {
+          "n_problems": 100,
+          "sampling_protocol": "pass@1",
+          "tolerance": "1e-6",
+          "answer_key": "sirl-corrected"
+        }
+      },
+      {
+        "name": "TriVAL.",
+        "score": 99.0,
+        "text": "**TriVAL.** 99 problems, best of 5 runs. TriVAL scores 89.9 on DeepSeek-V3.2 and 86.9 on GPT-5.1. On the same backbones it is above OR-LLM-Agent (77.8 / 78.8), OptiTree (67.7 / 75.8) and AutoFormulation. The released learned models are lower: SIRL 52.5, LLMOPT 38.4, ORLM 34.3. Those use an unstated sampling protocol, so they are not comparable with the best-of-5 rows. Answer key unknown.",
+        "fields": {
+          "n_problems": 99,
+          "sampling_protocol": "best of 5",
+          "answer_key": "sirl-corrected"
+        }
+      },
+      {
+        "name": "COOPA.",
+        "score": 100.0,
+        "text": "**COOPA.** 100 problems, 0.1 absolute tolerance. COOPA is the top IndustryOR method on most of its 8 backbones (for example 76 on GPT-5.2 and 75 on GPT-5), but not on o3, where OptiTree has 75, or Qwen3-30B, where it has 48 vs 58 for OR-LLM-Agent. Answer key and sampling are unknown.",
+        "fields": {
+          "n_problems": 100,
+          "tolerance": "0.1 absolute"
+        }
+      },
+      {
+        "name": "OptGraph. OptGraph (71 exact / 81 at 5%) is above OptiTree (64 / 71), Lean-LLM-OPT (55 / 63), OptiMUS (54 / 60), CoE (51 / 61) and the plain frontier LLMs (42-44 exact). OptGraph's graph memory is updated across test problems, so its rows have test-time contact.",
+        "score": null,
+        "text": "**OptGraph.** OptGraph (71 exact / 81 at 5%) is above OptiTree (64 / 71), Lean-LLM-OPT (55 / 63), OptiMUS (54 / 60), CoE (51 / 61) and the plain frontier LLMs (42-44 exact). OptGraph's graph memory is updated across test problems, so its rows have test-time contact.",
+        "fields": {}
+      },
+      {
+        "name": "Agora-Opt. Agora-Opt has",
+        "score": 74.0,
+        "text": "**Agora-Opt.** Agora-Opt has 74 with GPT-4o+DS-V3 and 83 with GPT-4o+Gemini. The best zero-shot model is o3 at 70. The problem-set size conflicts between the appendix and the scores.",
+        "fields": {},
+        "ref": "claude_code:B:238"
+      },
+      {
+        "name": "StepORLM. On the 42-problem cleaned set",
+        "score": 61.9,
+        "text": "**StepORLM.** On the 42-problem cleaned set: StepORLM+GenPRM 61.9, DeepSeek-V3 66.7, Qwen3-32B 61.9. Plain StepORLM is reported as 52.4 in Table 1 but 59.5 in Tables 2-3.",
+        "fields": {
+          "n_problems": 42
+        }
+      },
+      {
+        "name": "OptiTree. OptiTree has",
+        "score": 54.0,
+        "text": "**OptiTree.** OptiTree has 54 on DeepSeek-V3 and 48 on GPT-4o, above MCTS (46 / 42), with tolerance unstated.",
+        "fields": {}
+      },
+      {
+        "name": "LEAN-LLM-OPT. On the SIRL-corrected set it ties Gemini",
+        "score": 3.0,
+        "text": "**LEAN-LLM-OPT.** On the SIRL-corrected set it ties Gemini 3 Pro at 65; tolerance unstated.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list6",
+    "title": "Data-quality flags (details in each record's `notes`)",
+    "entries": [
+      {
+        "name": "StepORLM gives two values for plain StepORLM (52.4 vs 59.5). Its CoE (31.2) and CAFA (41.1) scores are not multiples of",
+        "score": 1.0,
+        "text": "StepORLM gives two values for plain StepORLM (52.4 vs 59.5). Its CoE (31.2) and CAFA (41.1) scores are not multiples of 1/42, even though the set has 42 problems.",
+        "fields": {
+          "n_problems": 42
+        }
+      },
+      {
+        "name": "Agora-Opt's appendix says",
+        "score": 42.0,
+        "text": "Agora-Opt's appendix says 42 validated IndustryOR problems, but its scores fit 100.",
+        "fields": {}
+      },
+      {
+        "name": "NEMO's curated set",
+        "score": 85.0,
+        "text": "NEMO's curated set: the paper says 85 problems, but the ablation scores fit 84.",
+        "fields": {
+          "n_problems": 85
+        }
+      },
+      {
+        "name": "TriVAL Table VIII labels OR-LLM-Agent's",
+        "score": 77.8,
+        "text": "TriVAL Table VIII labels OR-LLM-Agent's 77.8 as a \"mean\", but the same value is labelled best of 5 in Table III.",
+        "fields": {
+          "sampling_protocol": "best of 5"
+        }
+      },
+      {
+        "name": "Copied numbers keep their source: ReLoop and LEAN-LLM-OPT copy from Chen et al. (SIRL), NEMO from the baselines' own publications, OptiTree and StepORLM from the original papers. Their frame fields are left unknown.",
+        "score": null,
+        "text": "Copied numbers keep their source: ReLoop and LEAN-LLM-OPT copy from Chen et al. (SIRL), NEMO from the baselines' own publications, OptiTree and StepORLM from the original papers. Their frame fields are left `unknown`.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "nemo-standard-industryor",
+    "title": "NEMO configurations on standard IndustryOR (100 problems, original answers [weakly inferred], 1e-6 relative tolerance + NEMO grading overrides, single run, no test contact [weakly inferred]) - within arXiv:2601.21372 only",
+    "entries": [
+      {
+        "ref": "claude_code:B:77",
+        "position": 1
+      },
+      {
+        "ref": "claude_code:B:58",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:71",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:73",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:80",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:69",
+        "position": 6
+      },
+      {
+        "ref": "claude_code:B:65",
+        "position": 7
+      },
+      {
+        "ref": "claude_code:B:67",
+        "position": 7
+      },
+      {
+        "ref": "claude_code:B:79",
+        "position": 9
+      }
+    ],
+    "declared": true
+  }
+]

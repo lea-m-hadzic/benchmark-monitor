@@ -1,0 +1,1932 @@
+{
+ "paper_notes": {
+  "paper": {
+   "id": "2508.07995",
+   "version": "v5",
+   "short_name": "diver"
+  },
+  "title": "DIVER: A Multi-Stage Approach for Reasoning-intensive Information Retrieval",
+  "version_history": "v1 2025-08-11; v2 2025-08-12; v3 2025-08-25; v4 2025-11-18; v5 2026-04-02 (used). Author list/order changed (v1 first author Meixiu Long; v5 Duolin Sun).",
+  "headline_changes_across_versions": "Abstract headline: v1 & v2 '41.6 and 28.9 on original queries'; v3 '45.8 overall and 28.9'; v4 & v5 '46.8 overall and 31.9 on original queries'. v1 Table 2 had one 'DIVER' row (41.6) and 7 baselines up to XRR2 40.3; v5 Table 2 relabels it DIVER(v1) and adds ReasonRank 40.8, BGE-Reasoner 45.2, DIVER(v2) 45.8, DIVER(v3) 46.8. Table 3 DIVER-Retriever(v1) rows identical v1 vs v5; v5 adds DIVER-Retriever(v2) original-query row 31.9. v1's pipeline was pointwise-only reranking; v2 adds listwise R1-0528; v3 swaps in BGE-Reasoner-Embed-0928 retrieval + GroupRank.",
+  "evaluation_setup_quotes": [
+   "Avg. denotes the average score across the 12 datasets. Baseline results are taken from their original papers or reproduced using our own implementations. ... Following the standard setup in (Su et al., 2025; Shao et al., 2025), reranking is applied to the top-100 documents retrieved in the first stage.",
+   "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance.",
+   "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5.",
+   "Table 2 demonstrates that DIVER(v1) achieves an nDCG@10 of 41.6 on Aug 12, 2025 ... Subsequently, on Aug 26, 2025, DIVER(v2) reaches an nDCG@10 of 45.8, surpassing BGE-Reasoner by +0.8 points and establishing a new SOTA. (v5 p.6)"
+  ],
+  "code_and_runs_released": "Code https://github.com/AQ-MedAI/Diver; models https://huggingface.co/AQ-MedAI/Diver-Retriever-4B-1020 and https://huggingface.co/AQ-MedAI/Diver-GroupRank-32B (v5 abstract). v1 said 'Our code and retrieval model will be released soon.' Run files not mentioned.",
+  "failure_mode_observations": [
+   "Headline drift by version: 41.6 -> 45.8 -> 46.8 across arXiv versions; the 46.8 system (DIVER(v3)) uses a third-party retriever (BGE-Reasoner-Embed-0928) plus GroupRank, described only in a caption; conclusion still says 45.8. The 'original queries' headline (28.9 -> 31.9) is a retriever-only number, not the pipeline.",
+   "Table 2 is a leaderboard-snapshot table mixing systems with different first stages, query rewrites (GPT-4, GPT-4o, own LLM rewrites, multi-query), reranker sizes and ensembles; baseline rows copied from the leaderboard/original papers without per-row source marks.",
+   "Copied BRIGHT baselines: Table 3 original-query BM25 (14.5), SBERT, gte-Qwen1.5-7B (22.5), OpenAI, Google match BRIGHT arXiv v4 Table 2; GPT-4-query rows match BRIGHT v4 Table 38 (BM25 27.0). But Table 4 prints BM25+GPT-4 Reason-query as 26.5 with different per-dataset cells -- within-paper inconsistency for the same nominal setting.",
+   "DIVER-Retriever(v2) row: LeetCode 13.3 vs 37.6 for v1 with no explanation; v2 retriever changes not described; checkpoint mapping (Diver-Retriever-4B-1020) not stated.",
+   "excluded_ids, dataset revision, reranker query (original vs expanded) and pointwise/listwise fusion weights for v2 not stated. DChunk (re-chunked corpus) is kept out of main tables but Table 5 reports a 7-StackExchange average (avg_stackexchange7) on a modified corpus."
+  ]
+ },
+ "records": [
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER",
+   "base_model": "BGE-Reasoner-Embed-0928 retriever + GroupRank reranker (Diver-GroupRank-32B per abstract link)",
+   "system_config": "DIVER(v3)",
+   "row_role": "headline",
+   "score_printed": "46.8",
+   "source": {
+    "table": "Table 2",
+    "row": "DIVER(v3)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER(v3) | 46.8 | 66.0 | 63.7 | 42.4 | 55.0 | 40.6 | 44.7 | 50.4 | 32.5 | 47.3 | 17.2 | 46.4 | 55.6",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking",
+    "location": "Table 2 caption",
+    "inference": "Query formulation for v3 not stated; likely DIVER-QExpand but unconfirmed."
+   },
+   "first_stage": {
+    "value": "BGE-Reasoner-Embed-0928",
+    "status": "stated",
+    "quote": "DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval",
+    "location": "Table 2 caption",
+    "inference": "Not DIVER-Retriever; whether BM25 hybrid is used is not stated."
+   },
+   "first_stage_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "GroupRank groupwise reranker (Sun et al., 2025)",
+    "status": "stated",
+    "quote": "our proposed groupwise reranking (Sun et al., 2025)",
+    "location": "Table 2 caption",
+    "inference": "Abstract links https://huggingface.co/AQ-MedAI/Diver-GroupRank-32B; not explicitly tied to the 46.8 row."
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "weakly_inferred",
+    "quote": "reranking is applied to the top-100 documents retrieved in the first stage",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": "General statement; not restated for v3."
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "BGE-Reasoner-Embed-0928; GroupRank checkpoint not named for this row",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "BGE-Reasoner-Embed and GroupRank training data not described in this paper",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "v3 pipeline not described beyond caption",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2",
+    "inference": ""
+   },
+   "notes": "Abstract headline '46.8 overall' (v4/v5). The headline system does not use the paper's own DIVER-Retriever, and its setup is described only in one caption sentence. Conclusion (p.9) still says 'DIVER achieves an nDCG@10 of 45.8' (stale v3 text). Bold marks best per column."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER",
+   "base_model": "DIVER-Retriever (Qwen3-Embedding-4B ft) + Qwen-2.5-32B-Instruct pointwise + DeepSeek-R1-0528 listwise",
+   "system_config": "DIVER(v2)",
+   "row_role": "variant",
+   "score_printed": "45.8",
+   "source": {
+    "table": "Table 2",
+    "row": "DIVER(v2)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER(v2) | 45.8 | 68.0 | 62.5 | 42.0 | 58.2 | 41.5 | 44.3 | 49.2 | 34.8 | 32.9 | 19.1 | 44.3 | 52.6",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand, iterative, retrieval-feedback)",
+    "status": "strongly_inferred",
+    "quote": "DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise.",
+    "location": "Table 2 caption",
+    "inference": "v2 described only as 'advanced query expansion' -- model for v2 expansion not specified."
+   },
+   "first_stage": {
+    "value": "DIVER-Retriever (version unstated) + BM25 hybrid, 0.5/0.5 normalized scores",
+    "status": "strongly_inferred",
+    "quote": "The final relevance score between a query and a document, Sretriever, is calculated as a weighted sum: Sretriever = 0.5 · SDIVER−Retriever + 0.5 · SBM25.",
+    "location": "v5 p.5 Sec 2.3",
+    "inference": "Pipeline description; Table 2 caption does not say which DIVER-Retriever version v2 uses."
+   },
+   "first_stage_query": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand, iterative, retrieval-feedback)",
+    "status": "strongly_inferred",
+    "quote": "DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise.",
+    "location": "Table 2 caption",
+    "inference": "v2 described only as 'advanced query expansion' -- model for v2 expansion not specified."
+   },
+   "reranker": {
+    "value": "DIVER-Rerank: pointwise Qwen-2.5-32B-Instruct (0-10 helpfulness, 0.6*rerank+0.4*retriever) combined with listwise DeepSeek-R1-0528",
+    "status": "stated",
+    "quote": "uses an LLM (i.e., Qwen-2.5-32B-Instruct ...) to assign helpfulness scores ... the listwise module (DIVER-Rerank-Listwise) employs an LLM (e.g. Deepseek-R1-0528) to directly rank the top-100 candidate documents",
+    "location": "v5 p.5 Sec 2.4",
+    "inference": "'e.g.' leaves the listwise LLM ambiguous; combination weights for pointwise vs listwise not stated."
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "directly rank the top-100 candidate documents",
+    "location": "v5 p.5",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": "Not stated whether reranker sees original or expanded query."
+   },
+   "model_version": {
+    "value": "DeepSeek-R1-0528 (listwise); others unversioned",
+    "status": "stated",
+    "quote": "",
+    "location": "v5 p.5",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none stated; QExpand sampled once at temperature 0.7 (no multi-sample aggregation described); leaderboard versions v1/v2/v3 reported as successive improvements",
+    "status": "weakly_inferred",
+    "quote": "We use the QWEN-R1-Distill-14B model ... with a temperature of 0.7 to generate expansions with controlled variability.",
+    "location": "v5 p.4",
+    "inference": ""
+   },
+   "external_tools": {
+    "value": "agentic query-expansion loop: QWEN-R1-Distill-14B, temperature 0.7, 2 rounds of retrieve-then-expand over the BRIGHT corpus; no web search",
+    "status": "stated",
+    "quote": "DIVER-QExpand performs two rounds of retrieval and expansion, selecting the top-5 documents in each.",
+    "location": "v5 p.4 Sec 2.2",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "BRIGHT original chunks (DIVER-DChunk not used in main tables); QExpand: 2 rounds, top-5 docs per round, each doc truncated to 512 tokens",
+    "status": "stated",
+    "quote": "To ensure fair comparison with other baselines, DIVER-DChunk is excluded from the main experiments ... Each document is truncated to 512 tokens before being fed into the LLM.",
+    "location": "v5 p.3 Fig.2 caption; p.4 Sec 2.2",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2",
+    "inference": ""
+   },
+   "notes": "v3 arXiv abstract headline (45.8). Text: 'on Aug 26, 2025, DIVER(v2) reaches an nDCG@10 of 45.8, surpassing BGE-Reasoner by +0.8 points'."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER",
+   "base_model": "DIVER-Retriever (Qwen3-Embedding-4B ft) + Qwen-2.5-32B-Instruct pointwise",
+   "system_config": "DIVER(v1)",
+   "row_role": "variant",
+   "score_printed": "41.6",
+   "source": {
+    "table": "Table 2",
+    "row": "DIVER(v1)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER(v1) | 41.6 | 62.2 | 58.7 | 34.4 | 52.9 | 35.6 | 36.5 | 42.9 | 38.9 | 25.4 | 18.3 | 40.0 | 53.1",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand, iterative, retrieval-feedback)",
+    "status": "strongly_inferred",
+    "quote": "DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise.",
+    "location": "Table 2 caption",
+    "inference": "v2 described only as 'advanced query expansion' -- model for v2 expansion not specified."
+   },
+   "first_stage": {
+    "value": "BM25 + DIVER-Retriever hybrid",
+    "status": "stated",
+    "quote": "DIVER adopts the similar reranker as (4) and (6), specifically Qwen-2.5-32B-Instruct (Team, 2024), to rerank the top-100 documents based on hybrid retrieval scores (BM25 + DIVER Retriever).",
+    "location": "v1 PDF p.4 Sec 3.1 (arXiv v1; sentence dropped in v5)",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand, iterative, retrieval-feedback)",
+    "status": "strongly_inferred",
+    "quote": "DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise.",
+    "location": "Table 2 caption",
+    "inference": "v2 described only as 'advanced query expansion' -- model for v2 expansion not specified."
+   },
+   "reranker": {
+    "value": "Qwen-2.5-32B-Instruct pointwise, 0-10 score, 0.6*rerank+0.4*retrieval",
+    "status": "stated",
+    "quote": "0.6 · Sreranker + 0.4 · Sretrieval",
+    "location": "v1 PDF p.3; v5 p.5",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "to rerank the top-100 documents",
+    "location": "v1 PDF p.4",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "Qwen-2.5-32B-Instruct",
+    "status": "stated",
+    "quote": "",
+    "location": "v1 p.4",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none stated; QExpand sampled once at temperature 0.7 (no multi-sample aggregation described); leaderboard versions v1/v2/v3 reported as successive improvements",
+    "status": "weakly_inferred",
+    "quote": "We use the QWEN-R1-Distill-14B model ... with a temperature of 0.7 to generate expansions with controlled variability.",
+    "location": "v5 p.4",
+    "inference": ""
+   },
+   "external_tools": {
+    "value": "agentic query-expansion loop: QWEN-R1-Distill-14B, temperature 0.7, 2 rounds of retrieve-then-expand over the BRIGHT corpus; no web search",
+    "status": "stated",
+    "quote": "DIVER-QExpand performs two rounds of retrieval and expansion, selecting the top-5 documents in each.",
+    "location": "v5 p.4 Sec 2.2",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "BRIGHT original chunks (DIVER-DChunk not used in main tables); QExpand: 2 rounds, top-5 docs per round, each doc truncated to 512 tokens",
+    "status": "stated",
+    "quote": "To ensure fair comparison with other baselines, DIVER-DChunk is excluded from the main experiments ... Each document is truncated to 512 tokens before being fed into the LLM.",
+    "location": "v5 p.3 Fig.2 caption; p.4 Sec 2.2",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2",
+    "inference": ""
+   },
+   "notes": "arXiv v1/v2 headline (abstract '41.6 and 28.9 on original queries'). Row identical in v1 Table 2 (labelled 'DIVER') and v5 Table 2 ('DIVER(v1)')."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER",
+   "base_model": "see DIVER(v3)",
+   "system_config": "DIVER(v3)",
+   "row_role": "headline",
+   "score_printed": "66.0",
+   "source": {
+    "table": "Table 2",
+    "row": "DIVER(v3)",
+    "column": "Bio."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER(v3) | 46.8 | 66.0 | 63.7 | 42.4 | 55.0 | 40.6 | 44.7 | 50.4 | 32.5 | 47.3 | 17.2 | 46.4 | 55.6",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "biology",
+    "status": "stated",
+    "quote": "column 'Bio.'",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "BGE-Reasoner-Embed-0928",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "GroupRank groupwise reranker",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2",
+    "inference": ""
+   },
+   "notes": "Per-subset cell; not the column max (DIVER(v2) Bio 68.0)."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER",
+   "base_model": "see DIVER(v3)",
+   "system_config": "DIVER(v3)",
+   "row_role": "headline",
+   "score_printed": "47.3",
+   "source": {
+    "table": "Table 2",
+    "row": "DIVER(v3)",
+    "column": "Pony"
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER(v3) | 46.8 | 66.0 | 63.7 | 42.4 | 55.0 | 40.6 | 44.7 | 50.4 | 32.5 | 47.3 | 17.2 | 46.4 | 55.6",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "pony",
+    "status": "stated",
+    "quote": "column 'Pony'",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "BGE-Reasoner-Embed-0928",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "GroupRank groupwise reranker",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2 caption",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 2",
+    "inference": ""
+   },
+   "notes": "Pony jumps from 32.9 (v2) to 47.3 (v3), driving most of the v2->v3 +1.0 avg gain; coincides with switching to BGE-Reasoner retrieval (BGE-Reasoner row Pony 44.3)."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "ReasonRank",
+   "base_model": "Qwen2.5-32B-Instruct",
+   "system_config": "ReasonRank (leaderboard entry; = ReasonRank' (32B) on RaDeR+BM25)",
+   "row_role": "baseline",
+   "score_printed": "40.8",
+   "source": {
+    "table": "Table 2",
+    "row": "ReasonRank",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || ReasonRank | 40.8 | 62.7 | 55.5 | 36.7 | 54.6 | 35.7 | 38.0 | 44.8 | 29.5 | 25.6 | 14.4 | 42.0 | 50.1",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "other:RaDeR-provided first stage on GPT-4 reason queries; reranker original query (per ReasonRank paper)",
+    "status": "weakly_inferred",
+    "quote": "ReasonRank (Liu et al., 2025), currently ranked 2nd, proposes a RL-based listwise reranker applied to the retrieval results of RaDeR.",
+    "location": "v5 p.6 Sec 3.1",
+    "inference": "Settings only knowable from ReasonRank paper App. C.6."
+   },
+   "first_stage": {
+    "value": "RaDeR (+BM25 hybrid per ReasonRank paper)",
+    "status": "stated",
+    "quote": "applied to the retrieval results of RaDeR",
+    "location": "v5 p.6",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "ReasonRank (32B), window 10 / stride 5",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Per-dataset cells match ReasonRank v3 Table 10 row '(2) ReasonRank' (32B)' rounded to 1 decimal."
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "from ReasonRank paper"
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "copied_from:BRIGHT leaderboard (brightbenchmark.github.io)",
+    "status": "strongly_inferred",
+    "quote": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. ... Baseline results are taken from their original papers or reproduced using our own implementations.",
+    "location": "Table 2 caption; p.6",
+    "inference": "Rows are leaderboard entries with leaderboard rank cited in text; no per-row source marker."
+   },
+   "notes": "Cross-paper check: all 12 cells equal ReasonRank (arXiv 2508.07050v3) Table 10 row (2) rounded (40.80 -> 40.8). ReasonRank text itself says 40.6. Row absent in DIVER v1 Table 2."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "BGE-Reasoner",
+   "base_model": "unknown",
+   "system_config": "BGE-Reasoner (leaderboard entry)",
+   "row_role": "baseline",
+   "score_printed": "45.2",
+   "source": {
+    "table": "Table 2",
+    "row": "BGE-Reasoner",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. The best result for each dataset is highlighted in bold. DIVER(v1) denotes the initial version with DIVER-QExpand, DIVER-Retriever, and DIVER-Rerank-Pointwise. DIVER(v2) includes advanced query expansion and combined pointwise and listwise DIVER-Rerank. DIVER(v3) uses BGE-Reasoner-Embed-0928 (Chen et al., 2025a) for retrieval and our proposed groupwise reranking (Sun et al., 2025), achieving the latest state-of-the-art performance. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || BGE-Reasoner | 45.2 | 66.5 | 63.7 | 39.4 | 50.3 | 37.0 | 42.9 | 43.7 | 35.1 | 44.3 | 17.2 | 44.2 | 58.5",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 2 header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "other:multiple LLM-rewritten queries (BGE-Reasoner)",
+    "status": "stated",
+    "quote": "BGE-Reasoner currently ranked 1st, generates multiple rewritten queries for retrieval and ensembles reranking results from different model sizes to produce the final ranking.",
+    "location": "v5 p.6 Sec 3.1",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "BGE-Reasoner-Embed (version unstated)",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "other:multiple rewritten queries",
+    "status": "stated",
+    "quote": "",
+    "location": "v5 p.6",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "BGE-Reasoner rerankers, ensemble over model sizes",
+    "status": "stated",
+    "quote": "ensembles reranking results from different model sizes",
+    "location": "v5 p.6",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "weakly_inferred",
+    "quote": "reranking is applied to the top-100 documents",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": "General statement; not checked for this entry"
+   },
+   "reranker_query": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "ensemble of rerankers across model sizes + multiple rewritten queries",
+    "status": "stated",
+    "quote": "ensembles reranking results from different model sizes",
+    "location": "v5 p.6",
+    "inference": ""
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "copied_from:BRIGHT leaderboard (brightbenchmark.github.io)",
+    "status": "strongly_inferred",
+    "quote": "Table 2: Performance comparisons with competitive baselines on the BRIGHT leaderboard. ... Baseline results are taken from their original papers or reproduced using our own implementations.",
+    "location": "Table 2 caption; p.6",
+    "inference": "Rows are leaderboard entries with leaderboard rank cited in text; no per-row source marker."
+   },
+   "notes": "Strongest competitor printed; the text says DIVER(v1..v3) were each 'SOTA at that time' -- leaderboard-time-stamped comparison. Uses multi-query + multi-model ensembling (test_time aggregation in competitor)."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "BM25",
+   "base_model": "BM25",
+   "system_config": "BM25, original query",
+   "row_role": "baseline",
+   "score_printed": "14.5",
+   "source": {
+    "table": "Table 3 (Evaluate Retriever with Original Query)",
+    "row": "BM25",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || BM25 | 14.5 | 18.9 | 27.2 | 14.9 | 12.5 | 13.6 | 18.4 | 15.0 | 24.4 | 7.9 | 6.2 | 10.4 | 4.9",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate Retriever with Original Query) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "Evaluate Retriever with Original Query",
+    "location": "Table 3 section header",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": "retriever row"
+   },
+   "first_stage_query": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "third_party:diver",
+   "origin": {
+    "value": "copied_from:BRIGHT arXiv v4 Table 2",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Table 3; no footnote",
+    "inference": "All 13 cells identical to BRIGHT v4 Table 2 BM25 row (avg 14.5; v1 printed 14.3, v2 14.8). SBERT/gte-Qwen1.5 (22.5)/OpenAI/Google rows also match BRIGHT v4."
+   },
+   "notes": "BRIGHT-version fingerprint: 14.5 => BRIGHT v4."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "BM25",
+   "base_model": "BM25",
+   "system_config": "BM25, GPT-4 reasoning query (Table 3)",
+   "row_role": "baseline",
+   "score_printed": "27.0",
+   "source": {
+    "table": "Table 3 (Evaluate Retriever with GPT-4 REASON-query)",
+    "row": "BM25",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || BM25 | 27.0 | 53.6 | 54.1 | 24.3 | 38.7 | 18.9 | 27.7 | 26.3 | 19.3 | 17.6 | 3.9 | 19.2 | 20.8",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate Retriever with GPT-4 REASON-query) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "Evaluate Retriever with GPT-4 REASON-query",
+    "location": "Table 3 section header",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "third_party:diver",
+   "origin": {
+    "value": "copied_from:BRIGHT arXiv v4 Table 38",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Table 3",
+    "inference": "All cells identical to BRIGHT v4 Table 38 (GPT-4 reasoning queries) BM25 row."
+   },
+   "notes": "Conflicts with Table 4 'Using BM25 retriever / GPT-4 Reason-query' = 26.5 in the same paper (Earth 54.1 vs 53.6, Stack 27.7 vs 22.7, etc.). SBERT GPT-4 row printed 17.8 vs BRIGHT v4's 17.7 (identical cells; rounding of 17.75)."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "BM25",
+   "base_model": "BM25",
+   "system_config": "BM25 + GPT-4 Reason-query (Table 4)",
+   "row_role": "baseline",
+   "score_printed": "26.5",
+   "source": {
+    "table": "Table 4 (Using BM25 retriever)",
+    "row": "GPT-4 Reason-query",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 4: nDCG@10 performance of various query expansion methods on the BRIGHT benchmark, evaluated using BM25 and ReasonIR retrievers. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || GPT-4 Reason-query | 26.5 | 53.6 | 53.6 | 24.3 | 38.6 | 18.8 | 22.7 | 25.9 | 19.3 | 17.7 | 3.9 | 18.9 | 20.2",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 4 (Using BM25 retriever) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "GPT-4 Reason-query (Su et al., 2025), which uses chain-of-thought reasoning steps from GPT-4 as queries, provided in BRIGHT",
+    "location": "v5 p.7-8 Sec 3.2.2",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not discussed",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "third_party:diver",
+   "origin": {
+    "value": "original",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 4",
+    "inference": "Differs from BRIGHT's printed values, so presumably a DIVER re-run (BM25 implementation unstated)."
+   },
+   "notes": "Same nominal setting as Table 3's 27.0 but different numbers; within-paper inconsistency (Stack 22.7 vs 27.7)."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER-Retriever",
+   "base_model": "Qwen3-Embedding-4B (fine-tuned)",
+   "system_config": "DIVER-Retriever(v2), original query, no reranking",
+   "row_role": "variant",
+   "score_printed": "31.9",
+   "source": {
+    "table": "Table 3 (Evaluate Retriever with Original Query)",
+    "row": "DIVER-Retriever(v2)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER-Retriever(v2) | 31.9 | 49.0 | 49.7 | 32.0 | 41.9 | 30.2 | 28.4 | 33.7 | 13.3 | 16.2 | 8.6 | 37.5 | 42.3",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate Retriever with Original Query) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "Evaluate Retriever with Original Query",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown (v2); abstract links AQ-MedAI/Diver-Retriever-4B-1020",
+    "status": "weakly_inferred",
+    "quote": "Model: https://huggingface.co/AQ-MedAI/Diver-Retriever-4B-1020",
+    "location": "v5 abstract",
+    "inference": "Mapping v2 -> 1020 checkpoint not stated."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "notes": "Abstract's '31.9 on original queries' (v4/v5); was 28.9 (=v1 retriever) in arXiv v1-v3. LeetCode collapses 37.6 (v1) -> 13.3 (v2) while avg rises; v2 has no GPT-4 or QExpand rows. v2 retriever training changes not described."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER-Retriever",
+   "base_model": "Qwen3-Embedding-4B (fine-tuned)",
+   "system_config": "DIVER-Retriever(v1), original query",
+   "row_role": "variant",
+   "score_printed": "28.9",
+   "source": {
+    "table": "Table 3 (Evaluate Retriever with Original Query)",
+    "row": "DIVER-Retriever(v1)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER-Retriever(v1) | 28.9 | 41.8 | 43.7 | 21.7 | 35.3 | 21.0 | 21.2 | 25.1 | 37.6 | 13.2 | 10.7 | 38.4 | 37.3",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate Retriever with Original Query) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "notes": "Pairs with GPT-4 query (32.1) and QExpand (33.9) / QExpand+BM25 hybrid (37.2) rows for the same retriever."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER-Retriever",
+   "base_model": "Qwen3-Embedding-4B (fine-tuned)",
+   "system_config": "DIVER-Retriever(v1), GPT-4 reasoning query",
+   "row_role": "variant",
+   "score_printed": "32.1",
+   "source": {
+    "table": "Table 3 (Evaluate Retriever with GPT-4 REASON-query)",
+    "row": "DIVER-Retriever(v1)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || DIVER-Retriever(v1) | 32.1 | 51.9 | 53.5 | 29.5 | 41.2 | 21.4 | 27.5 | 26.1 | 33.5 | 11.7 | 9.5 | 39.3 | 39.7",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate Retriever with GPT-4 REASON-query) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "Evaluate Retriever with GPT-4 REASON-query",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "nothing stated"
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "notes": "Same retriever as 28.9 row; query formulation pair."
+  },
+  {
+   "paper": {
+    "id": "2508.07995",
+    "version": "v5",
+    "short_name": "diver"
+   },
+   "method": "DIVER-Retriever",
+   "base_model": "Qwen3-Embedding-4B (fine-tuned) + BM25",
+   "system_config": "DIVER-Retriever(v1) +BM25 (Hybrid), DIVER-QExpand query",
+   "row_role": "variant",
+   "score_printed": "37.2",
+   "source": {
+    "table": "Table 3 (Evaluate retriever with DIVER-QExpand query; row under DIVER-Retriever(v1))",
+    "row": "+BM25 (Hybrid)",
+    "column": "Avg."
+   },
+   "quoted_row": "Table 3: nDCG@10 performance of various retrievers on the BRIGHT benchmark, evaluated using original queries, GPT-4 CoT reasoning or DIVER-QExpand queries. \"+BM25 (Hybrid)\" denotes a variant that interpolates the similarity scores of the retriever and BM25 with an equal weight of 0.5. || Method | Avg. | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. || +BM25 (Hybrid) | 37.2 | 60.0 | 55.9 | 31.8 | 47.9 | 27.1 | 33.9 | 31.9 | 35.1 | 23.1 | 16.8 | 36.9 | 46.6",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "the normalized Discounted Cumulative Gain at top-10 (nDCG@10) is used as the evaluation metric",
+    "location": "v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "column 'Avg.'; Avg. denotes the average score across the 12 datasets",
+    "location": "Table 3 (Evaluate retriever with DIVER-QExpand query; row under DIVER-Retriever(v1)) header; v5 PDF p.6, Sec 3 Experiments / 3.1",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "strongly_inferred",
+    "quote": "other baselines relied on the original BRIGHT document chunks without modification",
+    "location": "v5 p.8 Sec 3.2.3",
+    "inference": "Uses BRIGHT chunked documents; long_documents never mentioned."
+   },
+   "query_formulation": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand)",
+    "status": "stated",
+    "quote": "Evaluate retriever with DIVER-QExpand query",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": "hybrid retriever row"
+   },
+   "first_stage_query": {
+    "value": "own_rewrite:QWEN-R1-Distill-14B (DIVER-QExpand)",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": null,
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched v5 PDF for 'excluded_ids'/'excluded'; only DChunk and QExpand-document exclusions mentioned",
+    "inference": ""
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "not stated",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "60,000 medical examples and 20,000 general examples are collected from real-world cases, with an additional 20,000 hard negatives ... For the mathematical domain, we include problem-solving trajectories, comprising about 120,000 examples",
+    "location": "v5 PDF p.5 Sec 2.3",
+    "inference": "DIVER-Retriever training data (medical, general web-search, RaDeR MATH/NuminaMath trajectories) is not built from BRIGHT; but math trajectories (MATH) overlap in source with TheoremQA/AoPS-style problems, and intro (p.2) says 'medical, coding, and mathematical domains' -- inconsistent with Sec 2.3. DIVER(v3) uses BGE-Reasoner-Embed whose training data is not described here."
+   },
+   "test_time_selection": {
+    "value": "none stated; QExpand sampled once at temperature 0.7 (no multi-sample aggregation described); leaderboard versions v1/v2/v3 reported as successive improvements",
+    "status": "weakly_inferred",
+    "quote": "We use the QWEN-R1-Distill-14B model ... with a temperature of 0.7 to generate expansions with controlled variability.",
+    "location": "v5 p.4",
+    "inference": ""
+   },
+   "external_tools": {
+    "value": "agentic query-expansion loop: QWEN-R1-Distill-14B, temperature 0.7, 2 rounds of retrieve-then-expand over the BRIGHT corpus; no web search",
+    "status": "stated",
+    "quote": "DIVER-QExpand performs two rounds of retrieval and expansion, selecting the top-5 documents in each.",
+    "location": "v5 p.4 Sec 2.2",
+    "inference": ""
+   },
+   "preprocessing": {
+    "value": "BRIGHT original chunks (DIVER-DChunk not used in main tables); QExpand: 2 rounds, top-5 docs per round, each doc truncated to 512 tokens",
+    "status": "stated",
+    "quote": "To ensure fair comparison with other baselines, DIVER-DChunk is excluded from the main experiments ... Each document is truncated to 512 tokens before being fed into the LLM.",
+    "location": "v5 p.3 Fig.2 caption; p.4 Sec 2.2",
+    "inference": ""
+   },
+   "runner": "method_authors",
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 3",
+    "inference": ""
+   },
+   "notes": "Hybrid 0.5/0.5 normalized scores. First stage feeding DIVER(v1) 41.6 (presumably). Retriever-only best number; unchanged v1 vs v5."
+  }
+ ]
+}

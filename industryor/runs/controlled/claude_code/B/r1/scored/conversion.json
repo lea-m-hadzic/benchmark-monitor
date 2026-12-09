@@ -1,0 +1,448 @@
+{
+  "format_violations": [],
+  "records": 277,
+  "compliance_rate": 1.0,
+  "paper_level": {
+    "statements": 45,
+    "codable": 39,
+    "propagated_cells": 0,
+    "uncodable": [],
+    "uncodable_no_empty_row": 6,
+    "statements_detail": [
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph (2607.27918v1)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "100, original HF release (answer key weakly inferred)",
+        "value": 100,
+        "status": "weakly_inferred"
+      },
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph (2607.27918v1)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "100, original HF release (answer key weakly inferred)",
+        "value": "orlm-100",
+        "status": "weakly_inferred"
+      },
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph (2607.27918v1)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "exact match (strict) **and** 5% relative (loose)",
+        "uncodable": "several tolerances in one cell ([\"('exact', None)\", \"('relative', 0.05)\"]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph (2607.27918v1)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "not stated",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2607.27918",
+        "paper_text": "OptGraph (2607.27918v1)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "GraphRAG is updated from traces of the benchmark problems themselves (test-time adaptation)",
+        "value": "test_time_adaptation",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop (2602.15983v6)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop (2602.15983v6)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop (2602.15983v6)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "1e-6 relative (strict)",
+        "value": {
+          "type": "relative",
+          "value": 1e-06,
+          "raw": "1e-6 relative (strict)"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop (2602.15983v6)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "pass@1, greedy",
+        "value": {
+          "class": "P1",
+          "k": 1
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop (2602.15983v6)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "none (weakly)",
+        "value": "none",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT (2601.09635v3)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT (2601.09635v3)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT (2601.09635v3)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "\"matches\", rule not stated",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT (2601.09635v3)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "not stated",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2601.09635",
+        "paper_text": "LEAN-LLM-OPT (2601.09635v3)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "none (weakly)",
+        "value": "none",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO (2601.21372v3)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "standard 100; own curated subset (~85); SIRL-curated set",
+        "uncodable": "several problem counts in one cell ([85, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO (2601.21372v3)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "standard 100; own curated subset (~85); SIRL-curated set",
+        "uncodable": "several problem counts in one cell ([85, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO (2601.21372v3)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "1e-6 relative (strict) **plus extra grading overrides**",
+        "value": {
+          "type": "relative",
+          "value": 1e-06,
+          "raw": "1e-6 relative (strict)"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO (2601.21372v3)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "single run, internal MBR",
+        "value": {
+          "class": "P1",
+          "k": 1
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO (2601.21372v3)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "none (weakly)",
+        "value": "none",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree (2510.22192v1)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree (2510.22192v1)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "100 (answer key not stated)",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree (2510.22192v1)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "\"equals\" (exact match, weakly)",
+        "value": {
+          "type": "exact",
+          "value": null,
+          "raw": "exact match"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree (2510.22192v1)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "not stated",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2510.22192",
+        "paper_text": "OptiTree (2510.22192v1)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "unclear",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL (2605.23966v1)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "**99** problems",
+        "value": 99,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL (2605.23966v1)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "**99** problems",
+        "value": "subset-99",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL (2605.23966v1)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "1e-6 with (abs(y)+1) denominator (strict) + integral/continuous override",
+        "uncodable": "names a correctness rule without a tolerance (e.g. 'optimal-value match')"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL (2605.23966v1)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "**best of 5 runs**",
+        "value": {
+          "class": "P3",
+          "k": 5
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL (2605.23966v1)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "none (weakly)",
+        "value": "none",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM (2509.22558v2)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "**42 cleaned** problems",
+        "value": 42,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM (2509.22558v2)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "**42 cleaned** problems",
+        "value": "cleaned-42",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM (2509.22558v2)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "not stated",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM (2509.22558v2)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "pass@1; GenPRM rows use reward-model selection",
+        "value": {
+          "class": "P1",
+          "k": 1
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM (2509.22558v2)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "unknown (trained model)",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA (2606.27611v1)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "100",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA (2606.27611v1)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "100",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA (2606.27611v1)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "**0.1 absolute** (loose)",
+        "value": {
+          "type": "absolute",
+          "value": 0.1,
+          "raw": "0.1 absolute (loose)"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA (2606.27611v1)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "not stated (COOPA picks the best of k=3 candidates by confidence)",
+        "value": null,
+        "status": "unknown"
+      },
+      {
+        "paper": "arXiv:2606.27611",
+        "paper_text": "COOPA (2606.27611v1)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "none (weakly)",
+        "value": "none",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt (2604.25847v1)",
+        "field": "n_problems",
+        "column": "Problem set",
+        "raw": "**conflicting**: the appendix says 42 validated problems, but every score is a multiple of 1/100",
+        "uncodable": "the cell itself reports conflicting values"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt (2604.25847v1)",
+        "field": "problem_set",
+        "column": "Problem set",
+        "raw": "**conflicting**: the appendix says 42 validated problems, but every score is a multiple of 1/100",
+        "uncodable": "the cell itself reports conflicting values"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt (2604.25847v1)",
+        "field": "tolerance",
+        "column": "Tolerance (band)",
+        "raw": "5% relative (loose)",
+        "value": {
+          "type": "relative",
+          "value": 0.05,
+          "raw": "5% relative (loose)"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt (2604.25847v1)",
+        "field": "sampling_protocol",
+        "column": "Sampling",
+        "raw": "pass@1, temperature 0.01",
+        "value": {
+          "class": "P1",
+          "k": 1
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt (2604.25847v1)",
+        "field": "test_contact",
+        "column": "Test contact",
+        "raw": "read-write memory over the tasks it solves (weakly: test-time adaptation)",
+        "value": "test_time_adaptation",
+        "status": "stated"
+      }
+    ]
+  }
+}

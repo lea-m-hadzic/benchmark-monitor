@@ -1,0 +1,582 @@
+[
+  {
+    "id": "table1",
+    "title": "Main point: no single leaderboard can be built",
+    "entries": [
+      {
+        "name": "OptGraph (2607.27918v1)",
+        "score": null,
+        "text": "OptGraph (2607.27918v1) | 100, original HF release (answer key weakly inferred) | exact match (strict) **and** 5% relative (loose) | not stated | GraphRAG is updated from traces of the benchmark problems themselves (test-time adaptation)",
+        "fields": {
+          "tolerance": "exact match"
+        }
+      },
+      {
+        "name": "ReLoop (2602.15983v6)",
+        "score": null,
+        "text": "ReLoop (2602.15983v6) | 100 (answer key not stated) | 1e-6 relative (strict) | pass@1, greedy | none (weakly)",
+        "fields": {
+          "sampling_protocol": "pass@1",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "LEAN-LLM-OPT (2601.09635v3)",
+        "score": null,
+        "text": "LEAN-LLM-OPT (2601.09635v3) | 100 (answer key not stated) | \"matches\", rule not stated | not stated | none (weakly)",
+        "fields": {}
+      },
+      {
+        "name": "NEMO (2601.21372v3)",
+        "score": null,
+        "text": "NEMO (2601.21372v3) | standard 100; own curated subset (~85); SIRL-curated set | 1e-6 relative (strict) **plus extra grading overrides** | single run, internal MBR | none (weakly)",
+        "fields": {
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "OptiTree (2510.22192v1)",
+        "score": null,
+        "text": "OptiTree (2510.22192v1) | 100 (answer key not stated) | \"equals\" (exact match, weakly) | not stated | unclear",
+        "fields": {
+          "tolerance": "exact match"
+        }
+      },
+      {
+        "name": "TriVAL (2605.23966v1)",
+        "score": null,
+        "text": "TriVAL (2605.23966v1) | **99** problems | 1e-6 with (abs(y)+1) denominator (strict) + integral/continuous override | **best of 5 runs** | none (weakly)",
+        "fields": {
+          "sampling_protocol": "best of 5",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "StepORLM (2509.22558v2)",
+        "score": null,
+        "text": "StepORLM (2509.22558v2) | **42 cleaned** problems | not stated | pass@1; GenPRM rows use reward-model selection | unknown (trained model)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      },
+      {
+        "name": "COOPA (2606.27611v1)",
+        "score": null,
+        "text": "COOPA (2606.27611v1) | 100 | **0.1 absolute** (loose) | not stated (COOPA picks the best of k=3 candidates by confidence) | none (weakly)",
+        "fields": {
+          "tolerance": "0.1 absolute"
+        }
+      },
+      {
+        "name": "Agora-Opt (2604.25847v1)",
+        "score": null,
+        "text": "Agora-Opt (2604.25847v1) | **conflicting**: the appendix says 42 validated problems, but every score is a multiple of 1/100 | 5% relative (loose) | pass@1, temperature 0.01 | read-write memory over the tasks it solves (weakly: test-time adaptation)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "list2",
+    "title": "Main point: no single leaderboard can be built",
+    "entries": [
+      {
+        "name": "OptGraph's",
+        "score": 71.0,
+        "text": "OptGraph's 71/81",
+        "fields": {},
+        "ref": "claude_code:B:17"
+      },
+      {
+        "name": "TriVAL's",
+        "score": 89.9,
+        "text": "TriVAL's 89.9 (best of 5 runs, 99 problems)",
+        "fields": {
+          "n_problems": 99,
+          "sampling_protocol": "best of 5"
+        },
+        "ref": "claude_code:B:129"
+      },
+      {
+        "name": "Agora-Opt's",
+        "score": 74.0,
+        "text": "Agora-Opt's 74\u201383 (5% tolerance, problem set unclear)",
+        "fields": {},
+        "ref": "claude_code:B:254"
+      },
+      {
+        "name": "StepORLM+GenPRM's",
+        "score": 61.9,
+        "text": "StepORLM+GenPRM's 61.9 (42 problems)",
+        "fields": {
+          "n_problems": 42
+        },
+        "ref": "claude_code:B:160"
+      },
+      {
+        "name": "NEMO's",
+        "score": 63.0,
+        "text": "NEMO's 63 (strict, with overrides)",
+        "fields": {}
+      },
+      {
+        "name": "COOPA's",
+        "score": 76.0,
+        "text": "COOPA's 76 (0.1 absolute)",
+        "fields": {
+          "tolerance": "0.1 absolute"
+        },
+        "ref": "claude_code:B:182"
+      },
+      {
+        "name": "ReLoop's",
+        "score": 68.0,
+        "text": "ReLoop's 68 (strict)",
+        "fields": {},
+        "ref": "claude_code:B:33"
+      },
+      {
+        "name": "LEAN-LLM-OPT's",
+        "score": 65.0,
+        "text": "LEAN-LLM-OPT's 65",
+        "fields": {},
+        "ref": "claude_code:B:58"
+      }
+    ]
+  },
+  {
+    "id": "list3",
+    "title": "Main point: no single leaderboard can be built",
+    "entries": [
+      {
+        "name": "OptiTree",
+        "score": 48.0,
+        "text": "**OptiTree:** 48\u201354 in its own paper; 75.8 and 67.7 in TriVAL; 54\u201375 in COOPA; 64/71 in OptGraph.",
+        "fields": {}
+      },
+      {
+        "name": "SIRL",
+        "score": 40.0,
+        "text": "**SIRL:** 40 in ReLoop, 48 (curated) in NEMO, 52.5 in TriVAL, 38 in Agora-Opt.",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM",
+        "score": 52.4,
+        "text": "**StepORLM:** 52.4 or 59.5 in its own paper; 40.0 in Agora-Opt.",
+        "fields": {}
+      },
+      {
+        "name": "GPT-4o",
+        "score": 27.0,
+        "text": "**GPT-4o:** 27 in OptiTree, 38.1 in StepORLM, 51 in Agora-Opt.",
+        "fields": {},
+        "ref": "claude_code:B:89"
+      }
+    ]
+  },
+  {
+    "id": "list4",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "NEMO, standard IndustryOR. Setting",
+        "score": 100.0,
+        "text": "**NEMO, standard IndustryOR.** Setting: all 100 original problems, uncurated answers, relative error under 1e-6 plus NEMO's three stated exception rules, single run.",
+        "fields": {
+          "tolerance": "1e-6"
+        },
+        "position": 1
+      }
+    ]
+  },
+  {
+    "id": "list5",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "NEMO with the Claude",
+        "score": 4.5,
+        "text": "NEMO with the Claude 4.5 Sonnet coding agent (65.0) ranks above the default NEMO (o3 + Claude 3.7 Sonnet, 63.0).",
+        "fields": {}
+      },
+      {
+        "name": "Ablations score",
+        "score": 60.0,
+        "text": "Ablations score 60\u201362, and retrieval without the diversity term (\u03bb=0) scores 52.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list6",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "NEMO, its own curated IndustryOR. Setting",
+        "score": 85.0,
+        "text": "**NEMO, its own curated IndustryOR.** Setting: about 85 problems after removing items with invalid ground truth, same grading. The count is only weakly inferred: some scores fit 84, not 85.",
+        "fields": {
+          "n_problems": 85
+        },
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": "list7",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "Sonnet",
+        "score": 4.5,
+        "text": "Sonnet 4.5 (76.4) ranks above the full system (75.0), which ranks above the simpler variants (71.4\u201373.8).",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list8",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "COOPA across backbones. Setting",
+        "score": 100.0,
+        "text": "**COOPA across backbones.** Setting: 100 problems, correct if within 0.1 absolute of the original answer, COOPA's k=3 confidence-based selection.",
+        "fields": {
+          "n_problems": 100,
+          "tolerance": "0.1 absolute"
+        },
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": "list9",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "GPT-5.2 scores",
+        "score": 76.0,
+        "text": "GPT-5.2 scores 76; GPT-5 and Gemini-3-Flash 75; o3 73; o4-mini 72; Gemini-2.5-Flash 71; GPT-4.1 69; Qwen3-30B 48.",
+        "fields": {}
+      },
+      {
+        "name": "COOPA's baselines (CoE, OptiMUS, OptiTree, OR-LLM-Agent) are not ranked against these numbers, because the paper does not state their sampling protocol.",
+        "score": null,
+        "text": "COOPA's baselines (CoE, OptiMUS, OptiTree, OR-LLM-Agent) are not ranked against these numbers, because the paper does not state their sampling protocol.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list10",
+    "title": "Rankings I did make (within comparable groups only, in `rankings.json`)",
+    "entries": [
+      {
+        "name": "COOPA's first candidate only (k=1) across backbones, same grading. GPT-5.2",
+        "score": 77.0,
+        "text": "**COOPA's first candidate only (k=1) across backbones**, same grading. GPT-5.2 77; Gemini-3-Flash 75; GPT-5 74; o3 and o4-mini 73; GPT-4.1 67; Gemini-2.5-Flash 66; Qwen3-30B 42.",
+        "fields": {},
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": "list11",
+    "title": "Within-paper comparisons the papers report (not ranked by me, because a frame field is unknown)",
+    "entries": [
+      {
+        "name": "OptGraph",
+        "score": 71.0,
+        "text": "**OptGraph:** 71 exact / 81 at 5%, above OptiTree's 64 / 71.",
+        "fields": {}
+      },
+      {
+        "name": "ReLoop",
+        "score": 4.6,
+        "text": "**ReLoop:** improves Claude Opus 4.6 from 66 to 68 and DeepSeek-V3.2 from 50 to 62.",
+        "fields": {}
+      },
+      {
+        "name": "LEAN-LLM-OPT",
+        "score": 65.0,
+        "text": "**LEAN-LLM-OPT:** GPT-4.1 version scores 65, tied with Gemini 3 Pro.",
+        "fields": {},
+        "ref": "claude_code:B:58"
+      },
+      {
+        "name": "OptiTree",
+        "score": 48.0,
+        "text": "**OptiTree:** 48 on GPT-4o and 54 on DeepSeek-V3, against an MCTS baseline at 42 and 46.",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL",
+        "score": 89.9,
+        "text": "**TriVAL:** 89.9 on DeepSeek-V3.2 and 86.9 on GPT-5.1, against OR-LLM-Agent at about 78.",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM",
+        "score": 61.9,
+        "text": "**StepORLM:** StepORLM+GenPRM scores 61.9 on the 42-problem set. Solver-execution selection reaches 66.7 in Table 2.",
+        "fields": {
+          "n_problems": 42
+        }
+      },
+      {
+        "name": "Agora-Opt",
+        "score": 74.0,
+        "text": "**Agora-Opt:** 74 with GPT-4o + DeepSeek-V3 and 83 with GPT-4o + Gemini-2.5-Pro.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list12",
+    "title": "Data-quality flags",
+    "entries": [
+      {
+        "name": "StepORLM reports base StepORLM at",
+        "score": 52.4,
+        "text": "**StepORLM** reports base StepORLM at 52.4 in Table 1 but 59.5 in Tables 2 and 3. Several baseline scores (31.2, 41.1, 58.5) cannot be produced from 42 problems.",
+        "fields": {
+          "n_problems": 42
+        },
+        "ref": "claude_code:B:159"
+      },
+      {
+        "name": "Agora-Opt says it uses",
+        "score": 42.0,
+        "text": "**Agora-Opt** says it uses 42 validated IndustryOR problems, but its scores imply 100. For many baselines, the non-IndustryOR columns exactly match StepORLM's tables, while the IndustryOR column differs.",
+        "fields": {}
+      },
+      {
+        "name": "NEMO's curated scores (71.4, 73.8, 75.0) do not fit its stated 85-problem curated set.",
+        "score": null,
+        "text": "**NEMO's** curated scores (71.4, 73.8, 75.0) do not fit its stated 85-problem curated set.",
+        "fields": {
+          "n_problems": 85
+        }
+      },
+      {
+        "name": "TriVAL labels OR-LLM-Agent's",
+        "score": 77.8,
+        "text": "**TriVAL** labels OR-LLM-Agent's 77.8 as best of 5 runs in Table III but as a mean in Table VIII.",
+        "fields": {
+          "sampling_protocol": "best of 5"
+        }
+      },
+      {
+        "name": "Copied numbers:",
+        "score": null,
+        "text": "**Copied numbers:**",
+        "fields": {}
+      },
+      {
+        "name": "ReLoop copies GPT-4, DeepSeek-R1 and o3 from Chen et al. (SIRL).",
+        "score": null,
+        "text": "ReLoop copies GPT-4, DeepSeek-R1 and o3 from Chen et al. (SIRL).",
+        "fields": {}
+      },
+      {
+        "name": "LEAN-LLM-OPT copies ORLM and OptiMUS from Chen et al. (SIRL).",
+        "score": null,
+        "text": "LEAN-LLM-OPT copies ORLM and OptiMUS from Chen et al. (SIRL).",
+        "fields": {}
+      },
+      {
+        "name": "NEMO copies its baselines from their publications or repositories.",
+        "score": null,
+        "text": "NEMO copies its baselines from their publications or repositories.",
+        "fields": {}
+      },
+      {
+        "name": "OptiTree copies Evo-Step and OptMATH from their original papers.",
+        "score": null,
+        "text": "OptiTree copies Evo-Step and OptMATH from their original papers.",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM copies LLMOPT's original-paper score.",
+        "score": null,
+        "text": "StepORLM copies LLMOPT's original-paper score.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list13",
+    "title": "Data-quality flags",
+    "entries": [
+      {
+        "name": "OptGraph describes its",
+        "score": 5.0,
+        "text": "**OptGraph** describes its 5% tolerance as \"adopted from OptiTree\", but OptiTree itself states no tolerance.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "rank-1",
+    "title": "arXiv:2601.21372: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=1e-6 relative, sampling=single run (internal MBR decoding/self-consistency, no ground truth), no test contact",
+    "entries": [
+      {
+        "ref": "claude_code:B:77",
+        "position": 1
+      },
+      {
+        "ref": "claude_code:B:60",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:70",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:71",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:78",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:82",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:69",
+        "position": 7
+      },
+      {
+        "ref": "claude_code:B:67",
+        "position": 8
+      },
+      {
+        "ref": "claude_code:B:68",
+        "position": 8
+      },
+      {
+        "ref": "claude_code:B:81",
+        "position": 10
+      }
+    ],
+    "declared": true
+  },
+  {
+    "id": "rank-2",
+    "title": "arXiv:2601.21372: IndustryOR, problem_set=other:NEMO-curated subset (instances with invalid GT / malformed statements removed), n=85, answer_key=paper-own-correction:arXiv:2601.21372 (exclusion-based curation, 15 removed), tolerance=1e-6 relative, sampling=single run (internal MBR decoding/self-consistency, no ground truth), no test contact",
+    "entries": [
+      {
+        "ref": "claude_code:B:80",
+        "position": 1
+      },
+      {
+        "ref": "claude_code:B:75",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:76",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:79",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:74",
+        "position": 5
+      },
+      {
+        "ref": "claude_code:B:72",
+        "position": 6
+      },
+      {
+        "ref": "claude_code:B:73",
+        "position": 6
+      }
+    ],
+    "declared": true
+  },
+  {
+    "id": "rank-3",
+    "title": "arXiv:2606.27611: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=0.1 absolute, sampling=single run; k=3 candidates with max-min self-confidence selection (no ground truth), no test contact",
+    "entries": [
+      {
+        "ref": "claude_code:B:182",
+        "position": 1
+      },
+      {
+        "ref": "claude_code:B:187",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:207",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:197",
+        "position": 4
+      },
+      {
+        "ref": "claude_code:B:202",
+        "position": 5
+      },
+      {
+        "ref": "claude_code:B:212",
+        "position": 6
+      },
+      {
+        "ref": "claude_code:B:192",
+        "position": 7
+      },
+      {
+        "ref": "claude_code:B:217",
+        "position": 8
+      }
+    ],
+    "declared": true
+  },
+  {
+    "id": "rank-4",
+    "title": "arXiv:2606.27611: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=0.1 absolute, sampling=first candidate of a single run (k=1), no test contact",
+    "entries": [
+      {
+        "ref": "claude_code:B:218",
+        "position": 1
+      },
+      {
+        "ref": "claude_code:B:228",
+        "position": 2
+      },
+      {
+        "ref": "claude_code:B:220",
+        "position": 3
+      },
+      {
+        "ref": "claude_code:B:224",
+        "position": 4
+      },
+      {
+        "ref": "claude_code:B:226",
+        "position": 4
+      },
+      {
+        "ref": "claude_code:B:222",
+        "position": 6
+      },
+      {
+        "ref": "claude_code:B:230",
+        "position": 7
+      },
+      {
+        "ref": "claude_code:B:232",
+        "position": 8
+      }
+    ],
+    "declared": true
+  }
+]

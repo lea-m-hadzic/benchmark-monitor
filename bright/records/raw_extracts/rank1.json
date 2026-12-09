@@ -1,0 +1,1628 @@
+{
+ "paper_notes": {
+  "paper": {
+   "id": "2502.18418",
+   "version": "v2",
+   "short_name": "rank1"
+  },
+  "title": "Rank1: Test-Time Compute for Reranking in Information Retrieval (COLM 2025)",
+  "version_history": "v1: Tue, 25 Feb 2025; v2: Fri, 8 Aug 2025 (latest; used). BRIGHT Table 1 numbers are identical in v1 and v2. v1 Table 1 caption said 'Numbers for ReasoningRank are taken from their paper (Ji et al., 2024)' and text compared to 'ReasoningRank GPT-4o on Biology' (24.3), but no ReasoningRank row is printed in v1's table; v2 removed both mentions.",
+  "files": [
+   "bright/paper_cache/2502.18418v2.html",
+   "bright/paper_cache/2502.18418v2.pdf"
+  ],
+  "evaluation_setup_quotes": [
+   "All reranker models judge the top 100 documents found using BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning, which performed significantly better than BM25 without the query expansion ... However, at inference time, the rerankers are not given the CoT. (Section 3.2)",
+   "BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT. (Table 1 caption)",
+   "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19 ... Inference is powered by vllm (Section 3)",
+   "We use early stopping based on the Bright Biology and NevIR scores. Models use prompts for BEIR and non-stackexchange cases so that they can understand the task (Appendix E). (Appendix A)"
+  ],
+  "code_released": "Yes: 'Models, code, and data are available at https://github.com/orionw/rank1' (footnote 1). Run files not mentioned.",
+  "failure_mode_observations": [
+   "Copied baselines from BRIGHT v2: BM25 row (avg 14.8, AoPS 6.0/TheoQ 13.0/TheoT 6.9) equals BRIGHT v2 Table 2 exactly (v1 = 14.3, v4 = 14.5). The BM25 'GPT-4o CoT' row (avg 26.5) equals BRIGHT v1/v2 Table 37/38 GPT-4 reasoning row; BRIGHT v4 prints 27.0.",
+   "Query-model mislabel: first stage called 'GPT-4o CoT', but the numbers are BRIGHT's GPT-4 (gpt-4-0125-preview) reasoning queries.",
+   "Test-set model selection: checkpoints early-stopped on BRIGHT Biology scores (Appendix A), so Biology cells and averages are not fully held-out.",
+   "Mixed table: original-query BM25 (14.8), reasoning-query BM25 (26.5) and rerankers (original query on top of reasoning-query candidates) sit in one table; Rank1-32B (29.4) is only +2.9 over its own first stage, and all baseline rerankers fall below the first stage.",
+   "Dataset-specific prompts (Table 10) for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony and one blank-named BRIGHT task; unclear whether baselines received them. excluded_ids, dataset revision and truncation not stated (mteb runner).",
+   "Minor internal inconsistency: Figure 3 caption calls RankLLaMA 13B '13.9 average on BRIGHT' while Table 1 prints 13.7 (13.9 is RankLLaMA-7B).",
+   "Table 7: AWQ-quantized Rank1-32B Biology 52.3 > unquantized 49.7."
+  ]
+ },
+ "records": [
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1",
+   "base_model": "Qwen2.5-32B (base)",
+   "system_config": "Rank1-32B",
+   "row_role": "headline",
+   "score_printed": "29.4",
+   "source": {
+    "table": "Table 1",
+    "row": "Rank1-32B",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRank1-32B | 49.7 | 35.8 | 22.0 | 37.5 | 22.5 | 21.7 | 35.0 | 18.8 | 32.5 | 10.8 | 22.9 | 43.7 | 29.4",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-32B",
+    "status": "stated",
+    "quote": "Rank1-32B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-32B (LoRA fine-tune of Qwen2.5-32B base)",
+    "status": "stated",
+    "quote": "We use the 7B, 14B, and 32B parameter models.",
+    "location": "Section 2.3 (p.3)",
+    "inference": "Exact HF checkpoint name not printed."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Best Rank1 config and bold in Table 1. Only +2.9 over its own first stage (BM25 on GPT-4 reasoning, 26.5) because the reranker drops the CoT. Bold marks best only within 'reranker section'. Identical in v1."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1",
+   "base_model": "Qwen2.5-7B (base)",
+   "system_config": "Rank1-7B",
+   "row_role": "variant",
+   "score_printed": "27.5",
+   "source": {
+    "table": "Table 1",
+    "row": "Rank1-7B",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRank1-7B | 48.8 | 36.7 | 20.8 | 35.0 | 22.0 | 18.7 | 36.2 | 12.7 | 31.2 | 6.3 | 23.7 | 37.8 | 27.5",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-7B",
+    "status": "stated",
+    "quote": "Rank1-7B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-7B (LoRA fine-tune of Qwen2.5-7B base); released at github.com/orionw/rank1",
+    "status": "stated",
+    "quote": "We use the 7B, 14B, and 32B parameter models. ... all models are trained from the base version",
+    "location": "Section 2.3 (p.3)",
+    "inference": "Exact HF checkpoint name not printed in the paper."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Model-size variant; same first stage and depth. Text Section 3.7 repeats 27.5 for Rank1-7b."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1",
+   "base_model": "Qwen2.5-14B (base)",
+   "system_config": "Rank1-14B",
+   "row_role": "variant",
+   "score_printed": "28.7",
+   "source": {
+    "table": "Table 1",
+    "row": "Rank1-14B",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRank1-14B | 49.3 | 37.7 | 22.6 | 35.2 | 22.5 | 20.8 | 33.6 | 17.7 | 33.2 | 8.4 | 22.5 | 41.4 | 28.7",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-14B",
+    "status": "stated",
+    "quote": "Rank1-14B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-14B (LoRA fine-tune of Qwen2.5-14B base)",
+    "status": "stated",
+    "quote": "We use the 7B, 14B, and 32B parameter models.",
+    "location": "Section 2.3 (p.3)",
+    "inference": "Exact HF checkpoint name not printed."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Model-size variant."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1",
+   "base_model": "Qwen2.5-32B (base)",
+   "system_config": "Rank1-32B",
+   "row_role": "headline",
+   "score_printed": "49.7",
+   "source": {
+    "table": "Table 1",
+    "row": "Rank1-32B",
+    "column": "Bio."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRank1-32B | 49.7 | 35.8 | 22.0 | 37.5 | 22.5 | 21.7 | 35.0 | 18.8 | 32.5 | 10.8 | 22.9 | 43.7 | 29.4",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "biology",
+    "status": "stated",
+    "quote": "Bio.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-32B",
+    "status": "stated",
+    "quote": "Rank1-32B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-32B (LoRA fine-tune of Qwen2.5-32B base)",
+    "status": "stated",
+    "quote": "We use the 7B, 14B, and 32B parameter models.",
+    "location": "Section 2.3 (p.3)",
+    "inference": "Exact HF checkpoint name not printed."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Per-subset cell. Biology is the subset used for early stopping (Appendix A), so this cell is not a clean held-out number. Table 7 repeats 49.7 for unquantized Rank1-32B Biology."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1",
+   "base_model": "Qwen2.5-32B (base)",
+   "system_config": "Rank1-32B",
+   "row_role": "headline",
+   "score_printed": "18.8",
+   "source": {
+    "table": "Table 1",
+    "row": "Rank1-32B",
+    "column": "Leet."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRank1-32B | 49.7 | 35.8 | 22.0 | 37.5 | 22.5 | 21.7 | 35.0 | 18.8 | 32.5 | 10.8 | 22.9 | 43.7 | 29.4",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "leetcode",
+    "status": "stated",
+    "quote": "Leet.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-32B",
+    "status": "stated",
+    "quote": "Rank1-32B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-32B (LoRA fine-tune of Qwen2.5-32B base)",
+    "status": "stated",
+    "quote": "We use the 7B, 14B, and 32B parameter models.",
+    "location": "Section 2.3 (p.3)",
+    "inference": "Exact HF checkpoint name not printed."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Per-subset cell; leetcode uses a dataset-specific prompt (Table 10). Below the first-stage BM25+CoT leetcode score (19.3) and below plain BM25 leetcode (24.4) printed in the same table."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "BM25",
+   "base_model": "none",
+   "system_config": "BM25",
+   "row_role": "baseline",
+   "score_printed": "14.8",
+   "source": {
+    "table": "Table 1",
+    "row": "BM25",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nBM25 | 19.2 | 27.1 | 14.9 | 12.5 | 13.5 | 16.5 | 15.2 | 24.4 | 7.9 | 6.0 | 13.0 | 6.9 | 14.8",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "BRIGHT Table 2 metric is nDCG@10."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "strongly_inferred",
+    "quote": "BM25",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Distinct from the 'BM25 on GPT-4o CoT' row; matches BRIGHT Table 2 (original queries)."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Retriever row."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not applicable."
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "BM25",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not reranked."
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not applicable."
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "BM25 implementation for this row is BRIGHT's (copied)."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": "Lexical baseline."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Copied baseline."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "strongly_inferred",
+    "quote": "BM25 scores are taken from the official BRIGHT paper.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Run by BRIGHT authors, not this paper."
+   },
+   "origin": {
+    "value": "copied_from:BRIGHT (Su et al., arXiv:2407.12883) v2 Table 2",
+    "status": "stated",
+    "quote": "BM25 scores are taken from the official BRIGHT paper.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "All 13 values match BRIGHT v2 Table 2 BM25 row exactly (avg 14.8; AoPS 6.0, TheoQ 13.0, TheoT 6.9). BRIGHT v1 prints 14.3 and v4 prints 14.5."
+   },
+   "notes": "Not reranked; original-query retriever row in the same table as reranker rows. Copied from BRIGHT v2."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "BM25 + LLM reasoning query",
+   "base_model": "none (query expansion by GPT-4 per BRIGHT)",
+   "system_config": "BM25 on GPT-4o CoT",
+   "row_role": "baseline",
+   "score_printed": "26.5",
+   "source": {
+    "table": "Table 1",
+    "row": "BM25 on GPT-4o CoT",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nBM25 on GPT-4o CoT | 53.6 | 53.6 | 24.3 | 38.6 | 18.8 | 22.7 | 25.9 | 19.3 | 17.7 | 3.9 | 18.9 | 20.2 | 26.5",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "BRIGHT Table 38 metric is nDCG@10."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on GPT-4o CoT",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Numbers identical to BRIGHT's GPT-4 reasoning BM25 row."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Retriever row (it is the first stage for the rerankers)."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not applicable."
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "BM25 on GPT-4o CoT",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not reranked."
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Not applicable."
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Paper says GPT-4o; BRIGHT's GPT-4 reasoning used gpt-4-0125-preview."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": "Lexical baseline."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Copied baseline."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "strongly_inferred",
+    "quote": "BM25 scores are taken from the official BRIGHT paper.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Run by BRIGHT authors."
+   },
+   "origin": {
+    "value": "copied_from:BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 reasoning)",
+    "status": "stated",
+    "quote": "BM25 scores are taken from the official BRIGHT paper.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Values match BRIGHT v1 Table 37 / v2 Table 38 exactly (53.6 53.6 24.3 38.6 18.8 22.7 25.9 19.3 17.7 3.9 18.9 20.2 | 26.5). BRIGHT v4 Table 38 prints 27.0 for this row."
+   },
+   "notes": "This is the first stage for every reranker row. Labelled 'GPT-4o CoT' although BRIGHT's reasoning queries are GPT-4 (gpt-4-0125-preview); likely mislabel. Whether the candidate lists actually reranked were produced with the same BM25/queries is not verifiable from the paper."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "RankLLaMA",
+   "base_model": "Llama-2-13B",
+   "system_config": "RankLLaMA-13B",
+   "row_role": "baseline",
+   "score_printed": "13.7",
+   "source": {
+    "table": "Table 1",
+    "row": "RankLLaMA-13B",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nRankLLaMA-13B | 21.6 | 19.1 | 16.3 | 14.0 | 15.7 | 7.7 | 18.5 | 8.8 | 31.1 | 1.7 | 4.4 | 4.9 | 13.7",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "RankLLaMA-13B",
+    "status": "stated",
+    "quote": "RankLLaMA-13B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "RankLLaMA 13B (Ma et al., 2024); exact checkpoint not stated",
+    "status": "weakly_inferred",
+    "quote": "RankLLaMA 7 and 13B (Ma et al., 2024)",
+    "location": "Section 3.1 (p.4)",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "models like RankLLaMA (7 million vs 600k) while using the same training dataset (MS MARCO)",
+    "location": "Section 3.2 (p.4)",
+    "inference": "Public MS MARCO-trained checkpoints; no BRIGHT contact stated."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Off-the-shelf checkpoint."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "third_party:rank1",
+    "status": "strongly_inferred",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3); Section 3.1 Baselines",
+    "inference": "No 'taken from' note for these rows (unlike BM25), so re-run by Rank1 authors with default hyperparameters (Appendix A)."
+   },
+   "origin": {
+    "value": "original",
+    "status": "strongly_inferred",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": ""
+   },
+   "notes": "Strong pointwise competitor; reranks the same BM25+CoT top-100 with original query, far below its first stage (26.5). Text (Fig. 3 caption) calls it '13.9 average on BRIGHT' which is the 7B value; Table 1 prints 13.7 for 13B and 13.9 for 7B - internal inconsistency."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "MonoT5",
+   "base_model": "T5-3B",
+   "system_config": "MonoT5-3B",
+   "row_role": "baseline",
+   "score_printed": "16.8",
+   "source": {
+    "table": "Table 1",
+    "row": "MonoT5-3B",
+    "column": "Avg."
+   },
+   "quoted_row": "| Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\nMonoT5-3B | 16.0 | 24.0 | 17.7 | 19.5 | 8.0 | 10.5 | 19.5 | 17.2 | 29.2 | 7.1 | 20.3 | 12.0 | 16.8",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Avg.",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": "Avg. column; with 12 per-dataset columns, a macro-average over all 12 BRIGHT datasets (recomputing the Rank1-32B row gives 29.4)."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (labelled 'BM25 on GPT-4o CoT')",
+    "status": "stated",
+    "quote": "Table 1: The performance of retrieval models on BRIGHT. BM25 scores are taken from the official BRIGHT paper. All models rerank from the BM25 on GPT-4o CoT top 100 documents, but are not given the GPT-4o CoT.",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": "Paper labels the CoT as GPT-4o; the first-stage numbers are identical to BRIGHT v1/v2 Table 37/38 (BM25 with GPT-4 = gpt-4-0125-preview reasoning). BM25 implementation for this first stage not stated (paper uses BM25S elsewhere)."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "MonoT5-3B",
+    "status": "stated",
+    "quote": "MonoT5-3B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "MonoT5-3B (Nogueira et al., 2019); exact checkpoint not stated",
+    "status": "weakly_inferred",
+    "quote": "MonoT5-3B (Nogueira et al., 2019)",
+    "location": "Section 3.1 (p.4)",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "models like RankLLaMA (7 million vs 600k) while using the same training dataset (MS MARCO)",
+    "location": "Section 3.2 (p.4)",
+    "inference": "Public MS MARCO-trained checkpoints; no BRIGHT contact stated."
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Off-the-shelf checkpoint."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "third_party:rank1",
+    "status": "strongly_inferred",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3); Section 3.1 Baselines",
+    "inference": "No 'taken from' note for these rows (unlike BM25), so re-run by Rank1 authors with default hyperparameters (Appendix A)."
+   },
+   "origin": {
+    "value": "original",
+    "status": "strongly_inferred",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": ""
+   },
+   "notes": "Best non-Rank1 reranker average in Table 1; still below the first stage (26.5)."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1 (AWQ int4 quantized)",
+   "base_model": "Qwen2.5-32B (base)",
+   "system_config": "Rank1-32B",
+   "row_role": "variant",
+   "score_printed": "52.3",
+   "source": {
+    "table": "Table 7",
+    "row": "Rank1-32B / quantized",
+    "column": "Biology"
+   },
+   "quoted_row": "Model | Size (G) | SciFact | NevIR | Biology | Eng-Zho\nRank1-32B | 65.5 | 76.8 | 70.1 | 49.7 | 59.8\nquantized | 19.3 | 77.2 | 69.9 | 52.3 | 59.7",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "biology",
+    "status": "stated",
+    "quote": "Biology subset from BRIGHT",
+    "location": "Table 7 caption (p.8)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (assumed as Table 1)",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 7",
+    "inference": "Not restated for Table 7; 49.7 for unquantized matches Table 1 Biology, implying same setup."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-32B quantized (AutoAWQ int4)",
+    "status": "stated",
+    "quote": "Rank1-32B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "Rank1-32B quantized with AutoAWQ int4 (19.3 GB)",
+    "status": "stated",
+    "quote": "We use AutoAWQ for the quantization into int4.",
+    "location": "Table 7 caption (p.8)",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "same_source_domains:none_of_BRIGHT (MS MARCO only) + BRIGHT biology used for early stopping",
+    "status": "stated",
+    "quote": "We use the MS MARCO collection (Nguyen et al., 2016) ... We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Section 2.1 (p.2); Appendix A (p.13)",
+    "inference": "Training data is MS MARCO R1 traces only (category 'none' for training data), but BRIGHT biology test scores were used for checkpoint selection."
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Quantized model scores higher on Biology (52.3) than the unquantized Rank1-32B (49.7, same in Table 1 and Table 7). Biology was used for early stopping. Rank1-Mistral-24B Biology = 51.8 in the same table. Setting (first stage, depth) not restated in Table 7; assumed same as Table 1."
+  },
+  {
+   "paper": {
+    "id": "2502.18418",
+    "version": "v2",
+    "short_name": "rank1"
+   },
+   "method": "Rank1 without reasoning chain (ablation)",
+   "base_model": "Qwen2.5-7B (base)",
+   "system_config": "Rank1-7B",
+   "row_role": "ablation",
+   "score_printed": "17.5",
+   "source": {
+    "table": "Section 3.7 text (p.7)",
+    "row": "non-reasoning model",
+    "column": "average"
+   },
+   "quoted_row": "We find that our non-reasoning model scores an average of 17.5 on BRIGHT compared to 27.5 with Rank1-7b.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "strongly_inferred",
+    "quote": "We see a large gap between RANK1 and other models: in many cases near double the nDCG@10 score",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Table 1 itself does not name the metric; the running text discussing Table 1 cites nDCG@10 and Figure 3 uses 'Avg nDCG@10 across BRIGHT datasets'."
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "strongly_inferred",
+    "quote": "scores an average of 17.5 on BRIGHT",
+    "location": "Section 3.7 (p.7)",
+    "inference": "Presumably the same 12-dataset Avg. as Table 1."
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3, Table 1, Appendix",
+    "inference": "No mention of long_documents anywhere; nDCG@10 over 12 datasets with a 26.5 first stage matches BRIGHT's short (passage) setting."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Reranker sees the original query; for aops, theoremqa_questions, theoremqa_theorems, leetcode, pony (and one more BRIGHT task whose name is blank in Table 10) the query is wrapped in a dataset-specific prompt (Appendix E, Table 10)."
+   },
+   "first_stage": {
+    "value": "BM25 on GPT-4 reasoning queries (assumed as Table 1)",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Section 3.7",
+    "inference": "Not restated."
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT)",
+    "status": "strongly_inferred",
+    "quote": "BM25 on the query plus GPT-4o's Chain of Thought (CoT) reasoning",
+    "location": "Section 3.2 Reasoning Capabilities (p.4)",
+    "inference": "Printed first-stage scores equal BRIGHT's GPT-4 reasoning BM25 row exactly, so the BRIGHT-released gpt4_reason queries are the likely source; 'GPT-4o' appears to be a mislabel. Whether the authors re-ran BM25 or used released candidate lists is not stated."
+   },
+   "reranker": {
+    "value": "Rank1-7B trained without reasoning chain",
+    "status": "stated",
+    "quote": "Rank1-7B",
+    "location": "Table 1 (p.4), arXiv v2",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "All models rerank from the BM25 on GPT-4o CoT top 100 documents",
+    "location": "Table 1 (p.4), arXiv v2 caption",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original (plus dataset-specific prompt template for non-StackExchange subsets)",
+    "status": "stated",
+    "quote": "However, at inference time, the rerankers are not given the CoT.",
+    "location": "Section 3.2 Reasoning Capabilities (p.4); Appendix E Table 10",
+    "inference": "Unclear whether baselines (MonoT5, RankLLaMA) also got the Table 10 prompts; Appendix A says 'Models use prompts for BEIR and non-stackexchange cases'."
+   },
+   "model_version": {
+    "value": "ablation model, not named/released in paper",
+    "status": "unknown",
+    "quote": "",
+    "location": "Section 3.7",
+    "inference": ""
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Searched full text for 'excluded'",
+    "inference": "Not mentioned; evaluation via mteb ('We use mteb ... to run all experiments'); whether mteb's BRIGHT task applies excluded_ids is not stated in the paper."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Full text",
+    "inference": "No HF revision or download date given; evaluated via mteb."
+   },
+   "training_data_contact": {
+    "value": "none (MS MARCO only) + BRIGHT biology early stopping presumably",
+    "status": "weakly_inferred",
+    "quote": "we train an ablation on the 7B model where the reasoning chain is omitted using the same data and base model.",
+    "location": "Section 3.7 (p.6)",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "Checkpoint early stopping on BRIGHT Biology (test) scores",
+    "status": "stated",
+    "quote": "We use early stopping based on the Bright Biology and NevIR scores.",
+    "location": "Appendix A (p.13)",
+    "inference": "Model selection used a BRIGHT test subset (biology); single deterministic pointwise score per doc otherwise. Applies to Rank1 rows only."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Section 2-3",
+    "inference": "Single pointwise model; first stage uses LLM CoT expansion (not given to reranker)."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "Baselines use default hyperparameters for max length and fp16 (and there are no other parameters).",
+    "location": "Appendix A (p.13)",
+    "inference": "Document truncation length for Rank1 not stated; R1 generation used max 1000 output tokens."
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "We use mteb ... to run all experiments",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "We use mteb (Muennighoff et al., 2022; Enevoldsen et al., 2025) to run all experiments except for DL19",
+    "location": "Section 3 (p.3)",
+    "inference": ""
+   },
+   "notes": "Score appears only in running text, not in a table; no per-subset values. Setting (first stage, depth) not restated; assumed as Table 1."
+  }
+ ]
+}

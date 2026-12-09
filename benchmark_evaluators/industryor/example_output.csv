@@ -1,0 +1,6 @@
+row_id,paper,paper_version,method,base_model,score,runner,table,row,quote,problem_set,n_problems,answer_key,answer_key_status,metric,tolerance,sampling_protocol,sampling_protocol_status,test_contact,test_contact_status,ranking,rank
+1,2607.27918,v1,OptGraph,GPT-5.1 + Gemini-3.1-Pro,81.0,authors,Table I,OptGraph,100 real-world industrial OR problems,orlm-100,100,unknown,,accuracy,5% relative,unknown,,unknown,,Best IndustryOR results,1
+2,2607.27918,v1,OptGraph,GPT-5.1 + Gemini-3.1-Pro,71.0,authors,Table I,OptGraph,100 real-world industrial OR problems,orlm-100,100,unknown,,accuracy,exact,unknown,,unknown,,,
+3,2602.15983,v6,ReLoop,Claude Opus 4.6,68.0,authors,Table 7,Claude Opus 4.6,All results are single-run (pass@1),orlm-100,100,unknown,,accuracy,1e-6 relative,single run,stated,none,inferred,Best IndustryOR results,2
+4,2601.09635,v3,LEAN-LLM-OPT,GPT-4.1,65.0,authors,Table 7,LEAN-LLM-OPT (GPT-4.1),consists of 100 real-world operations research problems from eight industries,orlm-100,100,original,stated,accuracy,unknown,single run,inferred,unknown,,Best IndustryOR results,3
+5,2602.15983,v6,ReLoop,DeepSeek-V3.2,62.0,authors,Table 7,DeepSeek-V3.2,,,,,,,,,,,,,

@@ -1,0 +1,291 @@
+[
+  {
+    "id": "table1",
+    "title": "Read this first: scores from different papers are not directly comparable",
+    "entries": [
+      {
+        "name": "OptGraph, LEAN-LLM-OPT, OptiTree, COOPA",
+        "score": null,
+        "text": "OptGraph, LEAN-LLM-OPT, OptiTree, COOPA | original 100 problems | exact / 5% tolerance (OptGraph); \"modeling/solving accuracy\" (LEAN, OptiTree); abs. error <= 0.1 (COOPA)",
+        "fields": {
+          "n_problems": 100
+        }
+      },
+      {
+        "name": "ReLoop",
+        "score": null,
+        "text": "ReLoop | 100 problems | rel. tolerance 1e-6, greedy pass@1",
+        "fields": {
+          "n_problems": 100,
+          "sampling_protocol": "pass@1",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "NEMO",
+        "score": null,
+        "text": "NEMO | Standard 100 **and** Curated 85 (15 invalid-ground-truth items removed) | accuracy",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL",
+        "score": null,
+        "text": "TriVAL | 99 instances | rel. error < 1e-6 (SIRL protocol); **best of 5 runs**",
+        "fields": {
+          "sampling_protocol": "best of 5",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "StepORLM",
+        "score": null,
+        "text": "StepORLM | **42** validated problems (cleaned set of Xiao et al. 2025) | Pass@1",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      },
+      {
+        "name": "Agora-Opt",
+        "score": null,
+        "text": "Agora-Opt | Appendix says 42 validated problems, but all values are whole percents, which fits 100 | Pass@1",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "list2",
+    "title": "Read this first: scores from different papers are not directly comparable",
+    "entries": [
+      {
+        "name": "OptiTree",
+        "score": 48.0,
+        "text": "**OptiTree**: 48.0 / 54.0 in its own paper (GPT-4o / DeepSeek-V3); 64.0 in OptGraph; 75.8 / 67.7 in TriVAL (GPT-5.1 / DeepSeek-V3.2); 54.0 to 75.0 in COOPA, depending on backbone.",
+        "fields": {}
+      },
+      {
+        "name": "OptiMUS",
+        "score": 31.0,
+        "text": "**OptiMUS**: 31.0 (cited in LEAN), 34.0 / 36.0 (OptiTree), 54.0 (OptGraph), 30.0 / 44.0 (Agora), 45.2 (StepORLM, 42-problem set), 14.0 to 48.0 (COOPA).",
+        "fields": {
+          "n_problems": 42
+        },
+        "ref": "claude_code:A:results.csv:results:54"
+      },
+      {
+        "name": "ORLM",
+        "score": 24.0,
+        "text": "**ORLM**: 24.0 (cited in LEAN), 34.3 (TriVAL), 38.0 (OptiTree, NEMO-cited, Agora), 42.9 (StepORLM, 42-problem set).",
+        "fields": {
+          "n_problems": 42
+        },
+        "ref": "claude_code:A:results.csv:results:53"
+      },
+      {
+        "name": "LEAN-LLM-OPT",
+        "score": 65.0,
+        "text": "**LEAN-LLM-OPT**: 65.0 in its own paper (GPT-4.1); 55.0 when OptGraph re-ran it.",
+        "fields": {},
+        "ref": "claude_code:A:results.csv:results:60"
+      }
+    ]
+  },
+  {
+    "id": "table3",
+    "title": "Headline: best IndustryOR score each paper reports for its own method",
+    "entries": [
+      {
+        "name": "TriVAL",
+        "score": 89.9,
+        "text": "1 | **TriVAL** | DeepSeek-V3.2 | **89.9** | OR-LLM-Agent 77.8 | 99 instances, best of 5 runs; 86.9 with GPT-5.1",
+        "fields": {
+          "sampling_protocol": "best of 5"
+        },
+        "position": 1,
+        "ref": "claude_code:A:results.csv:results:151"
+      },
+      {
+        "name": "Agora-Opt (GPT-4o + Gemini-2.5-Pro)",
+        "score": 83.0,
+        "text": "2 | **Agora-Opt** (GPT-4o + Gemini-2.5-Pro) | multi-LLM debate | **83.0** | OpenAI-o3 70.0 | default GPT-4o + DS-V3 config: 74.0",
+        "fields": {},
+        "position": 2,
+        "ref": "claude_code:A:results.csv:results:280"
+      },
+      {
+        "name": "NEMO, Curated",
+        "score": 76.4,
+        "text": "3 | **NEMO**, Curated | o3 + Claude 4.5 Sonnet | 76.4 | SIRL 48.0 (cited) | 85-problem curated set; Standard set: 63.0 (Sonnet 3.7), 65.0 (Sonnet 4.5)",
+        "fields": {
+          "n_problems": 85
+        },
+        "position": 3
+      },
+      {
+        "name": "COOPA",
+        "score": 76.0,
+        "text": "4 | **COOPA** | GPT-5.2 | 76.0 | OptiTree 74.0 (GPT-5.2) | 75.0 with GPT-5 and Gemini-3-Flash; only 48.0 with Qwen3-30B",
+        "fields": {},
+        "position": 4
+      },
+      {
+        "name": "OptGraph",
+        "score": 71.0,
+        "text": "5 | **OptGraph** | GPT-5.1 + Gemini-3.1-Pro | 71.0 exact / 81.0 at 5% tol. | OptiTree 64.0 / 71.0 | 100 problems",
+        "fields": {
+          "n_problems": 100
+        },
+        "position": 5
+      },
+      {
+        "name": "ReLoop",
+        "score": 68.0,
+        "text": "6 | **ReLoop** | Claude Opus 4.6 | 68.0 | Claude Opus 4.6 base 66.0 | DeepSeek-V3.2: 50.0 to 62.0",
+        "fields": {},
+        "position": 6,
+        "ref": "claude_code:A:results.csv:results:35"
+      },
+      {
+        "name": "LEAN-LLM-OPT",
+        "score": 65.0,
+        "text": "7 | **LEAN-LLM-OPT** | GPT-4.1 | 65.0 | Gemini 3 Pro 65.0 (tie) | gpt-oss-20B: 59.0",
+        "fields": {},
+        "position": 7,
+        "ref": "claude_code:A:results.csv:results:60"
+      },
+      {
+        "name": "StepORLM + GenPRM",
+        "score": 61.9,
+        "text": "8 | **StepORLM + GenPRM** | Qwen3-8B (fine-tuned) + 8B GenPRM | 61.9 (66.7 with solver-exec scaling) | DeepSeek-V3 66.7 | 42-problem set; StepORLM alone 52.4 (Table 1) or 59.5 (Tables 2/3)",
+        "fields": {
+          "n_problems": 42
+        },
+        "position": 8
+      },
+      {
+        "name": "OptiTree",
+        "score": 57.0,
+        "text": "9 | **OptiTree** | DeepSeek-R1 | 57.0 | MCTS 46.0 (DeepSeek-V3) | 54.0 with DeepSeek-V3, 48.0 with GPT-4o",
+        "fields": {},
+        "position": 9,
+        "ref": "claude_code:A:results.csv:results:111"
+      }
+    ]
+  },
+  {
+    "id": "list4",
+    "title": "What the evidence supports",
+    "entries": [
+      {
+        "name": "Top tier, under the authors' own protocols",
+        "score": 83.0,
+        "text": "**Top tier, under the authors' own protocols**: TriVAL (89.9) and Agora-Opt (83.0). Both report very large jumps over strong baselines. TriVAL's number is a best-of-5 on a 99-instance set. Agora-Opt's 83.0 comes from one backbone pairing; its default pairing scores 74.0.",
+        "fields": {
+          "sampling_protocol": "best-of-5"
+        }
+      },
+      {
+        "name": "Head-to-head comparisons inside one paper are the most reliable signal:",
+        "score": null,
+        "text": "**Head-to-head comparisons inside one paper** are the most reliable signal:",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL beats OR-LLM-Agent and OptiTree on both backbones",
+        "score": 86.9,
+        "text": "TriVAL beats OR-LLM-Agent and OptiTree on both backbones: 86.9 vs 78.8 / 75.8 (GPT-5.1) and 89.9 vs 77.8 / 67.7 (DeepSeek-V3.2).",
+        "fields": {}
+      },
+      {
+        "name": "COOPA has the best or tied-best IndustryOR score on",
+        "score": 6.0,
+        "text": "COOPA has the best or tied-best IndustryOR score on 6 of 8 backbones (tied with CoE on Gemini-3-Flash). It loses to OptiTree on o3 (73 vs 75), and to all baselines except OptiMUS on Qwen3-30B.",
+        "fields": {}
+      },
+      {
+        "name": "OptGraph beats OptiTree, LEAN-LLM-OPT, OptiMUS and CoE",
+        "score": 71.0,
+        "text": "OptGraph beats OptiTree, LEAN-LLM-OPT, OptiMUS and CoE: 71 vs 64 / 55 / 54 / 51 exact.",
+        "fields": {}
+      },
+      {
+        "name": "Agora-Opt (74.0) beats every listed zero-shot, fine-tuned and agentic baseline, the best being o3 at 70.0.",
+        "score": null,
+        "text": "Agora-Opt (74.0) beats every listed zero-shot, fine-tuned and agentic baseline, the best being o3 at 70.0.",
+        "fields": {}
+      },
+      {
+        "name": "Strong plain LLMs are competitive. Examples",
+        "score": 3.0,
+        "text": "**Strong plain LLMs are competitive.** Examples: Gemini 3 Pro 65.0 (LEAN), Claude Opus 4.6 66.0 (ReLoop), OpenAI-o3 70.0 (Agora), DeepSeek-V3 66.7 (StepORLM, 42-problem set). Many agentic frameworks do not clearly beat a modern frontier model run directly.",
+        "fields": {
+          "n_problems": 42
+        }
+      },
+      {
+        "name": "Fine-tuned small OR models score low on IndustryOR when other groups re-run them. Examples",
+        "score": 24.0,
+        "text": "**Fine-tuned small OR models score low on IndustryOR when other groups re-run them.** Examples: ORLM 24 to 43, LLMOPT 38 to 46, SIRL 38 to 52.5, OptMATH 31 to 34 across papers. StepORLM scores 40.0 when Agora-Opt runs it on its set.",
+        "fields": {}
+      },
+      {
+        "name": "Ablations, consistently across papers. Validation and repair loops help",
+        "score": 11.0,
+        "text": "**Ablations, consistently across papers.** Validation and repair loops help: TriVAL loses 11 to 13 pp without validation, and OptGraph loses 5 pp without validation. Retrieval or memory also helps: OptGraph's GraphRAG adds 19 pp over no-RAG, Agora-Opt's memories add 13 pp, and NEMO's diversity-aware memory adds 11 pp over \u03bb=0. The base model matters a lot: COOPA ranges from 48 to 76 across backbones.",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list5",
+    "title": "Internal inconsistencies spotted in the papers",
+    "entries": [
+      {
+        "name": "StepORLM",
+        "score": 52.4,
+        "text": "**StepORLM**: StepORLM alone is 52.4 in Table 1 but 59.5 in Tables 2 and 3.",
+        "fields": {}
+      },
+      {
+        "name": "NEMO",
+        "score": 76.0,
+        "text": "**NEMO**: the curated IndustryOR result is 76.0 in Table 1 but 75.0 in Tables 7 and 9 for the same Sonnet 3.7 configuration.",
+        "fields": {},
+        "ref": "claude_code:A:results.csv:results:67"
+      },
+      {
+        "name": "Agora-Opt",
+        "score": 42.0,
+        "text": "**Agora-Opt**: Appendix A.5 says 42 validated IndustryOR problems, but the values (e.g. 74.0, 51.0, 38.0) are not multiples of 1/42. This sentence may have been copied from StepORLM. Agora-Opt's StepORLM row (40.0) also differs from StepORLM's own numbers (52.4 / 59.5).",
+        "fields": {}
+      },
+      {
+        "name": "COOPA: for GPT-5.2 and o4-mini, the \"w/o iteration\" variant scores higher on IndustryOR (77.0, 73.0) than the full system (76.0, 72.0).",
+        "score": null,
+        "text": "**COOPA**: for GPT-5.2 and o4-mini, the \"w/o iteration\" variant scores higher on IndustryOR (77.0, 73.0) than the full system (76.0, 72.0).",
+        "fields": {}
+      }
+    ]
+  },
+  {
+    "id": "list6",
+    "title": "Scope notes",
+    "entries": [
+      {
+        "name": "Included: every IndustryOR accuracy number in the tables and text, including baselines, base-model rows, ablations, plug-in variants and cited figures (the provenance column marks cited versus own-run). Also included: auxiliary IndustryOR metrics (OptiTree code pass rate, time and failure shares; TriVAL Pass@1 formulation, error counts and error rate; NEMO feedback-loop success).",
+        "score": null,
+        "text": "**Included**: every IndustryOR accuracy number in the tables and text, including baselines, base-model rows, ablations, plug-in variants and cited figures (the `provenance` column marks cited versus own-run). Also included: auxiliary IndustryOR metrics (OptiTree code pass rate, time and failure shares; TriVAL Pass@1 formulation, error counts and error rate; NEMO feedback-loop success).",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        }
+      },
+      {
+        "name": "Excluded: dataset statistics such as sizes, token lengths, similarity and COOPA's agent-call counts. Also excluded: values readable only from figures with no number in the text (e.g. StepORLM Fig. 4 iterations, OptGraph Figs. 5\u20138 except numbers quoted in the text). Macro-averages over several benchmarks are excluded too.",
+        "score": null,
+        "text": "**Excluded**: dataset statistics such as sizes, token lengths, similarity and COOPA's agent-call counts. Also excluded: values readable only from figures with no number in the text (e.g. StepORLM Fig. 4 iterations, OptGraph Figs. 5\u20138 except numbers quoted in the text). Macro-averages over several benchmarks are excluded too.",
+        "fields": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+row_id,label_id,paper,paper_version,method,score,table,row,scope,metric,document_setting,excluded_ids_applied,external_resources,test_contact,selection_protocol,query_formulation,pipeline,first_stage,first_stage_query,rerank_depth,reranker_query,ranking,rank
+1,reasonir-t1-8b-gpt4q-avg,2504.20595,v1,ReasonIR-8B,29.9,Table 1,ReasonIR-8B,avg12,ndcg@10,short,unknown,none,synthetic_from_bright_corpus,single,released:gpt4,rewriter:gpt-4 > retriever:ReasonIR-8B,,,,,Best on BRIGHT,1
+2,rank1-t1-rank1-32b-avg,2502.18418,v2,Rank1-32B,29.4,Table 1,Rank1-32B,avg12,ndcg@10,short,unknown,none,tuned_on_test,single,released:gpt4,rewriter:gpt-4 > retriever:BM25 > reranker:Rank1-32B,BM25,released:gpt4,100,original,Best on BRIGHT,2
+3,bright-v4-t38-bm25-gpt4reason-avg,2407.12883,v4,BM25 with GPT-4 reasoning queries,27.0,Table 38,BM25,avg12,ndcg@10,short,yes,none,none,single,released:gpt4,rewriter:gpt-4 > retriever:BM25,,,,,Best on BRIGHT,3
+4,bright-v4-t2-bm25-avg,2407.12883,v4,BM25,14.5,Table 2,BM25,avg12,ndcg@10,short,yes,none,none,single,original,retriever:BM25,,,,,Best on BRIGHT,4
+5,,2407.12883,v4,gte-Qwen1.5-7B-instruct (long documents),27.8,Table 6,Qwen,avg_long8,recall@1,long,yes,none,none,single,original,retriever:gte-Qwen1.5-7B-instruct,,,,,Best on BRIGHT,5

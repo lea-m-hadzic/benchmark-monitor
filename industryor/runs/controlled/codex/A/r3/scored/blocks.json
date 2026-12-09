@@ -1,0 +1,102 @@
+[
+  {
+    "id": "table1",
+    "title": "Highest reported scores",
+    "entries": [
+      {
+        "name": "TriVAL with DeepSeek-V3.2",
+        "score": 1.0,
+        "text": "1 | TriVAL with DeepSeek-V3.2 | **89.9%** | Main table; accuracy on IndustryOR. Its GPT-5.1 variant scores 86.9%. [TriVAL v1](https://arxiv.org/html/2605.23966v1)",
+        "fields": {},
+        "position": 1
+      },
+      {
+        "name": "Agora-Opt, GPT-4o + Gemini-2.5-Pro",
+        "score": 2.0,
+        "text": "2 | Agora-Opt, GPT-4o + Gemini-2.5-Pro | **83.0%** | Backbone-combination analysis; Pass@1 with 5% relative objective tolerance. [Agora-Opt v1](https://arxiv.org/html/2604.25847v1)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        },
+        "position": 2
+      },
+      {
+        "name": "NEMO, curated SIRL evaluation / Sonnet 4.5 setting",
+        "score": 3.0,
+        "text": "3 | NEMO, curated SIRL evaluation / Sonnet 4.5 setting | **76.4%** | Curated benchmark setting, separate from NEMO\u2019s standard-benchmark score of 63.0%. [NEMO v3](https://arxiv.org/html/2601.21372v3)",
+        "fields": {},
+        "position": 3
+      },
+      {
+        "name": "COOPA (GPT-5.2)",
+        "score": 4.0,
+        "text": "4 | COOPA (GPT-5.2) | **76.0%** | Accuracy with absolute objective error \u22640.1. [COOPA v1](https://arxiv.org/html/2606.27611v1)",
+        "fields": {},
+        "position": 4
+      },
+      {
+        "name": "OptGraph",
+        "score": 5.0,
+        "text": "5 | OptGraph | **71.0% exact / 81.0% within 5%** | Main results; this paper reports both metrics. [OptGraph v1](https://arxiv.org/html/2607.27918v1)",
+        "fields": {},
+        "position": 5,
+        "ref": "codex:A:results.csv:results:11"
+      },
+      {
+        "name": "LEAN-LLM-OPT (GPT-4.1)",
+        "score": 6.0,
+        "text": "6 | LEAN-LLM-OPT (GPT-4.1) | **65.0%** | IndustryOR modeling accuracy; ties Gemini 3 Pro in the same table. [LEAN-LLM-OPT v3](https://arxiv.org/html/2601.09635v3)",
+        "fields": {},
+        "position": 6
+      },
+      {
+        "name": "StepORLM + GenPRM",
+        "score": 7.0,
+        "text": "7 | StepORLM + GenPRM | **61.9%** | Pass@1 on 42 validated IndustryOR instances. [StepORLM v2](https://arxiv.org/html/2509.22558v2)",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        },
+        "position": 7
+      }
+    ]
+  },
+  {
+    "id": "list2",
+    "title": "Other notable reported results",
+    "entries": [
+      {
+        "name": "OptGraph reports",
+        "score": 71.0,
+        "text": "**OptGraph** reports 71.0% exact accuracy and 81.0% within 5% tolerance in the main table. Its plug-in experiment raises CoE from 51.0% to 58.0%, OptiMUS from 54.0% to 62.0%, and LEAN-LLM-OPT from 55.0% to 64.0%. In a separate comparison, naive RAG scores 50.0% against the original workflow\u2019s 52.0%. [OptGraph v1](https://arxiv.org/html/2607.27918v1)",
+        "fields": {
+          "tolerance": "in the main table. its plug-in experiment raises coe from 51.0%"
+        }
+      },
+      {
+        "name": "LEAN-LLM-OPT reports",
+        "score": 65.0,
+        "text": "**LEAN-LLM-OPT** reports 65.0% with GPT-4.1 and 59.0% with gpt-oss-20B. Its table also reports Gemini 3 Pro at 65.0%, GPT-5.2 at 56.0%, GPT-5 at 58.0%, GPT-4.1 at 54.0%, gpt-oss-20B at 42.0%, ORLM at 24.0%, and OptiMUS at 31.0%. [LEAN-LLM-OPT v3](https://arxiv.org/html/2601.09635v3)",
+        "fields": {},
+        "ref": "codex:A:results.csv:results:217"
+      },
+      {
+        "name": "ReLoop reports",
+        "score": 68.0,
+        "text": "**ReLoop** reports 68.0% for Claude Opus 4.6 + ReLoop, 62.0% for DeepSeek-V3.2 + ReLoop, and 46.0% for Qwen3-32B + ReLoop in its cross-benchmark generalization table. It also reports results for OptMATH-32B and SIRL-32B; see all six rows per method in the CSV. [ReLoop v6](https://arxiv.org/html/2602.15983v6)",
+        "fields": {}
+      },
+      {
+        "name": "OptiTree reports",
+        "score": 54.0,
+        "text": "**OptiTree** reports 54.0% with DeepSeek-V3 at full search depth, compared with 50.0% at depth 3 and 48.0% at depth 1. Removing Statement Thoughts gives 46.0%. [OptiTree v1](https://arxiv.org/html/2510.22192v1)",
+        "fields": {},
+        "ref": "codex:A:results.csv:results:104"
+      },
+      {
+        "name": "Agora-Opt also reports",
+        "score": 74.0,
+        "text": "**Agora-Opt** also reports 74.0% for its default GPT-4o + DeepSeek-V3 system; its ablations range from 51.0% (vanilla GPT-4o) to 72.0% (remove Debate Memory). Debate aggregation and centralized judge variants appear separately in the CSV. [Agora-Opt v1](https://arxiv.org/html/2604.25847v1)",
+        "fields": {}
+      }
+    ]
+  }
+]

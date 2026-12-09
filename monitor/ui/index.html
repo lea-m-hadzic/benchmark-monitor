@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BenchmarkMonitor · IndustryOR monitor (local prototype)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Local prototype. Every verdict, group and rank is computed server-side by the IndustryOR evaluator
+     (industryor/pipeline/comparability.py) over the operational records; this page only displays them and
+     sends user actions to the append-only event log. -->
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">Benchmark<b>Monitor</b></span></div>
+  <div class="bench"><span class="bench-name">IndustryOR</span><span class="bench-meta" id="benchMeta">Loading…</span></div>
+  <label class="actor" title="Free-text label recorded with every event. The prototype has no authentication.">Acting as <input id="actor" value="contributor-1" spellcheck="false" aria-describedby="actorHelp"></label>
+  <span class="sr-only" id="actorHelp">Free-text actor label; there is no authentication</span>
+</header>
+<div class="seedbar" id="seedbar" role="status" hidden></div>
+<nav class="bar" aria-label="Monitor sections">
+  <div class="seg" id="tabs" role="tablist">
+    <button data-tab="board" class="on" role="tab">Leaderboard</button>
+    <button data-tab="groups" role="tab">Comparable groups</button>
+    <button data-tab="review" role="tab">Review queue <span class="count" id="nReview"></span></button>
+    <button data-tab="papers" role="tab">Missing papers</button>
+    <button data-tab="log" role="tab">Audit log</button>
+  </div>
+  <div class="viewctl">
+    <span class="viewlabel" id="viewLabel">Ranking view</span>
+    <div class="seg sub" id="viewSeg" role="group" aria-labelledby="viewLabel">
+      <button data-view="strict" title="Rank only on settings the papers state">Strict · stated evidence</button>
+      <button data-view="inclusive" class="on" title="Also rank on named, explicit assumptions for unstated settings">Assumption-inclusive</button>
+    </div>
+  </div>
+  <div class="hint" id="hint"></div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<main>
+  <section class="pane on" id="pane-board"><div class="board" id="board"><div class="state">Loading operational records…</div></div><aside class="inspector" id="inspector" aria-label="Record inspector" hidden></aside></section>
+  <section class="pane" id="pane-groups"></section>
+  <section class="pane" id="pane-review"></section>
+  <section class="pane" id="pane-papers"></section>
+  <section class="pane" id="pane-log"></section>
+</main>
+<div class="diffwrap" id="diffwrap" role="dialog" aria-modal="true" aria-label="Before/after difference" hidden><div class="diff" id="diff"></div></div>
+<footer class="foot" id="foot">Local single-user prototype · reference: industryor/gold.jsonl (read-only) · operational state: append-only event log · rankings: IndustryOR evaluator (industryor/pipeline/comparability.py)</footer>
+<script src="app.js"></script>
+</body>
+</html>

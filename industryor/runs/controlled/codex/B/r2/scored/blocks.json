@@ -1,0 +1,73 @@
+[
+  {
+    "id": "list1",
+    "title": "Reported headline results",
+    "entries": [
+      {
+        "name": "OptGraph (arXiv",
+        "score": 71.0,
+        "text": "**OptGraph (arXiv:2607.27918v1):** 71.0% exact accuracy and 81.0% at 5% tolerance in Table I. This paper\u2019s table also reports exact/5%-tolerance pairs for GPT-5.1 (43/51), Gemini-3.1-Pro (42/50), DeepSeek-V3.2 (44/50), Qwen3.6-Plus (42/49), CoE (51/61), OptiMUS (54/60), OptiTree (64/71), and LEAN-LLM-OPT (55/63). The paper reports a separate GraphRAG plug-in evaluation, so those numbers are preserved as separate records.",
+        "fields": {
+          "tolerance": "in table i. this paper\u2019s table also reports exact/5%"
+        },
+        "ref": "codex:B:1"
+      },
+      {
+        "name": "ReLoop (arXiv",
+        "score": 68.0,
+        "text": "**ReLoop (arXiv:2602.15983v6):** 68% for Claude Opus 4.6 + ReLoop, 62% for DeepSeek-V3.2 + ReLoop, 46% for Qwen3-32B + ReLoop, 34% for OptMATH-32B + ReLoop, and 43% for SIRL-32B + ReLoop. These are reported at 1e-6 tolerance and pass@1; the Claude/DeepSeek/Qwen configurations use different base models.",
+        "fields": {
+          "sampling_protocol": "pass@1",
+          "tolerance": "1e-6"
+        }
+      },
+      {
+        "name": "LEAN-LLM-OPT (arXiv",
+        "score": 65.0,
+        "text": "**LEAN-LLM-OPT (arXiv:2601.09635v3):** 65% with GPT-4.1 and 59% with gpt-oss-20B. The paper reports 65% for Gemini 3 Pro as well. Its baseline values and scores labeled as taken from Chen et al. are retained separately.",
+        "fields": {}
+      },
+      {
+        "name": "NEMO (arXiv",
+        "score": 63.0,
+        "text": "**NEMO (arXiv:2601.21372v3):** 63% on the standard IndustryOR set. Its curated evaluations report 76% on the SIRL-curated set and 75% on the LLMOPT-curated set in the component ablation table; the alternate Sonnet 4.5 run reports 76.4% on curated data. Those are distinct data regimes.",
+        "fields": {},
+        "ref": "codex:B:37"
+      },
+      {
+        "name": "OptiTree (arXiv",
+        "score": 48.0,
+        "text": "**OptiTree (arXiv:2510.22192v1):** 48% with GPT-4o and 54% with DeepSeek-V3 in its main table. Other reported configurations include 57% with DeepSeek-R1, 53% with OpenAI-o1, and 54% with DeepSeek-V3 using the 100 OR-Instruct tree source.",
+        "fields": {}
+      },
+      {
+        "name": "TriVAL (arXiv",
+        "score": 86.9,
+        "text": "**TriVAL (arXiv:2605.23966v1):** 86.9% with GPT-5.1 and 89.9% with DeepSeek-V3.2 in the main comparison. The paper reports these under its best-of-five-run protocol, with an explicit rule accepting either integral or continuous settings when the variable type is unspecified. The main table lists 99 IndustryOR instances.",
+        "fields": {}
+      },
+      {
+        "name": "StepORLM (arXiv",
+        "score": 52.4,
+        "text": "**StepORLM (arXiv:2509.22558v2):** 52.4% for StepORLM and 61.9% for StepORLM+GenPRM in its Pass@1 table. The paper notes use of a cleaned dataset for its evaluation and cautions that original scores cited from prior work may not be directly comparable.",
+        "fields": {
+          "sampling_protocol": "pass@1"
+        },
+        "ref": "codex:B:107"
+      },
+      {
+        "name": "COOPA (arXiv",
+        "score": 76.0,
+        "text": "**COOPA (arXiv:2606.27611v1):** Its main table reports a 76% IndustryOR result with GPT-5.2, 75% with GPT-5, 69% with GPT-4.1, 73% with o3, 72% with o4-mini, 75% with Gemini-3-Flash, 71% with Gemini-2.5-Flash, and 48% with Qwen3-30B. Table 6 shows that iteration changes these results by backbone, including a decline from 77% to 76% for GPT-5.2.",
+        "fields": {}
+      },
+      {
+        "name": "Agora-Opt (arXiv",
+        "score": 74.0,
+        "text": "**Agora-Opt (arXiv:2604.25847v1):** Its main table reports 74% with GPT-4o + DeepSeek-V3. A separate backbone comparison reports 74%, 76%, and 83% for three team combinations. Ablations and debate-selection comparisons are recorded separately.",
+        "fields": {},
+        "ref": "codex:B:245"
+      }
+    ]
+  }
+]

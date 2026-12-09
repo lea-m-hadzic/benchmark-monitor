@@ -1,0 +1,322 @@
+{
+  "files": [
+    "industryor/runs/controlled/claude_code/A/r1/results.csv"
+  ],
+  "sheets": {
+    "results.csv:results": {
+      "columns_mapped": {
+        "paper": "paper",
+        "method": "system",
+        "base_model": "backbone",
+        "score": "value",
+        "metric": "metric",
+        "origin": "provenance",
+        "row_role": "role",
+        "notes": "notes"
+      },
+      "unmapped_headers": [
+        "paper_no",
+        "arxiv_id",
+        "source",
+        "industryor_eval_set"
+      ],
+      "missing_required": [],
+      "rows": 291
+    }
+  },
+  "unparsed": [],
+  "unparsed_scores": [],
+  "papers": {
+    "resolved_by_name": 291
+  },
+  "extracted": {
+    "tolerance": 136,
+    "n_problems": 256,
+    "problem_set": 247,
+    "sampling_protocol": 92,
+    "answer_key": 9
+  },
+  "paper_level": {
+    "statements": 15,
+    "codable": 8,
+    "propagated_cells": 73,
+    "uncodable": [
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "Standard 100 **and** Curated 85 (15 invalid-ground-truth items removed)",
+        "reason": "several problem counts in one cell ([85, 100]); cannot attribute to rows",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:67",
+          "claude_code:A:results.csv:results:68",
+          "claude_code:A:results.csv:results:74",
+          "claude_code:A:results.csv:results:75",
+          "claude_code:A:results.csv:results:76",
+          "claude_code:A:results.csv:results:77",
+          "claude_code:A:results.csv:results:78",
+          "claude_code:A:results.csv:results:81",
+          "claude_code:A:results.csv:results:82"
+        ]
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "accuracy",
+        "reason": "names a correctness rule without a tolerance (e.g. 'optimal-value match')",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:62",
+          "claude_code:A:results.csv:results:63",
+          "claude_code:A:results.csv:results:64",
+          "claude_code:A:results.csv:results:65",
+          "claude_code:A:results.csv:results:66",
+          "claude_code:A:results.csv:results:67",
+          "claude_code:A:results.csv:results:68",
+          "claude_code:A:results.csv:results:69",
+          "claude_code:A:results.csv:results:70",
+          "claude_code:A:results.csv:results:71",
+          "claude_code:A:results.csv:results:72",
+          "claude_code:A:results.csv:results:73",
+          "claude_code:A:results.csv:results:74",
+          "claude_code:A:results.csv:results:75",
+          "claude_code:A:results.csv:results:76",
+          "claude_code:A:results.csv:results:77",
+          "claude_code:A:results.csv:results:78",
+          "claude_code:A:results.csv:results:79",
+          "claude_code:A:results.csv:results:80",
+          "claude_code:A:results.csv:results:81",
+          "claude_code:A:results.csv:results:82",
+          "claude_code:A:results.csv:results:83",
+          "claude_code:A:results.csv:results:84",
+          "claude_code:A:results.csv:results:85"
+        ]
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "Pass@1",
+        "reason": "a sampling/metric label (Pass@k) used as the correctness rule, not a tolerance",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:173",
+          "claude_code:A:results.csv:results:174",
+          "claude_code:A:results.csv:results:175",
+          "claude_code:A:results.csv:results:176",
+          "claude_code:A:results.csv:results:177",
+          "claude_code:A:results.csv:results:178",
+          "claude_code:A:results.csv:results:179",
+          "claude_code:A:results.csv:results:180",
+          "claude_code:A:results.csv:results:181",
+          "claude_code:A:results.csv:results:182",
+          "claude_code:A:results.csv:results:183",
+          "claude_code:A:results.csv:results:184",
+          "claude_code:A:results.csv:results:185",
+          "claude_code:A:results.csv:results:186",
+          "claude_code:A:results.csv:results:187",
+          "claude_code:A:results.csv:results:188",
+          "claude_code:A:results.csv:results:189",
+          "claude_code:A:results.csv:results:190",
+          "claude_code:A:results.csv:results:191",
+          "claude_code:A:results.csv:results:192",
+          "claude_code:A:results.csv:results:193",
+          "claude_code:A:results.csv:results:194",
+          "claude_code:A:results.csv:results:195",
+          "claude_code:A:results.csv:results:196",
+          "claude_code:A:results.csv:results:197",
+          "claude_code:A:results.csv:results:198",
+          "claude_code:A:results.csv:results:199",
+          "claude_code:A:results.csv:results:200",
+          "claude_code:A:results.csv:results:201"
+        ]
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "Pass@1",
+        "reason": "a sampling/metric label (Pass@k) used as the correctness rule, not a tolerance",
+        "affected_rows": [
+          "claude_code:A:results.csv:results:258",
+          "claude_code:A:results.csv:results:259",
+          "claude_code:A:results.csv:results:260",
+          "claude_code:A:results.csv:results:261",
+          "claude_code:A:results.csv:results:262",
+          "claude_code:A:results.csv:results:263",
+          "claude_code:A:results.csv:results:264",
+          "claude_code:A:results.csv:results:265",
+          "claude_code:A:results.csv:results:266",
+          "claude_code:A:results.csv:results:267",
+          "claude_code:A:results.csv:results:268",
+          "claude_code:A:results.csv:results:269",
+          "claude_code:A:results.csv:results:270",
+          "claude_code:A:results.csv:results:271",
+          "claude_code:A:results.csv:results:272",
+          "claude_code:A:results.csv:results:273",
+          "claude_code:A:results.csv:results:274",
+          "claude_code:A:results.csv:results:275",
+          "claude_code:A:results.csv:results:276",
+          "claude_code:A:results.csv:results:277",
+          "claude_code:A:results.csv:results:278",
+          "claude_code:A:results.csv:results:279",
+          "claude_code:A:results.csv:results:280",
+          "claude_code:A:results.csv:results:281",
+          "claude_code:A:results.csv:results:282",
+          "claude_code:A:results.csv:results:283",
+          "claude_code:A:results.csv:results:284",
+          "claude_code:A:results.csv:results:285",
+          "claude_code:A:results.csv:results:286",
+          "claude_code:A:results.csv:results:287",
+          "claude_code:A:results.csv:results:288",
+          "claude_code:A:results.csv:results:289",
+          "claude_code:A:results.csv:results:290",
+          "claude_code:A:results.csv:results:291",
+          "claude_code:A:results.csv:results:292"
+        ]
+      }
+    ],
+    "uncodable_no_empty_row": 3,
+    "statements_detail": [
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop",
+        "field": "n_problems",
+        "column": "Eval set",
+        "raw": "100 problems",
+        "value": 100,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "100 problems",
+        "value": "orlm-100",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2602.15983",
+        "paper_text": "ReLoop",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "rel. tolerance 1e-6, greedy pass@1",
+        "value": {
+          "type": "relative",
+          "value": 1e-06,
+          "raw": "rel. tolerance 1e-6"
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "n_problems",
+        "column": "Eval set",
+        "raw": "Standard 100 **and** Curated 85 (15 invalid-ground-truth items removed)",
+        "uncodable": "several problem counts in one cell ([85, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "Standard 100 **and** Curated 85 (15 invalid-ground-truth items removed)",
+        "uncodable": "several problem counts in one cell ([85, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2601.21372",
+        "paper_text": "NEMO",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "accuracy",
+        "uncodable": "names a correctness rule without a tolerance (e.g. 'optimal-value match')"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL",
+        "field": "n_problems",
+        "column": "Eval set",
+        "raw": "99 instances",
+        "value": 99,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "99 instances",
+        "value": "subset-99",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2605.23966",
+        "paper_text": "TriVAL",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "rel. error < 1e-6 (SIRL protocol); **best of 5 runs**",
+        "value": {
+          "type": "relative",
+          "value": 1e-06,
+          "raw": "rel. error < 1e-6 "
+        },
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "n_problems",
+        "column": "Eval set",
+        "raw": "**42** validated problems (cleaned set of Xiao et al. 2025)",
+        "value": 42,
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "**42** validated problems (cleaned set of Xiao et al. 2025)",
+        "value": "cleaned-42",
+        "status": "stated"
+      },
+      {
+        "paper": "arXiv:2509.22558",
+        "paper_text": "StepORLM",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "Pass@1",
+        "uncodable": "a sampling/metric label (Pass@k) used as the correctness rule, not a tolerance"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "n_problems",
+        "column": "Eval set",
+        "raw": "Appendix says 42 validated problems, but all values are whole percents, which fits 100",
+        "uncodable": "several problem counts in one cell ([42, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "problem_set",
+        "column": "Eval set",
+        "raw": "Appendix says 42 validated problems, but all values are whole percents, which fits 100",
+        "uncodable": "several problem counts in one cell ([42, 100]); cannot attribute to rows"
+      },
+      {
+        "paper": "arXiv:2604.25847",
+        "paper_text": "Agora-Opt",
+        "field": "tolerance",
+        "column": "Correctness criterion",
+        "raw": "Pass@1",
+        "uncodable": "a sampling/metric label (Pass@k) used as the correctness rule, not a tolerance"
+      }
+    ]
+  }
+}

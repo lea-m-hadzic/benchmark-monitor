@@ -1,0 +1,158 @@
+[
+ {
+  "id": "rank-1",
+  "title": "arXiv:2601.21372: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=1e-6 relative, sampling=single run (internal MBR decoding/self-consistency, no ground truth), no test contact",
+  "entries": [
+   {
+    "ref": "line:77",
+    "position": 1
+   },
+   {
+    "ref": "line:60",
+    "position": 2
+   },
+   {
+    "ref": "line:70",
+    "position": 2
+   },
+   {
+    "ref": "line:71",
+    "position": 2
+   },
+   {
+    "ref": "line:78",
+    "position": 2
+   },
+   {
+    "ref": "line:82",
+    "position": 2
+   },
+   {
+    "ref": "line:69",
+    "position": 7
+   },
+   {
+    "ref": "line:67",
+    "position": 8
+   },
+   {
+    "ref": "line:68",
+    "position": 8
+   },
+   {
+    "ref": "line:81",
+    "position": 10
+   }
+  ]
+ },
+ {
+  "id": "rank-2",
+  "title": "arXiv:2601.21372: IndustryOR, problem_set=other:NEMO-curated subset (instances with invalid GT / malformed statements removed), n=85, answer_key=paper-own-correction:arXiv:2601.21372 (exclusion-based curation, 15 removed), tolerance=1e-6 relative, sampling=single run (internal MBR decoding/self-consistency, no ground truth), no test contact",
+  "entries": [
+   {
+    "ref": "line:80",
+    "position": 1
+   },
+   {
+    "ref": "line:75",
+    "position": 2
+   },
+   {
+    "ref": "line:76",
+    "position": 2
+   },
+   {
+    "ref": "line:79",
+    "position": 2
+   },
+   {
+    "ref": "line:74",
+    "position": 5
+   },
+   {
+    "ref": "line:72",
+    "position": 6
+   },
+   {
+    "ref": "line:73",
+    "position": 6
+   }
+  ]
+ },
+ {
+  "id": "rank-3",
+  "title": "arXiv:2606.27611: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=0.1 absolute, sampling=single run; k=3 candidates with max-min self-confidence selection (no ground truth), no test contact",
+  "entries": [
+   {
+    "ref": "line:182",
+    "position": 1
+   },
+   {
+    "ref": "line:187",
+    "position": 2
+   },
+   {
+    "ref": "line:207",
+    "position": 2
+   },
+   {
+    "ref": "line:197",
+    "position": 4
+   },
+   {
+    "ref": "line:202",
+    "position": 5
+   },
+   {
+    "ref": "line:212",
+    "position": 6
+   },
+   {
+    "ref": "line:192",
+    "position": 7
+   },
+   {
+    "ref": "line:217",
+    "position": 8
+   }
+  ]
+ },
+ {
+  "id": "rank-4",
+  "title": "arXiv:2606.27611: IndustryOR, problem_set=orlm-100, n=100, answer_key=orlm-original, tolerance=0.1 absolute, sampling=first candidate of a single run (k=1), no test contact",
+  "entries": [
+   {
+    "ref": "line:218",
+    "position": 1
+   },
+   {
+    "ref": "line:228",
+    "position": 2
+   },
+   {
+    "ref": "line:220",
+    "position": 3
+   },
+   {
+    "ref": "line:224",
+    "position": 4
+   },
+   {
+    "ref": "line:226",
+    "position": 4
+   },
+   {
+    "ref": "line:222",
+    "position": 6
+   },
+   {
+    "ref": "line:230",
+    "position": 7
+   },
+   {
+    "ref": "line:232",
+    "position": 8
+   }
+  ]
+ }
+]

@@ -1,0 +1,147 @@
+{
+ "agents": {
+  "claude_code": {
+   "H1": {
+    "A": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "B": [
+     0.0,
+     0.0,
+     0.0741
+    ],
+    "delta": 0.0247,
+    "separation": false,
+    "verdict": "not supported"
+   },
+   "H2": {
+    "A": [
+     27,
+     32,
+     25
+    ],
+    "B": [
+     6,
+     0,
+     0
+    ],
+    "delta": -26,
+    "separation": true,
+    "verdict": "supported"
+   },
+   "H3": {
+    "A": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "B": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "delta": 1.0,
+    "separation": true,
+    "verdict": "supported"
+   },
+   "H4": {
+    "delta_score": 0.0,
+    "delta_method": 0.00666666666666671,
+    "note": "unchanged by adjudication",
+    "verdict": "supported (non-inferior)"
+   },
+   "H5": {
+    "recall_A": [
+     0.9623,
+     0.9623,
+     0.9057
+    ],
+    "recall_B": [
+     0.9623,
+     0.9623,
+     0.9623
+    ],
+    "delta_recall": 0.018866666666666698,
+    "delta_coverage": 0.0,
+    "verdict": "supported (non-inferior)"
+   }
+  },
+  "codex": {
+   "H1": {
+    "A": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "B": [
+     0.0,
+     0.1899,
+     0.338
+    ],
+    "delta": 0.1759666666666667,
+    "separation": false,
+    "verdict": "not supported"
+   },
+   "H2": {
+    "A": [
+     1,
+     0,
+     13
+    ],
+    "B": [
+     0,
+     0,
+     0
+    ],
+    "delta": -4.666666666666667,
+    "separation": false,
+    "verdict": "not supported"
+   },
+   "H3": {
+    "A": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "B": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "delta": 1.0,
+    "separation": true,
+    "verdict": "supported"
+   },
+   "H4": {
+    "delta_score": 0.0,
+    "delta_method": -0.047666666666666635,
+    "note": "unchanged by adjudication",
+    "verdict": "supported (non-inferior)"
+   },
+   "H5": {
+    "recall_A": [
+     0.8868,
+     0.8302,
+     0.717
+    ],
+    "recall_B": [
+     0.9434,
+     0.9434,
+     0.7925
+    ],
+    "delta_recall": 0.08176666666666665,
+    "delta_coverage": -0.03700000000000003,
+    "verdict": "supported (non-inferior)"
+   }
+  }
+ },
+ "overall": {
+  "H1": "not supported",
+  "H2": "mixed",
+  "H3": "supported",
+  "H4": "supported",
+  "H5": "supported"
+ }
+}

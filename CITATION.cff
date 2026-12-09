@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you refer to this work, please cite it as below. It is an unpublished
+  course research project; no paper has been published yet.
+type: software
+title: "BenchmarkMonitor: Tracking SOTA Across Inconsistent Evaluations"
+abstract: >-
+  Code and data for comparability-aware monitoring of reported benchmark
+  results: reference datasets for IndustryOR and BRIGHT, evaluators for
+  agent-extracted results, a controlled experiment with coding agents, and a
+  local application for evidence-backed corrections.
+authors:
+  - given-names: Zoe
+    family-names: Brickley
+    affiliation: Stanford University
+  - given-names: Lea M.
+    family-names: Hadzic
+    affiliation: Stanford University
+repository-code: "https://github.com/lea-m-hadzic/benchmark-monitor"
+keywords:
+  - benchmark monitoring
+  - leaderboards
+  - evaluation comparability
+  - provenance
+  - coding agents
+preferred-citation:
+  type: unpublished
+  status: in-preparation
+  title: "BenchmarkMonitor: Tracking SOTA Across Inconsistent Evaluations"
+  notes: "Stanford CS 224V course project."
+  authors:
+    - given-names: Zoe
+      family-names: Brickley
+      affiliation: Stanford University
+    - given-names: Lea M.
+      family-names: Hadzic
+      affiliation: Stanford University

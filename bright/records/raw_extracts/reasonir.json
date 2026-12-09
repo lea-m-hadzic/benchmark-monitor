@@ -1,0 +1,1629 @@
+{
+ "paper_notes": {
+  "paper": {
+   "id": "2504.20595",
+   "version": "v1",
+   "short_name": "reasonir"
+  },
+  "version_history": "arXiv 2504.20595 has a single version: v1 (Tue, 29 Apr 2025). PDF dated April 30, 2025. Files: bright/paper_cache/2504.20595v1.html, 2504.20595v1.pdf.",
+  "evaluation_setup_quotes": [
+   "Following the original paper, we report the averaged nDCG@10 score across 12 subjects (Sec 3)",
+   "We use BRIGHT (Su et al., 2024) for evaluating reasoning-intensive information retrieval, employing nDCG@10 as the evaluation metric. (Appendix E.3)",
+   "For LLM reranker baselines, we compare with RankLLaMA-7B (Ma et al., 2024) and Rank1-7B (Weller et al., 2025), which rerank the top-100 documents retrieved by BM25 using GPT-4 REASON-QUERY. (Sec 5.1)",
+   "Note that GPT4 REASON-QUERY is provided for retrievers to generate the top-100 candidates, but this information is not available to the rerankers. (Table 10 caption)"
+  ],
+  "code_and_runs_released": "Code, data and model released: https://github.com/facebookresearch/ReasonIR ; https://huggingface.co/reasonir/ReasonIR-8B (p.1). Run files not mentioned.",
+  "tables_used": [
+   "Table 1 (main, nDCG@10)",
+   "Tables 7, 9, 10 (cross-checks)",
+   "Tables 3/12 (ablation, cross-check)"
+  ],
+  "failure_mode_observations": [
+   "Training-data contact: HQ synthetic queries are generated from BRIGHT's own document corpora (Sec 4.3), so ReasonIR is trained on synthetic queries over the test retrieval corpus (synthetic_from_bright_corpus).",
+   "Copied baselines without attribution: original-query BM25 (14.8), GritLM-7B (20.9), OpenAI (17.8), Voyage (17.7), Google (19.5) rows in Table 1 are cell-for-cell identical to BRIGHT arXiv v2 Table 2 (BM25 v1=14.3, v4=14.5).",
+   "GPT4 Reason-query BM25 row (26.5) equals BRIGHT v2 Table 38 / Rank1 Table 1 except TheoQ and TheoT cells are swapped (ReasonIR 20.2/18.9 vs source 18.9/20.2). BRIGHT v4 prints 27.0 for this row.",
+   "Reranker rows (RankLLaMA-7B, Rank1-7B, Rank1-32B) are copied from Rank1 (Figure 1 legend: 'Baseline rerankers (reported scores)') and mixed into the same ranked block as single-pass retrievers and hybrid/reranked ReasonIR rows; the headline 'SOTA' 29.9 retriever is compared against top-100 rerankers.",
+   "Internal inconsistency: Sec 5.1 text says ReasonIR+QwenRerank = 36.8 while Table 1/abstract/Figure 1 say 36.9 (36.8 is the QwenRerank+BM25 tie-break variant in Table 9).",
+   "Design choices (training-data mixture, reranker tie-breaking, QwenRerank vs Rank1) are selected using BRIGHT test scores (Tables 3, 7, 8, 12); no validation split is mentioned.",
+   "Reasoning-query provenance unclear: GPT-4 version not stated and paper does not say whether BRIGHT's shipped gpt4_reason queries were used; GritLM-7B GPT4-reason row (23.4) differs from BRIGHT's published 24.0 (v2) / 24.5 (v4).",
+   "excluded_ids, dataset revision, document truncation not mentioned anywhere."
+  ]
+ },
+ "records": [
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B",
+   "base_model": "Llama3.1-8B",
+   "system_config": "ReasonIR-8B (Evaluate with GPT4 Reason-query)",
+   "row_role": "headline",
+   "score_printed": "29.9",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "ReasonIR-8B, block 'Evaluate with GPT4 Reason-query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nReasonIR-8B | 43.6 | 42.9 | 32.7 | 38.8 | 20.9 | 25.8 | 27.5 | 31.5 | 19.6 | 7.4 | 33.1 | 35.7 | 29.9",
+   "notes": "Abstract headline '29.9 nDCG@10 without reranker'. Identical row appears as 'Public+HQVL' in Tables 3 and 12 (ablations) and in Table 10.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B",
+   "base_model": "Llama3.1-8B",
+   "system_config": "ReasonIR-8B (Evaluate with GPT4 Reason-query), biology cell",
+   "row_role": "variant",
+   "score_printed": "43.6",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "ReasonIR-8B, block 'Evaluate with GPT4 Reason-query'",
+    "column": "Bio."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nReasonIR-8B | 43.6 | 42.9 | 32.7 | 38.8 | 20.9 | 25.8 | 27.5 | 31.5 | 19.6 | 7.4 | 33.1 | 35.7 | 29.9",
+   "notes": "Per-subset cell for headline row. Note BM25 with the same queries scores 53.6 on Bio. (Table 1), i.e. ReasonIR is 10 points below BM25 here.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "biology",
+    "status": "stated",
+    "quote": "Bio.",
+    "location": "Table 1 (p.7) column header",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B",
+   "base_model": "Llama3.1-8B",
+   "system_config": "ReasonIR-8B (Evaluate with GPT4 Reason-query), leetcode cell",
+   "row_role": "variant",
+   "score_printed": "31.5",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "ReasonIR-8B, block 'Evaluate with GPT4 Reason-query'",
+    "column": "Leet."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nReasonIR-8B | 43.6 | 42.9 | 32.7 | 38.8 | 20.9 | 25.8 | 27.5 | 31.5 | 19.6 | 7.4 | 33.1 | 35.7 | 29.9",
+   "notes": "Per-subset cell for headline row. With original queries ReasonIR scores 35.0 on Leet. (higher than with GPT4 Reason-query).",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "leetcode",
+    "status": "stated",
+    "quote": "Leet.",
+    "location": "Table 1 (p.7) column header",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B",
+   "base_model": "Llama3.1-8B",
+   "system_config": "ReasonIR-8B (Evaluate with original query)",
+   "row_role": "variant",
+   "score_printed": "24.4",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "ReasonIR-8B, block 'Evaluate with original query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with original query]\nReasonIR-8B | 26.2 | 31.4 | 23.3 | 30.0 | 18.0 | 23.9 | 20.5 | 35.0 | 10.5 | 14.7 | 31.9 | 27.2 | 24.4",
+   "notes": "Same model as headline; query formulation pair (24.4 original vs 29.9 GPT4 Reason-query vs 28.0 Llama3.1-8B Reason-query).",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "Evaluate with original query",
+    "location": "Table 1 block header",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B",
+   "base_model": "Llama3.1-8B",
+   "system_config": "ReasonIR-8B (Evaluate with Llama3.1-8B-Instruct Reason-query)",
+   "row_role": "variant",
+   "score_printed": "28.0",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "ReasonIR-8B, block 'Evaluate with Llama3.1-8B-Instruct Reason-query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with Llama3.1-8B-Instruct Reason-query]\nReasonIR-8B | 37.8 | 39.6 | 29.6 | 35.3 | 24.1 | 31.1 | 27.4 | 28.8 | 14.5 | 9.2 | 26.6 | 32.3 | 28.0",
+   "notes": "Own rewrites with a small open model; not comparable to BRIGHT-release reasoning rows. Rewrite prompt reused from BRIGHT (Appendix A.4).",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "own_rewrite:Llama3.1-8B-Instruct",
+    "status": "stated",
+    "quote": "Evaluate with Llama3.1-8B-Instruct Reason-query",
+    "location": "Table 1 block header; Sec 5.1 'can still perform well with a small-sized query rewriter, LLAMA3.1-8B-INSTRUCT, achieving an nDCG@10 score of 28.0'",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B + BM25 (Hybrid)",
+   "base_model": "Llama3.1-8B",
+   "system_config": "+ BM25 (Hybrid) (Evaluate with GPT4 Reason-query)",
+   "row_role": "variant",
+   "score_printed": "32.0",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "'+ BM25 (Hybrid)' under ReasonIR-8B, GPT4 Reason-query block",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\n+ BM25 (Hybrid) | 55.9 | 54.9 | 29.6 | 42.9 | 23.0 | 27.9 | 29.8 | 27.9 | 25.8 | 7.2 | 33.7 | 25.8 | 32.0",
+   "notes": "Score fusion of ReasonIR-8B and BM25 at ratio 0.5 (Table 1 caption). Not a single retriever; should not be ranked against single retrievers.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "training data mixture (HQ+VL) chosen by BRIGHT test nDCG@10; no validation split mentioned",
+    "status": "weakly_inferred",
+    "quote": "The combination of HQ and VL yields the best performance on both original query and REASON-QUERY evaluations.",
+    "location": "Appendix H.1 (p.27); Tables 3/12",
+    "inference": "Ablation Table 3/12 rows are BRIGHT test scores and the released mixture is the best one; no held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none (hybrid score interpolation of ReasonIR-8B and BM25, ratio 0.5)",
+    "status": "stated",
+    "quote": "\"+ BM25 (Hybrid)\" refers to a hybrid version of REASONIR-8B, where we combine the similarity scores from REASONIR-8B and BM25 by interpolating them with a ratio of 0.5.",
+    "location": "Table 1 caption",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "reasonir/ReasonIR-8B (HF), Llama3.1-8B base with bidirectional attention",
+    "status": "stated",
+    "quote": "Model: https://huggingface.co/reasonir/ReasonIR-8B",
+    "location": "p.1",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "ReasonIR-8B + QwenRerank",
+   "base_model": "Llama3.1-8B retriever; Qwen2.5-32B-Instruct reranker",
+   "system_config": "+ QwenRerank (top-100)$ (Evaluate with GPT4 Reason-query)",
+   "row_role": "headline",
+   "score_printed": "36.9",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "'+ QwenRerank (top-100)$' under ReasonIR-8B, GPT4 Reason-query block",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\n+ QwenRerank (top-100)$ | 58.2 | 53.2 | 32.0 | 43.6 | 28.8 | 37.6 | 36.0 | 33.2 | 34.8 | 7.9 | 32.6 | 45.0 | 36.9",
+   "notes": "Abstract: '36.9 nDCG@10 with reranker'. Inconsistency: Sec 5.1 text says 'REASONIR-8B achieves an nDCG@10 score of 36.8 on BRIGHT when combined with QWENRERANK'; 36.8 is the Table 9 value for ReasonIR candidates reranked with QwenRerank+BM25 tie-breaking, while 36.9 (Tables 1, 7, 9, 10) is QwenRerank+Retriever tie-breaking. Final score interpolates reranker and retriever scores (0.5/0.5), so it is a reranker+retriever fusion. Zero-shot reranker prompts are dataset-specific (Appendix A.6, following Rank1).",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "tie-breaking strategy chosen among variants on BRIGHT test (Table 7: no tie-break 30.3, +BM25 34.9, +Retriever 36.9); reranker choice (QwenRerank vs Rank1) also chosen on BRIGHT (Table 8)",
+    "status": "weakly_inferred",
+    "quote": "As seen from the table, the resutls are worse when the reranker scores are used directly without tie-breaking.",
+    "location": "Appendix G.1, G.2; Tables 7-8",
+    "inference": "No held-out set mentioned."
+   },
+   "training_data_contact": {
+    "value": "synthetic_from_bright_corpus",
+    "status": "stated",
+    "quote": "The documents collected by Su et al. (2024) cover a diverse range of scientific domains ... we use these documents as the initial knowledge pool and further apply the FineWeb-Edu classifier ... use the filtered documents as seed documents for hard query generation.",
+    "location": "Sec 4.3 'Reasoning-worthy seed document selection' (p.6)",
+    "inference": "HQ training queries/hard negatives are synthesized from BRIGHT's own document corpora (Su et al. 2024 documents) which are the BRIGHT retrieval corpora; VL and public data also used."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "ReasonIR-8B",
+    "status": "stated",
+    "quote": "+ QwenRerank (top-100)$ listed under ReasonIR-8B; Table 9 'Rerank the top-100 candidates with QwenRerank+Retriever ... ReasonIR-8b 36.9'",
+    "location": "Table 1 (p.7); Table 9",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (see query_formulation)",
+    "status": "weakly_inferred",
+    "quote": "Note that GPT4 REASON-QUERY is provided for retrievers to generate the top-100 candidates, but this information is not available to the rerankers.",
+    "location": "Table 10 caption",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "QwenRerank: zero-shot Qwen/Qwen2.5-32B-Instruct, score 0-5 normalized, tie-break 0.5*S_reranker + 0.5*S_retriever",
+    "status": "stated",
+    "quote": "QwenRerank+retriever: The final score is 0.5 × Sreranker + 0.5 × Sretriever, where Sretriever is the normalized score from the base retrieval model.",
+    "location": "Appendix E.2 (p.23-24)",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "+ QwenRerank (top-100)$",
+    "location": "Table 1 (p.7)",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original",
+    "status": "strongly_inferred",
+    "quote": "Note that GPT4 REASON-QUERY is provided for retrievers to generate the top-100 candidates, but this information is not available to the rerankers.",
+    "location": "Table 10 caption (same 36.9 row appears there as 'QwenRerank (ReasonIR-8B)')",
+    "inference": "Caption sentence is in Table 10, which contains this exact row."
+   },
+   "model_version": {
+    "value": "Qwen/Qwen2.5-32B-Instruct (reranker); reasonir/ReasonIR-8B",
+    "status": "stated",
+    "quote": "using the Qwen/Qwen2.5-32B-Instruct model in a zero-shot setting",
+    "location": "Appendix E.2",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "original",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "BM25",
+   "base_model": "n/a (sparse)",
+   "system_config": "BM25 (Evaluate with original query)",
+   "row_role": "baseline",
+   "score_printed": "14.8",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "BM25, block 'Evaluate with original query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with original query]\nBM25 | 19.2 | 27.1 | 14.9 | 12.5 | 13.5 | 16.5 | 15.2 | 24.4 | 7.9 | 6.0 | 13.0 | 6.9 | 14.8",
+   "notes": "All 13 cells identical to BRIGHT arXiv v2 Table 2 BM25 row (avg 14.8); BRIGHT v1 printed 14.3 and v4 14.5. No citation/asterisk marks it as copied. GritLM-7B, OpenAI, Voyage, Google original-query rows in the same block are also identical to BRIGHT v2 Table 2.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": "BM25 is unsupervised."
+   },
+   "query_formulation": {
+    "value": "original",
+    "status": "stated",
+    "quote": "Evaluate with original query",
+    "location": "Table 1 block header",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Sec 5.1 cites Robertson et al. 2009 only",
+    "inference": ""
+   },
+   "runner": {
+    "value": "third_party:reasonir (or copied)",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Values match BRIGHT v2 exactly, so most likely copied rather than re-run."
+   },
+   "origin": {
+    "value": "copied_untraced (matches BRIGHT arXiv v2 Table 2)",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Compared to cached 2407.12883v2.pdf Table 2",
+    "inference": "No footnote/asterisk; exact 13-cell match with BRIGHT v2."
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "BM25",
+   "base_model": "n/a (sparse)",
+   "system_config": "BM25 (Evaluate with GPT4 Reason-query)",
+   "row_role": "baseline",
+   "score_printed": "26.5",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "BM25, block 'Evaluate with GPT4 Reason-query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nBM25 | 53.6 | 53.6 | 24.3 | 38.6 | 18.8 | 22.7 | 25.9 | 19.3 | 17.7 | 3.9 | 20.2 | 18.9 | 26.5",
+   "notes": "Matches BRIGHT arXiv v2 Table 38 (GPT-4 reasoning queries, avg 26.5; v4 prints 27.0) and Rank1 (2502.18418) Table 1 'BM25 on GPT-4o CoT' EXCEPT TheoQ/TheoT are swapped: BRIGHT v2 and Rank1 print TheoQ 18.9, TheoT 20.2; ReasonIR prints TheoQ 20.2, TheoT 18.9. Also BM25 is the first stage for the Rank1/RankLLaMA rows. Same row reprinted in Table 10.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": {
+    "value": "third_party:reasonir (or copied)",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "origin": {
+    "value": "copied_untraced (BRIGHT v2 Table 38 or Rank1 Table 1; TheoQ/TheoT transposed)",
+    "status": "strongly_inferred",
+    "quote": "",
+    "location": "Compared to cached 2407.12883v2.pdf Table 38 and arXiv 2502.18418 Table 1",
+    "inference": "No attribution given for this row."
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "Rank1-32B",
+   "base_model": "Qwen2.5 (Rank1 is a distilled Qwen2.5 reranker, Appendix G.2)",
+   "system_config": "Rank1-32B (top-100)$ (Evaluate with GPT4 Reason-query block)",
+   "row_role": "baseline",
+   "score_printed": "29.4",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "Rank1-32B (top-100)$",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nRank1-32B (top-100)$ | 49.7 | 35.8 | 22.0 | 37.5 | 22.5 | 21.7 | 35.0 | 18.8 | 32.5 | 10.8 | 22.9 | 43.7 | 29.4",
+   "notes": "Strong competitor reranker. Row identical to Rank1 (Weller et al., arXiv 2502.18418) Table 1. Placed in the same ranked block as single retrievers (ReasonIR-8B 29.9) although it is a top-100 reranker over BM25. Rank1-7B (27.5) and RankLLaMA-7B (13.9) rows likewise identical to Rank1 Table 1.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": "Rank1 trained on MS MARCO-derived data per Appendix G.2; not assessed here."
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4 for first stage; reranker sees original query",
+    "status": "strongly_inferred",
+    "quote": "which rerank the top-100 documents retrieved by BM25 using GPT-4 REASON-QUERY",
+    "location": "Sec 5.1 (p.7); Table 10 caption",
+    "inference": ""
+   },
+   "first_stage": {
+    "value": "BM25",
+    "status": "stated",
+    "quote": "which rerank the top-100 documents retrieved by BM25 using GPT-4 REASON-QUERY",
+    "location": "Sec 5.1 (p.7)",
+    "inference": ""
+   },
+   "first_stage_query": {
+    "value": "bright_release_reasoning:gpt4 (labelled GPT-4o CoT in Rank1 paper)",
+    "status": "strongly_inferred",
+    "quote": "BM25 using GPT-4 REASON-QUERY",
+    "location": "Sec 5.1",
+    "inference": "Rank1 Table 1 caption calls it 'BM25 on GPT-4o CoT'."
+   },
+   "reranker": {
+    "value": "Rank1-32B (Weller et al., 2025)",
+    "status": "stated",
+    "quote": "Rank1-32B (top-100)$",
+    "location": "Table 1 (p.7)",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": 100,
+    "status": "stated",
+    "quote": "(top-100)",
+    "location": "Table 1 (p.7)",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": "original",
+    "status": "strongly_inferred",
+    "quote": "GPT4 REASON-QUERY is provided for retrievers to generate the top-100 candidates, but this information is not available to the rerankers.",
+    "location": "Table 10 caption",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": {
+    "value": "method_authors (Rank1 authors)",
+    "status": "strongly_inferred",
+    "quote": "Baseline rerankers (reported scores)",
+    "location": "Figure 1(a) legend (p.1)",
+    "inference": ""
+   },
+   "origin": {
+    "value": "copied_from:Rank1 (Weller et al. 2025, arXiv 2502.18418) Table 1",
+    "status": "strongly_inferred",
+    "quote": "Baseline rerankers (reported scores)",
+    "location": "Figure 1(a) legend; exact match to Rank1 Table 1 (checked against Rank1 v2 HTML)",
+    "inference": "Table 1 itself has no copy marker."
+   }
+  },
+  {
+   "paper": {
+    "id": "2504.20595",
+    "version": "v1",
+    "short_name": "reasonir"
+   },
+   "method": "GritLM-7B",
+   "base_model": "unknown (not stated in paper)",
+   "system_config": "GritLM-7B (Evaluate with GPT4 Reason-query)",
+   "row_role": "baseline",
+   "score_printed": "23.4",
+   "source": {
+    "table": "Table 1 (p.7)",
+    "row": "GritLM-7B, block 'Evaluate with GPT4 Reason-query'",
+    "column": "Avg."
+   },
+   "quoted_row": "Model | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg.\n[Evaluate with GPT4 Reason-query]\nGritLM-7B | 33.2 | 33.0 | 23.3 | 30.6 | 15.2 | 17.5 | 21.7 | 33.2 | 11.7 | 6.8 | 26.9 | 28.0 | 23.4",
+   "notes": "Does NOT match BRIGHT's GPT-4-reasoning GritLM row (v2 Table 38 avg 24.0; v4 24.5), unlike the original-query GritLM row which equals BRIGHT v2 Table 2. Suggests a re-run (possibly with different reasoning queries or instructions); not explained.",
+   "metric": {
+    "value": "ndcg@10",
+    "status": "stated",
+    "quote": "Table 1 Reasoning-intensive information retrieval performance on BRIGHT ... nDCG@10",
+    "location": "Sec 3 / Sec 5.1 / Appendix E.3",
+    "inference": ""
+   },
+   "subset": {
+    "value": "avg12",
+    "status": "stated",
+    "quote": "Following the original paper, we report the averaged nDCG@10 score across 12 subjects",
+    "location": "Sec 3 (p.3)",
+    "inference": ""
+   },
+   "document_setting": {
+    "value": "short",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "Table 1; Appendix E.3",
+    "inference": "No mention of long_documents anywhere; standard 12-dataset nDCG@10 table implies passage corpus."
+   },
+   "excluded_ids_applied": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "searched full text for 'exclud'",
+    "inference": "Not mentioned."
+   },
+   "dataset_revision": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E.3",
+    "inference": "No HF revision or download date stated."
+   },
+   "preprocessing": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "Appendix E",
+    "inference": "No document truncation / query max length stated for evaluation."
+   },
+   "external_tools": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "test_time_selection": {
+    "value": "none",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "training_data_contact": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "query_formulation": {
+    "value": "bright_release_reasoning:gpt4",
+    "status": "weakly_inferred",
+    "quote": "Evaluate with GPT4 Reason-query",
+    "location": "Table 1 block header; Appendix A.4 ('These two prompts are developed by BRIGHT (Su et al., 2024) and we reuse them')",
+    "inference": "Paper does not say whether it used BRIGHT's shipped gpt4_reason queries or regenerated them with BRIGHT's prompt; GPT-4 version not stated. BM25 row equals BRIGHT's published GPT-4-reasoning BM25 (up to a column swap), consistent with release queries."
+   },
+   "first_stage": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": "Row is a first-stage retriever."
+   },
+   "first_stage_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "reranker": {
+    "value": "none",
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "rerank_depth": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "Table 1",
+    "inference": ""
+   },
+   "reranker_query": {
+    "value": null,
+    "status": "stated",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "model_version": {
+    "value": "unknown",
+    "status": "unknown",
+    "quote": "",
+    "location": "",
+    "inference": ""
+   },
+   "runner": {
+    "value": "third_party:reasonir",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "Numbers differ from every BRIGHT version."
+   },
+   "origin": {
+    "value": "original",
+    "status": "weakly_inferred",
+    "quote": "",
+    "location": "",
+    "inference": "No attribution; numbers not found in BRIGHT v1/v2/v4."
+   }
+  }
+ ]
+}

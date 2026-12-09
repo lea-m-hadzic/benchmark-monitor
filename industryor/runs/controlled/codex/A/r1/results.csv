@@ -1,0 +1,336 @@
+paper,arxiv_version,location,system,configuration,metric,value,unit,notes,source
+OptGraph,2607.27918v1,Table I,GPT-5.1,standalone,Exact accuracy,43.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,GPT-5.1,standalone,5% tolerance accuracy,51.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,standalone,Exact accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Gemini-3.1-Pro,standalone,5% tolerance accuracy,50.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,standalone,Exact accuracy,44.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,DeepSeek-V3.2,standalone,5% tolerance accuracy,50.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,standalone,Exact accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Qwen3.6-Plus,standalone,5% tolerance accuracy,49.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,CoE,reported baseline,Exact accuracy,51.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,CoE,reported baseline,5% tolerance accuracy,61.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptiMUS,reported baseline,Exact accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptiMUS,reported baseline,5% tolerance accuracy,60.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptiTree,reported baseline,Exact accuracy,64.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptiTree,reported baseline,5% tolerance accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Lean-LLM-OPT,reported baseline,Exact accuracy,55.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,Lean-LLM-OPT,reported baseline,5% tolerance accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptGraph,full,Exact accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table I,OptGraph,full,5% tolerance accuracy,81.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,no GraphRAG and no validation,Exact accuracy,47.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,no GraphRAG and no validation,5% tolerance accuracy,52.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,validation only,Exact accuracy,52.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,validation only,5% tolerance accuracy,57.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG only,Exact accuracy,66.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG only,5% tolerance accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG and validation,Exact accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,Table II,OptGraph,GraphRAG and validation,5% tolerance accuracy,81.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.1,CoE,original to GraphRAG plugin,Exact accuracy,51.0→58.0,%,IndustryOR; paper prose,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.1,OptiMUS,original to GraphRAG plugin,Exact accuracy,54.0→62.0,%,IndustryOR; paper prose,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.1,Lean-LLM-OPT,original to GraphRAG plugin,Exact accuracy,55.0→64.0,%,IndustryOR; paper prose,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.2,Original workflow,original without RAG,Exact accuracy,52.0,%,IndustryOR; narrative reports differing baseline from Table I,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.2,Naive RAG,added retrieved examples,Exact accuracy,50.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.2,OptGraph,GraphRAG,Exact accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2607.27918v1
+OptGraph,2607.27918v1,IV-D.3,OptGraph,three validation rounds vs zero-round,Exact accuracy gain,5.0,percentage points,IndustryOR; figure narrative says gain peaks at 3 rounds,https://arxiv.org/html/2607.27918v1
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,Base,Accuracy (epsilon 1e-6),66.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,CoT,Accuracy (epsilon 1e-6),66.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,Claude Opus 4.6,+ReLoop,Accuracy (epsilon 1e-6),68.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,Base,Accuracy (epsilon 1e-6),50.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,CoT,Accuracy (epsilon 1e-6),54.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,DeepSeek-V3.2,+ReLoop,Accuracy (epsilon 1e-6),62.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,Base,Accuracy (epsilon 1e-6),43.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,CoT,Accuracy (epsilon 1e-6),43.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,Qwen3-32B,+ReLoop,Accuracy (epsilon 1e-6),46.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,Base,Accuracy (epsilon 1e-6),34.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,CoT,Accuracy (epsilon 1e-6),31.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,OptMATH-32B,+ReLoop,Accuracy (epsilon 1e-6),34.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,SIRL-32B,Base,Accuracy (epsilon 1e-6),40.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,SIRL-32B,CoT,Accuracy (epsilon 1e-6),40.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Table 7,SIRL-32B,+ReLoop,Accuracy (epsilon 1e-6),43.0,%,IndustryOR,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Appendix G.3,GPT-4,reported prior result,Accuracy (epsilon 1e-6),33.0,%,IndustryOR; not rerun by ReLoop,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Appendix G.3,DeepSeek-R1,reported prior result,Accuracy (epsilon 1e-6),45.0,%,IndustryOR; not rerun by ReLoop,https://arxiv.org/html/2602.15983v6
+ReLoop,2602.15983v6,Appendix G.3,OpenAI-o3,reported prior result,Accuracy (epsilon 1e-6),44.0,%,IndustryOR; not rerun by ReLoop,https://arxiv.org/html/2602.15983v6
+LEAN-LLM-OPT,2601.09635v3,Table 7,ORLM,prior reported,Modeling accuracy,24.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,OptiMUS,prior reported,Modeling accuracy,31.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,Gemini 3 Pro,baseline,Modeling accuracy,65.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5.2,baseline,Modeling accuracy,56.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-5,baseline,Modeling accuracy,58.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,GPT-4.1,baseline,Modeling accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,gpt-oss-20B,baseline,Modeling accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT (GPT-4.1),proposed,Modeling accuracy,65.0,%,IndustryOR; tied Gemini 3 Pro,https://arxiv.org/html/2601.09635v3
+LEAN-LLM-OPT,2601.09635v3,Table 7,LEAN-LLM-OPT (gpt-oss-20B),proposed,Modeling accuracy,59.0,%,IndustryOR,https://arxiv.org/html/2601.09635v3
+NEMO,2601.21372v3,Table 1,NEMO,standard benchmark,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,OR-LLM-Agent,standard benchmark,Accuracy,36.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,OptMATH,standard benchmark,Accuracy,31.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,ORLM,standard benchmark,Accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,LLMOPT,standard benchmark,Accuracy,44.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,NEMO,curated LLMOPT benchmark,Accuracy,76.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 1,SIRL,curated SIRL benchmark,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 2,NEMO,w/o simulator,Accuracy,60.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 2,NEMO,base,Accuracy,60.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 2,NEMO,+Memory,Accuracy,62.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 2,NEMO,+Memory+MBR,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Table 2,NEMO,+Memory+MBR+Multi,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 7,NEMO,curated benchmark w/o simulator,Accuracy,71.4,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 7,NEMO,curated benchmark base,Accuracy,71.4,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 7,NEMO,curated benchmark +Memory,Accuracy,73.8,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 7,NEMO,curated benchmark +Memory+MBR,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 7,NEMO,curated benchmark +Memory+MBR+Multi,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 8,Simulator-optimizer feedback,IndustryOR total benchmark instances,Instances,100,count,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 8,Simulator-optimizer feedback,multi-attempt triggered,Instances,5,count,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 8,Simulator-optimizer feedback,resolved correctly,Instances,4,count,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 8,Simulator-optimizer feedback,multi-attempt cases,Success rate,80,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 9,NEMO,Claude Sonnet 3.7 standard,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 9,NEMO,Claude Sonnet 4.5 standard,Accuracy,65.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 9,NEMO,Claude Sonnet 3.7 curated,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Appendix Table 9,NEMO,Claude Sonnet 4.5 curated,Accuracy,76.4,%,IndustryOR,https://arxiv.org/html/2601.21372v3
+OptiTree,2510.22192v1,Table 1,ORLM,reported baseline,Accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,Evo-Step,reported baseline,Accuracy,36.4,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,OptMATH,reported baseline,Accuracy,31.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,LLMOPT,reported baseline,Accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-R1,prompt baseline,Accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,OpenAI-o1,prompt baseline,Accuracy,40.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,standard,Accuracy,27.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,CoT,Accuracy,29.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,CoE,Accuracy,34.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,OptiMUS,Accuracy,34.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,MCTS,Accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,GPT-4o,OptiTree,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,standard,Accuracy,29.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,CoT,Accuracy,35.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,CoE,Accuracy,33.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,OptiMUS,Accuracy,36.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,MCTS,Accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 1,DeepSeek-V3,OptiTree,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,CoE,reported prompt baseline,Runtime,81.8,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,OptiMUS,reported prompt baseline,Runtime,57.8,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,MCTS,reported prompt baseline,Runtime,124.6,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,OptiTree,tree search stage,Runtime,8.4,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,OptiTree,modeling stage,Runtime,11.5,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 2,OptiTree,total inference,Runtime,19.9,seconds per instance,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,GPT-4o,OptiTree depth=1,Accuracy,40.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,GPT-4o,OptiTree depth=3,Accuracy,44.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,GPT-4o,OptiTree,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3,OptiTree depth=1,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3,OptiTree depth=3,Accuracy,50.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 3,DeepSeek-V3,OptiTree,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 4,GPT-4o,without statement thoughts,Accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 4,GPT-4o,OptiTree,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 4,DeepSeek-V3,without statement thoughts,Accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Table 4,DeepSeek-V3,OptiTree,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,DeepSeek-R1,plain,Accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,OptiTree (DeepSeek-R1),variant,Accuracy,57.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,OpenAI-o1,plain,Accuracy,40.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,OptiTree (OpenAI-o1),variant,Accuracy,53.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,Qwen2.5 14B,plain,Accuracy,31.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,OptiTree (Qwen2.5 14B),variant,Accuracy,37.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,Llama3.1-8B,plain,Accuracy,24.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 8,OptiTree (Llama3.1-8B),variant,Accuracy,28.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,GPT-4o,OptiTree MAMO tree construction,Accuracy,44.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,GPT-4o,OptiTree built with 100 OR-Instruct examples,Accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,GPT-4o,OptiTree default,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,DeepSeek-V3,OptiTree MAMO tree construction,Accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,DeepSeek-V3,OptiTree built with 100 OR-Instruct examples,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 9,DeepSeek-V3,OptiTree default,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 6,IndustryOR,benchmark statistic,greatest search depth,10,levels,IndustryOR benchmark statistic,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 11,OptiTree,failed instance error breakdown,Incorrect modeling,10.9,%,IndustryOR; table percentages by error category,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 11,OptiTree,failed instance error breakdown,Missing constraints,82.6,%,IndustryOR; table percentages by error category,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Appendix Table 11,OptiTree,failed instance error breakdown,Coding errors,6.5,%,IndustryOR; table percentages by error category,https://arxiv.org/html/2510.22192v1
+TriVAL,2605.23966v1,Table III,ORLM,baseline,Accuracy,14.1,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,LLMOPT,baseline,Accuracy,21.9,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,SIRL,baseline,Accuracy,71.1,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,GPT-5.1,AutoFormulation,Accuracy,52.5,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent (GPT-5.1),baseline,Accuracy,78.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,OptiTree (GPT-5.1),baseline,Accuracy,75.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,TriVAL (GPT-5.1),proposed,Accuracy,86.9,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,DeepSeek-V3.2,AutoFormulation,Accuracy,63.6,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,OR-LLM-Agent (DeepSeek-V3.2),baseline,Accuracy,77.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,OptiTree (DeepSeek-V3.2),baseline,Accuracy,67.7,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table III,TriVAL (DeepSeek-V3.2),proposed,Accuracy,89.9,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table V,TriVAL,full method,Accuracy,89.9,%,IndustryOR; min–max over five runs in full method's exact value reported,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table V,TriVAL,w/o semantic validation,Accuracy,85.9–88.9,%,IndustryOR; min–max over five runs,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table V,TriVAL,w/o formulation validation,Accuracy,81.8–85.9,%,IndustryOR; min–max over five runs,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table V,TriVAL,w/o code validation,Accuracy,83.8–87.9,%,IndustryOR; min–max over five runs,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table V,TriVAL,w/o all validation,Accuracy,76.8–78.8,%,IndustryOR; min–max over five runs,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,full method,Failed instances,10,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,w/o all validation,Failed instances,21,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,full method,Code errors among failures,1,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,full method,Variable errors among failures,1,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,full method,Constraint errors among failures,8,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,w/o all validation,Code errors among failures,1,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,w/o all validation,Variable errors among failures,3,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VII,TriVAL,w/o all validation,Constraint errors among failures,17,count,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,original,Accuracy,77.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,+validation mean,Accuracy,83.2,%,IndustryOR; five-run range 82.8–83.8%,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,+validation range,Accuracy,82.8–83.8,%,IndustryOR; five runs,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,+validation,Accuracy gain,5.4,percentage points,IndustryOR; range 5.0–6.0 pp,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,OR-LLM-Agent,+validation,Accuracy gain range,5.0–6.0,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,Formulation validator,trigger frequency,Trigger frequency,37.4,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table VIII,Code validator,trigger frequency,Trigger frequency,19.2,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,full method,Accuracy,89.9,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o semantic understanding,Accuracy,80.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o semantic understanding,Accuracy drop,9.1,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o formulation stage,Accuracy,83.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o formulation stage,Accuracy drop,6.1,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,code only,Accuracy,82.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,code only,Accuracy drop,7.1,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o multi-expert,Accuracy,83.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o multi-expert,Accuracy drop,6.1,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o code self-correction,Accuracy,79.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table IX,TriVAL,w/o code self-correction,Accuracy drop,10.1,percentage points,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,Formulation stage,full method,Pass@1,51.0,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,Formulation stage,w/o multi-expert,Pass@1,27.3,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,TriVAL,full method,Validation iterations,2.9,iterations average,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,TriVAL,w/o multi-expert,Validation iterations,4.5,iterations average,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,TriVAL,full method,Execution rounds,1.9,rounds average,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table X,TriVAL,w/o multi-expert,Execution rounds,1.9,rounds average,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,full validation,Token usage,54.9,thousand tokens,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,no validation,Token usage,29.2,thousand tokens,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,validation token saving,Token saving,46.8,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,full validation,Error rate,10.1,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,no validation,Error rate,21.2,%,IndustryOR,https://arxiv.org/html/2605.23966v1
+TriVAL,2605.23966v1,Table XI,TriVAL,no validation vs full,Error increase,2.1,times,IndustryOR,https://arxiv.org/html/2605.23966v1
+StepORLM,2509.22558v2,Table 1,GPT-4o,zero-shot,Pass@1 accuracy,38.1,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,DeepSeek-V3,zero-shot,Pass@1 accuracy,66.7,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,Qwen3-32B,zero-shot,Pass@1 accuracy,61.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,Qwen2.5-72B-Instruct,zero-shot,Pass@1 accuracy,57.1,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,ORLM,fine-tuned,Pass@1 accuracy,42.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,LLMOPT (origin),published,Pass@1 accuracy,29.0,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,LLMOPT (reproduce),rerun,Pass@1 accuracy,40.5,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,OptMATH (origin),published,Pass@1 accuracy,,not reported,IndustryOR entry is dash,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,StepORLM,proposed,Pass@1 accuracy,52.4,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,OptiMUS-v0.3,agent baseline,Pass@1 accuracy,45.2,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,CoT,agent baseline,Pass@1 accuracy,40.5,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,CoE,agent baseline,Pass@1 accuracy,31.2,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,CAFA,agent baseline,Pass@1 accuracy,41.1,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,StepORLM+GenPRM,proposed with verifier,Pass@1 accuracy,61.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 1,StepORLM+GenPRM,vs StepORLM,Accuracy gain,9.5,percentage points,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,policy baseline,Pass@1 accuracy,59.5,%,IndustryOR; Table 2 numbers differ from Table 1 protocol/table,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,+Major Vote,Pass@1 accuracy,61.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,+Solver Exec,Pass@1 accuracy,66.7,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,+Discriminative PRM,Pass@1 accuracy,59.5,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,+GenPRM initial,Pass@1 accuracy,58.5,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,StepORLM,+GenPRM final,Pass@1 accuracy,61.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,policy baseline,Pass@1 accuracy,42.9,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,+Major Vote,Pass@1 accuracy,47.6,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,+Solver Exec,Pass@1 accuracy,52.4,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,+Discriminative PRM,Pass@1 accuracy,54.8,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,+GenPRM initial,Pass@1 accuracy,47.6,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 2,ORLM,+GenPRM final,Pass@1 accuracy,57.1,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 3,StepORLM,full,Pass@1 accuracy,59.5,%,IndustryOR; table differs from Table 1,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 3,StepORLM,w/o SFT,Pass@1 accuracy,50.0,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 3,StepORLM,w/o self-evolution,Pass@1 accuracy,52.4,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 3,StepORLM,w/o GenPRM evolution,Pass@1 accuracy,54.8,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+StepORLM,2509.22558v2,Table 3,StepORLM,w/o W-DPO,Pass@1 accuracy,52.4,%,IndustryOR,https://arxiv.org/html/2509.22558v2
+COOPA,2606.27611v1,Table 2,GPT-5.2,Chain-of-Experts,Accuracy,70.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5.2,OptiMUS,Accuracy,14.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5.2,OptiTree,Accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5.2,OR-LLM-Agent,Accuracy,70.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5.2,COOPA,Accuracy,76.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5,Chain-of-Experts,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5,OptiMUS,Accuracy,43.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5,OptiTree,Accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5,OR-LLM-Agent,Accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-5,COOPA,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-4.1,Chain-of-Experts,Accuracy,60.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-4.1,OptiMUS,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-4.1,OptiTree,Accuracy,62.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-4.1,OR-LLM-Agent,Accuracy,61.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,GPT-4.1,COOPA,Accuracy,69.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o3,Chain-of-Experts,Accuracy,72.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o3,OptiMUS,Accuracy,43.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o3,OptiTree,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o3,OR-LLM-Agent,Accuracy,64.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o3,COOPA,Accuracy,73.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o4-mini,Chain-of-Experts,Accuracy,69.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o4-mini,OptiMUS,Accuracy,43.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o4-mini,OptiTree,Accuracy,65.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o4-mini,OR-LLM-Agent,Accuracy,68.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,o4-mini,COOPA,Accuracy,72.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-3-Flash,Chain-of-Experts,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-3-Flash,OptiMUS,Accuracy,26.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-3-Flash,OptiTree,Accuracy,67.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-3-Flash,OR-LLM-Agent,Accuracy,69.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-3-Flash,COOPA,Accuracy,75.0,%,IndustryOR; ties best baseline,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-2.5-Flash,Chain-of-Experts,Accuracy,32.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-2.5-Flash,OptiMUS,Accuracy,35.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-2.5-Flash,OptiTree,Accuracy,62.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-2.5-Flash,OR-LLM-Agent,Accuracy,67.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Gemini-2.5-Flash,COOPA,Accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Qwen3-30B,Chain-of-Experts,Accuracy,57.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Qwen3-30B,OptiMUS,Accuracy,28.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Qwen3-30B,OptiTree,Accuracy,55.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Qwen3-30B,OR-LLM-Agent,Accuracy,58.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Table 2,Qwen3-30B,COOPA,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-5.2,w/o iteration,Accuracy,77.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-5.2,w/ iteration,Accuracy,76.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-5,w/o iteration,Accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-5,w/ iteration,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-4.1,w/o iteration,Accuracy,67.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,GPT-4.1,w/ iteration,Accuracy,69.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,o3,w/o iteration,Accuracy,73.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,o3,w/ iteration,Accuracy,73.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,o4-mini,w/o iteration,Accuracy,73.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,o4-mini,w/ iteration,Accuracy,72.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Gemini-3-Flash,w/o iteration,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Gemini-3-Flash,w/ iteration,Accuracy,75.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Gemini-2.5-Flash,w/o iteration,Accuracy,66.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Gemini-2.5-Flash,w/ iteration,Accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Qwen3-30B,w/o iteration,Accuracy,42.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+COOPA,2606.27611v1,Appendix Table 6,Qwen3-30B,w/ iteration,Accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2606.27611v1
+Agora-Opt,2604.25847v1,Table 1,OpenAI-o3,zero-shot,Pass@1 accuracy,70.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Gemini-2.5-Pro,zero-shot,Pass@1 accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,GPT-4o,zero-shot,Pass@1 accuracy,51.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Kimi-K2,zero-shot,Pass@1 accuracy,55.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-R1,zero-shot,Pass@1 accuracy,67.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,DeepSeek-V3,zero-shot,Pass@1 accuracy,56.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Qwen2.5-72B-Instruct,zero-shot,Pass@1 accuracy,41.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Qwen3-32B,zero-shot,Pass@1 accuracy,54.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Qwen3-8B,zero-shot,Pass@1 accuracy,48.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,ORLM,training-centric,Pass@1 accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,LLMOPT,training-centric,Pass@1 accuracy,39.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,OptMATH (origin),training-centric,Pass@1 accuracy,,not reported,IndustryOR entries are dashes,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,SIRL,training-centric,Pass@1 accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,StepORLM,training-centric,Pass@1 accuracy,40.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3 (GPT-4o),agent baseline,Pass@1 accuracy,30.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,OptiMUS-v0.3 (Gemini),agent baseline,Pass@1 accuracy,44.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,CoT (GPT-4o),agent baseline,Pass@1 accuracy,36.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,CoT (Gemini),agent baseline,Pass@1 accuracy,61.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,CAFA (GPT-4o),agent baseline,Pass@1 accuracy,39.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,CAFA (Gemini),agent baseline,Pass@1 accuracy,52.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,CoE (GPT-4o),agent baseline,Pass@1 accuracy,45.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 1,Agora-Opt (GPT-4o+DeepSeek-V3),proposed,Pass@1 accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,Gemini-2.5-Pro,single model,Pass@1 accuracy,63.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,DeepSeek-V3,single model,Pass@1 accuracy,56.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,GPT-4o,single model,Pass@1 accuracy,51.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt (GPT-4o+DeepSeek-V3),paired team,Pass@1 accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt (DeepSeek-V3+Gemini),paired team,Pass@1 accuracy,76.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 2,Agora-Opt (GPT-4o+Gemini),paired team,Pass@1 accuracy,83.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,full,Pass@1 accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,remove debate memory,Pass@1 accuracy,72.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,remove debug memory,Pass@1 accuracy,64.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,remove solution memory,Pass@1 accuracy,61.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Agora-Opt,remove debate (single team),Pass@1 accuracy,59.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 3,Vanilla GPT-4o,remove agent team,Pass@1 accuracy,51.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 4,GPT-4o Team,initial candidate team,Pass@1 accuracy,60.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 4,DeepSeek-V3 Team,initial candidate team,Pass@1 accuracy,71.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 4,Agora-Opt,decentralized debate,Pass@1 accuracy,74.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 4,DeepSeek-Selection,centralized selection,Pass@1 accuracy,65.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 4,GenPRM-Selection,centralized selection,Pass@1 accuracy,70.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Section 5.3.2,Agora-Opt,Tmax 0 (initial teams best),Accuracy,71.0,%,IndustryOR; reported in round comparison prose,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Section 5.3.2,Agora-Opt,Tmax 3 debate rounds,Accuracy,74.0,%,IndustryOR; reported in round comparison prose,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,OptiMUS (GPT-4o),base agentic,Pass@1 accuracy,30.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,CAFA (GPT-4o),base agentic,Pass@1 accuracy,39.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,Debate on agentic methods,OptiMUS/CAFA setting,Pass@1 accuracy,46.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,ORLM,base training method,Pass@1 accuracy,38.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,StepORLM,base training method,Pass@1 accuracy,40.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+Agora-Opt,2604.25847v1,Table 5,Debate 8B,debate added to training methods,Pass@1 accuracy,53.0,%,IndustryOR,https://arxiv.org/html/2604.25847v1
+OptiTree,2510.22192v1,Figure 2,LLM subproblem identification,vanilla decomposition,Subproblem identified,69,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+OptiTree,2510.22192v1,Figure 2,LLM subproblem identification,manual correctness check,Correct subproblem association,>63,%,IndustryOR,https://arxiv.org/html/2510.22192v1
+NEMO,2601.21372v3,Section 4.3,IndustryOR,curated benchmark comparison,evaluable problems,85,count,15 of 100 instances excluded for invalid ground truth,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,NEMO Base vs without simulator,shared failures,84,%,21 of 25 failures shared,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,shared failure causes,extraction errors,52,%,percentage of shared failures,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,shared failure causes,logic/constraint errors,43,%,percentage of shared failures,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,shared failure causes,solver failures,5,%,percentage of shared failures,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,simulator encountered implementation bugs,detected,5,count,all 5 encountered bugs,https://arxiv.org/html/2601.21372v3
+NEMO,2601.21372v3,Section 4.3,IndustryOR,simulator encountered implementation bugs,resolved,4,count,4 of 5 bugs,https://arxiv.org/html/2601.21372v3

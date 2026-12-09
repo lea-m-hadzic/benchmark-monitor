@@ -1,0 +1,44 @@
+[
+ {
+  "id": "nemo-standard-industryor",
+  "title": "NEMO configurations on standard IndustryOR (100 problems, original answers [weakly inferred], 1e-6 relative tolerance + NEMO grading overrides, single run, no test contact [weakly inferred]) - within arXiv:2601.21372 only",
+  "entries": [
+   {
+    "ref": "line:77",
+    "position": 1
+   },
+   {
+    "ref": "line:58",
+    "position": 2
+   },
+   {
+    "ref": "line:71",
+    "position": 2
+   },
+   {
+    "ref": "line:73",
+    "position": 2
+   },
+   {
+    "ref": "line:80",
+    "position": 2
+   },
+   {
+    "ref": "line:69",
+    "position": 6
+   },
+   {
+    "ref": "line:65",
+    "position": 7
+   },
+   {
+    "ref": "line:67",
+    "position": 7
+   },
+   {
+    "ref": "line:79",
+    "position": 9
+   }
+  ]
+ }
+]
