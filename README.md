@@ -69,4 +69,5 @@ Run the test suites:
 python3 scripts/run_tests.py
 ```
 
+---
 Third-party materials are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
