@@ -2,6 +2,8 @@
 
 BenchmarkMonitor is a framework for extracting, comparing, and maintaining benchmark results from scientific literature. It preserves evaluation context, evidence, and result lineage to support comparability-aware ranking and evidence-backed corrections.
 
+![image](BM_fig.png)
+
 ## Installation
 
 Python 3.9 or newer.
