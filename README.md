@@ -1,4 +1,6 @@
-# BenchmarkMonitor
+# BenchmarkMonitor: Tracking SOTA Across Inconsistent Evaluations
+Zoe Brickley & Lea M. Hadzic <br>
+_Department of Computer Science_, Stanford University
 
 BenchmarkMonitor is a framework for extracting, comparing, and maintaining benchmark results from scientific literature. It preserves evaluation context, evidence, and result lineage to support comparability-aware ranking and evidence-backed corrections.
 
