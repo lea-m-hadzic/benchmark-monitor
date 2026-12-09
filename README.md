@@ -1,4 +1,4 @@
-# BenchmarkMonitor: Tracking SOTA Across Inconsistent Evaluations
+# BenchmarkMonitor
 Zoe Brickley & Lea M. Hadzic <br>
 _Department of Computer Science_, Stanford University
 
